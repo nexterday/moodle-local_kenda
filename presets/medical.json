@@ -1,0 +1,124 @@
+{
+    "schema": 1,
+    "shortname": "medical",
+    "name": {
+        "string": "preset_medical"
+    },
+    "industry": {
+        "string": "preset_medical_industry"
+    },
+    "terminology": {
+        "course": {
+            "string": "preset_medical_term_course"
+        },
+        "courses": {
+            "string": "preset_medical_term_courses"
+        },
+        "category": {
+            "string": "preset_medical_term_category"
+        },
+        "teacher": {
+            "string": "preset_medical_term_teacher"
+        },
+        "student": {
+            "string": "preset_medical_term_student"
+        },
+        "term": {
+            "string": "preset_medical_term_term"
+        }
+    },
+    "tokens": {
+        "primary": "#0f766e",
+        "accent": "#0284c7",
+        "radius": 10
+    },
+    "navigation": {
+        "shell": "app_rail",
+        "items": [
+            {
+                "id": "dashboard",
+                "label": {
+                    "string": "preset_medical_nav_dashboard"
+                },
+                "icon": "i/dashboard",
+                "url": "/my/"
+            },
+            {
+                "id": "courses",
+                "label": {
+                    "string": "preset_medical_nav_courses"
+                },
+                "icon": "i/course",
+                "url": "/my/courses.php",
+                "drawer": true
+            },
+            {
+                "id": "competencies",
+                "label": {
+                    "string": "preset_medical_nav_competencies"
+                },
+                "icon": "i/competencies",
+                "url": "/admin/tool/lp/plans.php"
+            },
+            {
+                "id": "deadlines",
+                "label": {
+                    "string": "preset_medical_nav_deadlines"
+                },
+                "icon": "i/calendar",
+                "url": "/calendar/view.php"
+            }
+        ],
+        "spaces": [
+            "learning",
+            "teaching",
+            "admin"
+        ],
+        "features": {
+            "breadcrumbs": true,
+            "commandpalette": true,
+            "inbox": true,
+            "peek": true
+        }
+    },
+    "course": {
+        "layout": "syllabus_hub",
+        "features": {
+            "minimap": true,
+            "missionbrief": true,
+            "nextdock": true,
+            "slashinserter": true
+        }
+    },
+    "decks": {
+        "learning": [
+            "resume",
+            "competencies",
+            "deadlines",
+            "courses"
+        ],
+        "teaching": [
+            "grading",
+            "signoff",
+            "atrisk",
+            "coursehealth"
+        ],
+        "admin": [
+            "adminhub",
+            "plugins",
+            "drafts"
+        ]
+    },
+    "stage": {
+        "modules": [
+            "mod_h5pactivity",
+            "mod_lti",
+            "mod_quiz",
+            "mod_scorm"
+        ]
+    },
+    "exam": {
+        "calmtimer": false,
+        "expandcanvas": true
+    }
+}

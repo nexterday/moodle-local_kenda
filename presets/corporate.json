@@ -1,0 +1,122 @@
+{
+    "schema": 1,
+    "shortname": "corporate",
+    "name": {
+        "string": "preset_corporate"
+    },
+    "industry": {
+        "string": "preset_corporate_industry"
+    },
+    "terminology": {
+        "course": {
+            "string": "preset_corporate_term_course"
+        },
+        "courses": {
+            "string": "preset_corporate_term_courses"
+        },
+        "category": {
+            "string": "preset_corporate_term_category"
+        },
+        "teacher": {
+            "string": "preset_corporate_term_teacher"
+        },
+        "student": {
+            "string": "preset_corporate_term_student"
+        },
+        "term": {
+            "string": "preset_corporate_term_term"
+        }
+    },
+    "tokens": {
+        "primary": "#4f46e5",
+        "accent": "#db2777",
+        "radius": 8
+    },
+    "navigation": {
+        "shell": "top_mega_bar",
+        "items": [
+            {
+                "id": "dashboard",
+                "label": {
+                    "string": "preset_corporate_nav_dashboard"
+                },
+                "icon": "i/home",
+                "url": "/my/"
+            },
+            {
+                "id": "courses",
+                "label": {
+                    "string": "preset_corporate_nav_courses"
+                },
+                "icon": "i/course",
+                "url": "/my/courses.php",
+                "drawer": true
+            },
+            {
+                "id": "catalogue",
+                "label": {
+                    "string": "preset_corporate_nav_catalogue"
+                },
+                "icon": "i/folder",
+                "url": "/course/index.php"
+            },
+            {
+                "id": "certificates",
+                "label": {
+                    "string": "preset_corporate_nav_certificates"
+                },
+                "icon": "i/badge",
+                "url": "/badges/mybadges.php"
+            }
+        ],
+        "spaces": [
+            "learning",
+            "teaching",
+            "admin"
+        ],
+        "features": {
+            "breadcrumbs": true,
+            "commandpalette": true,
+            "inbox": false,
+            "peek": true
+        }
+    },
+    "course": {
+        "layout": "cinema_playlist",
+        "features": {
+            "minimap": false,
+            "missionbrief": true,
+            "nextdock": true,
+            "slashinserter": true
+        }
+    },
+    "decks": {
+        "learning": [
+            "resume",
+            "compliance",
+            "certificates",
+            "courses"
+        ],
+        "teaching": [
+            "grading",
+            "teamcompletion",
+            "atrisk"
+        ],
+        "admin": [
+            "adminhub",
+            "cohortsync",
+            "drafts"
+        ]
+    },
+    "stage": {
+        "modules": [
+            "mod_h5pactivity",
+            "mod_lti",
+            "mod_scorm"
+        ]
+    },
+    "exam": {
+        "calmtimer": true,
+        "expandcanvas": true
+    }
+}

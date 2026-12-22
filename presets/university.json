@@ -1,0 +1,123 @@
+{
+    "schema": 1,
+    "shortname": "university",
+    "name": {
+        "string": "preset_university"
+    },
+    "industry": {
+        "string": "preset_university_industry"
+    },
+    "terminology": {
+        "course": {
+            "string": "preset_university_term_course"
+        },
+        "courses": {
+            "string": "preset_university_term_courses"
+        },
+        "category": {
+            "string": "preset_university_term_category"
+        },
+        "teacher": {
+            "string": "preset_university_term_teacher"
+        },
+        "student": {
+            "string": "preset_university_term_student"
+        },
+        "term": {
+            "string": "preset_university_term_term"
+        }
+    },
+    "tokens": {
+        "primary": "#2563eb",
+        "accent": "#7c3aed",
+        "radius": 16
+    },
+    "navigation": {
+        "shell": "app_rail",
+        "items": [
+            {
+                "id": "dashboard",
+                "label": {
+                    "string": "preset_university_nav_dashboard"
+                },
+                "icon": "i/dashboard",
+                "url": "/my/"
+            },
+            {
+                "id": "courses",
+                "label": {
+                    "string": "preset_university_nav_courses"
+                },
+                "icon": "i/course",
+                "url": "/my/courses.php",
+                "drawer": true
+            },
+            {
+                "id": "deadlines",
+                "label": {
+                    "string": "preset_university_nav_deadlines"
+                },
+                "icon": "i/calendar",
+                "url": "/calendar/view.php"
+            },
+            {
+                "id": "grades",
+                "label": {
+                    "string": "preset_university_nav_grades"
+                },
+                "icon": "i/grades",
+                "url": "/grade/report/overview/index.php"
+            }
+        ],
+        "spaces": [
+            "learning",
+            "teaching",
+            "admin"
+        ],
+        "features": {
+            "breadcrumbs": true,
+            "commandpalette": true,
+            "inbox": true,
+            "peek": true
+        }
+    },
+    "course": {
+        "layout": "syllabus_hub",
+        "features": {
+            "minimap": true,
+            "missionbrief": true,
+            "nextdock": true,
+            "slashinserter": true
+        }
+    },
+    "decks": {
+        "learning": [
+            "resume",
+            "deadlines",
+            "grades",
+            "courses"
+        ],
+        "teaching": [
+            "grading",
+            "atrisk",
+            "stuck",
+            "coursehealth"
+        ],
+        "admin": [
+            "adminhub",
+            "plugins",
+            "drafts"
+        ]
+    },
+    "stage": {
+        "modules": [
+            "mod_h5pactivity",
+            "mod_lti",
+            "mod_scorm"
+        ]
+    },
+    "exam": {
+        "calmtimer": true,
+        "expandcanvas": true
+    }
+}
