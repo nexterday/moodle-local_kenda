@@ -57,10 +57,12 @@ class shell_provider {
         $navigation = $preset->config['navigation'];
         $terms = array_filter(['course' => $preset->get_term('course'), 'courses' => $preset->get_term('courses')]);
         $isvisitor = !isloggedin() || isguestuser();
+        $facts = new user_facts($this->page);
+        $rules = simple_rules::load();
 
         return new shell_config(
             variant: $navigation['shell'],
-            items: $isvisitor ? $base->items : $this->get_items($navigation['items'], $base->items),
+            items: $isvisitor ? $base->items : $this->get_items($navigation['items'], $base->items, $facts),
             spaces: $navigation['spaces'],
             features: array_intersect_key($navigation['features'], shell_config::FEATURES),
             terms: $terms + $base->terms,
@@ -71,6 +73,8 @@ class shell_provider {
                 ...$this->get_tools(),
             ],
             stagemodes: $this->get_stage_modes($preset->config['stage']['modules']),
+            simple: $base->simple || (!$isvisitor && $rules->apply_to($this->page, $facts)),
+            simplepreview: $base->simplepreview || $rules->has_any(),
         );
     }
 
@@ -90,9 +94,10 @@ class shell_provider {
      *
      * @param array $presetitems The entries of the preset, which are for the learning space.
      * @param shell_item[][] $items The entries of the theme.
+     * @param user_facts $facts What is known about the person.
      * @return shell_item[][]
      */
-    private function get_items(array $presetitems, array $items): array {
+    private function get_items(array $presetitems, array $items, user_facts $facts): array {
         if ($presetitems) {
             $items['learning'] = array_map(fn(array $item) => new shell_item(
                 $item['id'],
@@ -103,7 +108,7 @@ class shell_provider {
             ), $presetitems);
         }
 
-        foreach ((new node_manager())->get_visible(new user_facts($this->page)) as $space => $nodes) {
+        foreach ((new node_manager())->get_visible($facts) as $space => $nodes) {
             foreach ($nodes as $node) {
                 $items[$space][] = new shell_item("node{$node->id}", $node->get_label(), $node->get_url(), $node->icon);
             }

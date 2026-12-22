@@ -2,6 +2,10 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.6.0
+
+- Needs version 0.9.0 of the Kenda theme. Upgrade both together.
+
 ## 0.5.0
 
 - Needs version 0.6.0 of the Kenda theme. Upgrade both together.

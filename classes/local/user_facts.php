@@ -67,6 +67,15 @@ class user_facts {
     }
 
     /**
+     * Returns the categories of the courses in which the person is enrolled.
+     *
+     * @return string[] Paths, such as /3/7.
+     */
+    public function get_category_paths(): array {
+        return $this->get_stored('categories');
+    }
+
+    /**
      * Returns the value of a profile field.
      *
      * @param string $field Short name of a custom field, or one of visibility::USER_FIELDS.
@@ -80,24 +89,32 @@ class user_facts {
     }
 
     /**
-     * Returns ids from the database, which are kept for a few minutes.
+     * Returns values from the database, which are kept for a few minutes.
      *
-     * @param string $name roles or cohorts.
-     * @return int[]
+     * @param string $name roles, cohorts or categories.
+     * @return array Ids, or paths of categories.
      */
     private function get_stored(string $name): array {
         global $DB, $USER;
 
         $cache = cache::make('local_kenda', 'userfacts');
         $key = "{$name}_{$USER->id}";
-        $ids = $cache->get($key);
-        if (!is_array($ids)) {
-            $sql = $name === 'roles'
-                ? 'SELECT DISTINCT roleid FROM {role_assignments} WHERE userid = :userid'
-                : 'SELECT cohortid FROM {cohort_members} WHERE userid = :userid';
-            $ids = array_map('intval', $DB->get_fieldset_sql($sql, ['userid' => $USER->id]));
-            $cache->set($key, $ids);
+        $values = $cache->get($key);
+        if (!is_array($values)) {
+            $sql = match ($name) {
+                'roles' => 'SELECT DISTINCT roleid FROM {role_assignments} WHERE userid = :userid',
+                'cohorts' => 'SELECT cohortid FROM {cohort_members} WHERE userid = :userid',
+                'categories' => 'SELECT DISTINCT cc.path
+                                   FROM {user_enrolments} ue
+                                   JOIN {enrol} e ON e.id = ue.enrolid
+                                   JOIN {course} c ON c.id = e.courseid
+                                   JOIN {course_categories} cc ON cc.id = c.category
+                                  WHERE ue.userid = :userid AND ue.status = 0 AND e.status = 0 AND c.visible = 1',
+            };
+            $values = $DB->get_fieldset_sql($sql, ['userid' => $USER->id]);
+            $values = $name === 'categories' ? $values : array_map('intval', $values);
+            $cache->set($key, $values);
         }
-        return $ids;
+        return $values;
     }
 }

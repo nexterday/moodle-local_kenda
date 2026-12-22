@@ -37,3 +37,9 @@ $ADMIN->add('appearance', new admin_externalpage(
     new moodle_url('/local/kenda/navigation.php'),
     'local/kenda:managenavigation',
 ));
+$ADMIN->add('appearance', new admin_externalpage(
+    'local_kenda_simpleview',
+    new lang_string('simpleview', 'local_kenda'),
+    new moodle_url('/local/kenda/simpleview.php'),
+    'local/kenda:managenavigation',
+));

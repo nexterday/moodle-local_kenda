@@ -32,10 +32,11 @@ class behat_local_kenda extends behat_base {
     /**
      * Returns the address of a page.
      *
-     * | Page       | Description               |
-     * | Presets    | Choose, import and export |
-     * | Navigation | Links of the site         |
-     * | Inbox      | Inbox of the person       |
+     * | Page        | Description               |
+     * | Presets     | Choose, import and export |
+     * | Navigation  | Links of the site         |
+     * | Inbox       | Inbox of the person       |
+     * | Simple view | Who gets Simple view      |
      *
      * @param string $page Name of the page.
      * @return moodle_url
@@ -44,6 +45,7 @@ class behat_local_kenda extends behat_base {
         return match (strtolower($page)) {
             'presets' => new moodle_url('/local/kenda/presets.php'),
             'navigation' => new moodle_url('/local/kenda/navigation.php'),
+            'simple view' => new moodle_url('/local/kenda/simpleview.php'),
             'inbox' => new moodle_url('/local/kenda/inbox.php'),
             default => throw new Exception("Unrecognised page '{$page}'."),
         };

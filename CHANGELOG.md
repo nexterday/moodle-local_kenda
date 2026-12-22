@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Page to give Simple view of the theme to the courses of some categories or to the members of some cohorts. Changes are in the log
+  of the configuration.
+
 ## 0.5.0
 
 - **Inbox** in the navigation: dates that are overdue or come up in the next 30 days, and notifications that were not read yet.

@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.5.0, not ready for production.
+**Status:** development version 0.6.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -18,6 +18,7 @@ inspired by watching a little kid navigate a Moodle LMS.
 - **Inbox.** One list of what is overdue, what is due in the next 30 days and which notifications are new. Put something off, and
   it comes back in time: a day before it is due at the latest.
 - **Pinned pages.** Everybody can keep up to ten pages at hand in the navigation, and sort them on the page of the inbox.
+- **Simple view for some.** Give Simple view of the theme to the courses of some categories or to the members of some cohorts.
 - **Import and export.** Move a preset to another site as a JSON file. Files are checked before anything is saved.
 - **Nothing from outside.** No external fonts, scripts or services.
 
@@ -55,6 +56,16 @@ activities it names in the focus view. The other words and the course defaults a
 - A hidden link is not a locked door. The page it leads to decides who may open it.
 - A site can have up to 100 links.
 
+## Giving Simple view to some people
+
+**Site administration > Appearance > Kenda Simple view**
+
+- **Categories** count for their courses and for the categories below them. The dashboard follows if all courses of a person are in
+  these categories.
+- **Cohorts** count on all pages.
+- It is only for people who learn. Those who teach a course keep the full navigation there.
+- To use it on the whole site, turn it on in the settings of the theme.
+
 ## Preset files
 
 Export a preset to get a complete example. Only `schema`, `shortname` and `name` are required:
@@ -76,7 +87,7 @@ Colours need six digits, and the radius is a number of pixels from 0 to 32. Sett
 | Capability | Allows to | Default roles |
 | --- | --- | --- |
 | `local/kenda:managepresets` | Choose, import and delete presets; also in a single category through the web service | Manager |
-| `local/kenda:managenavigation` | Add, change and delete links in the navigation | Manager |
+| `local/kenda:managenavigation` | Add, change and delete links in the navigation; choose who gets Simple view | Manager |
 | `local/kenda:publish` | Reserved for publishing drafts | Manager |
 | `local/kenda:viewtelemetry` | Reserved for the teaching overview | Manager, teacher, non-editing teacher |
 | `local/kenda:managepins` | Pin pages and put off things in the inbox | Authenticated user |
