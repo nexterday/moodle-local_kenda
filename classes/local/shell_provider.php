@@ -53,7 +53,7 @@ class shell_provider {
      * @return shell_config
      */
     public function get_config(shell_config $base): shell_config {
-        $preset = $this->get_preset();
+        $preset = $this->presets->get_page_preset($this->page);
         $navigation = $preset->config['navigation'];
         $terms = array_filter(['course' => $preset->get_term('course'), 'courses' => $preset->get_term('courses')]);
         $isvisitor = !isloggedin() || isguestuser();
@@ -68,17 +68,6 @@ class shell_provider {
             tools: $isvisitor ? $base->tools : [...$base->tools, ...$this->get_tools()],
             stagemodes: $this->get_stage_modes($preset->config['stage']['modules']),
         );
-    }
-
-    /**
-     * Returns the preset for the page.
-     *
-     * @return preset
-     */
-    private function get_preset(): preset {
-        // Reading the category of the page can need a query, so only do it on sites that use this.
-        $path = $this->presets->has_category_presets() ? ($this->page->category->path ?? '') : '';
-        return ($path ? $this->presets->get_category_preset($path) : null) ?? $this->presets->get_site_preset();
     }
 
     /**

@@ -35,6 +35,10 @@ $callbacks = [
         'callback' => [\local_kenda\hook_callbacks::class, 'build_shell'],
     ],
     [
+        'hook' => \theme_kenda\hook\build_exam::class,
+        'callback' => [\local_kenda\hook_callbacks::class, 'build_exam'],
+    ],
+    [
         'hook' => \core\hook\output\before_standard_head_html_generation::class,
         'callback' => [\local_kenda\hook_callbacks::class, 'before_standard_head_html_generation'],
     ],

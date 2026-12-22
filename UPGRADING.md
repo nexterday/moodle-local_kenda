@@ -2,6 +2,11 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.4.0
+
+- Needs version 0.5.0 of the Kenda theme. Upgrade both together.
+- The preset for medicine and labs shows the remaining time in exams the way Moodle does.
+
 ## 0.3.0
 
 - Needs version 0.4.0 of the Kenda theme. Upgrade both together.

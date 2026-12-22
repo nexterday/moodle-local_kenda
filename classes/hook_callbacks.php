@@ -21,8 +21,10 @@ use html_writer;
 use local_kenda\local\preset_manager;
 use local_kenda\local\shell_provider;
 use moodle_page;
+use theme_kenda\hook\build_exam;
 use theme_kenda\hook\build_shell;
 use theme_kenda\hook\site_tokens;
+use theme_kenda\local\exam_config;
 
 /**
  * Connects the presets with the theme.
@@ -77,6 +79,18 @@ class hook_callbacks {
         $hook->set_config($config);
         if ($config->tools) {
             $hook->page->requires->js_call_amd('local_kenda/pins', 'init');
+        }
+    }
+
+    /**
+     * Gives the page around an exam the options of the preset.
+     *
+     * @param build_exam $hook The hook.
+     */
+    public static function build_exam(build_exam $hook): void {
+        if (self::is_ready()) {
+            $options = (new preset_manager())->get_page_preset($hook->page)->config['exam'];
+            $hook->set_config(new exam_config($options['calmtimer'], $options['expandcanvas']));
         }
     }
 

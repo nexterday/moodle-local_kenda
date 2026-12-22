@@ -21,6 +21,7 @@ use local_kenda\local\preset_manager;
 use moodle_page;
 use PHPUnit\Framework\Attributes\CoversClass;
 use theme_config;
+use theme_kenda\hook\build_exam;
 use theme_kenda\hook\site_tokens;
 
 /**
@@ -123,5 +124,24 @@ final class hook_callbacks_test extends \advanced_testcase {
         $reads = $DB->perf_get_reads();
         $this->get_head($course);
         $this->assertLessThanOrEqual($reads + 1, $DB->perf_get_reads());
+    }
+
+    /**
+     * Exams have the options of the preset for their category.
+     */
+    public function test_exam(): void {
+        $category = $this->getDataGenerator()->create_category();
+        $inside = $this->getDataGenerator()->create_course(['category' => $category->id]);
+        $manager = new preset_manager();
+        $manager->assign($manager->get_by_shortname('medical'), (int) $category->id);
+
+        foreach ([[$inside, false], [$this->getDataGenerator()->create_course(), true]] as [$course, $calm]) {
+            $page = new moodle_page();
+            $page->set_course($course);
+            $hook = new build_exam($page);
+            hook_callbacks::build_exam($hook);
+            $this->assertSame($calm, $hook->get_config()->calmtimer);
+            $this->assertTrue($hook->get_config()->expandcanvas);
+        }
     }
 }

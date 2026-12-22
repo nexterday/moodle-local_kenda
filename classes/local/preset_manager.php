@@ -24,6 +24,7 @@ use local_kenda\event\preset_assigned;
 use local_kenda\event\preset_deleted;
 use local_kenda\event\preset_imported;
 use local_kenda\event\preset_unassigned;
+use moodle_page;
 use stdClass;
 
 /**
@@ -125,6 +126,18 @@ class preset_manager {
             }
         }
         return null;
+    }
+
+    /**
+     * Returns the preset for a page.
+     *
+     * @param moodle_page $page The page.
+     * @return preset
+     */
+    public function get_page_preset(moodle_page $page): preset {
+        // Reading the category of the page can need a query, so only do it on sites that use this.
+        $path = $this->has_category_presets() ? ($page->category->path ?? '') : '';
+        return ($path ? $this->get_category_preset($path) : null) ?? $this->get_site_preset();
     }
 
     /**

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- The options under `exam` in a preset count on the exam page of the theme: `calmtimer` for the quiet remaining time and
+  `expandcanvas` for larger work areas.
+
 ## 0.3.0
 
 - The activities under `stage` in a preset open in the focus view of the theme by themselves.
