@@ -98,6 +98,17 @@ final class shell_provider_test extends \advanced_testcase {
     }
 
     /**
+     * The activities that a preset names open in the focus view by themselves.
+     */
+    public function test_stage_modes(): void {
+        $this->assertSame(['h5pactivity' => 'auto', 'lti' => 'auto', 'scorm' => 'auto'], $this->build()->stagemodes);
+
+        $presets = new preset_manager();
+        $presets->assign($presets->get_by_shortname('medical'));
+        $this->assertSame('auto', $this->build()->stagemodes['quiz']);
+    }
+
+    /**
      * Links of the site follow the entries of the preset, and pins and the button to pin the page are there.
      */
     public function test_links_and_pins(): void {

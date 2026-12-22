@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- The activities under `stage` in a preset open in the focus view of the theme by themselves.
+
 ## 0.2.0
 
 - The theme shows the navigation of the preset, with a rail at the side or a bar at the top.

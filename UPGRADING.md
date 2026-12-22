@@ -2,6 +2,11 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.3.0
+
+- Needs version 0.4.0 of the Kenda theme. Upgrade both together.
+- The activities under `stage` in the active preset now open in the focus view.
+
 ## 0.2.0
 
 - Needs version 0.3.0 of the Kenda theme. Upgrade both together.

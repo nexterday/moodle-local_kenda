@@ -21,6 +21,7 @@ use moodle_page;
 use moodle_url;
 use theme_kenda\local\shell_config;
 use theme_kenda\local\shell_item;
+use theme_kenda\local\stage_modes;
 
 /**
  * Fills the navigation of the theme with the preset, the links of the site and the pins of the person.
@@ -65,6 +66,7 @@ class shell_provider {
             terms: $terms + $base->terms,
             pins: $isvisitor ? $base->pins : [...$base->pins, ...$this->get_pins()],
             tools: $isvisitor ? $base->tools : [...$base->tools, ...$this->get_tools()],
+            stagemodes: $this->get_stage_modes($preset->config['stage']['modules']),
         );
     }
 
@@ -77,6 +79,17 @@ class shell_provider {
         // Reading the category of the page can need a query, so only do it on sites that use this.
         $path = $this->presets->has_category_presets() ? ($this->page->category->path ?? '') : '';
         return ($path ? $this->presets->get_category_preset($path) : null) ?? $this->presets->get_site_preset();
+    }
+
+    /**
+     * Returns how activities open in the focus view.
+     *
+     * @param string[] $components The activity modules of the preset that open in it by themselves.
+     * @return string[] Modes by module name.
+     */
+    private function get_stage_modes(array $components): array {
+        $names = array_map(fn(string $component) => substr($component, strlen('mod_')), $components);
+        return array_fill_keys($names, stage_modes::AUTO);
     }
 
     /**

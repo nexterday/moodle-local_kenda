@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.2.0, not ready for production.
+**Status:** development version 0.3.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -19,8 +19,8 @@ inspired by watching a little kid navigate a Moodle LMS.
 - **Import and export.** Move a preset to another site as a JSON file. Files are checked before anything is saved.
 - **Nothing from outside.** No external fonts, scripts or services.
 
-In this version, the theme shows the colours, corners and navigation of a preset, and its name for "My courses". The other
-words and the course defaults are stored, but not used yet.
+In this version, the theme shows the colours, corners and navigation of a preset, its name for "My courses", and opens the
+activities it names in the focus view. The other words and the course defaults are stored, but not used yet.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ words and the course defaults are stored, but not used yet.
 - **Use on this site** changes the look of the whole site.
 - **Apply to category** gives a category its own preset. Kenda's own elements use its colours; buttons and links in the
   content keep the colours of the site.
-- Colours and corners in the settings of the theme win over the preset of the site.
+- Colours, corners and the focus view in the settings of the theme win over the preset.
 
 ## Changing the navigation
 
