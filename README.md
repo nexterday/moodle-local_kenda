@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.4.0, not ready for production.
+**Status:** development version 0.5.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -15,7 +15,9 @@ inspired by watching a little kid navigate a Moodle LMS.
   nearest category that has one.
 - **Links of your own.** Add pages to the navigation of the theme, for everybody or only for some roles, cohorts or values of a
   profile field.
-- **Pinned pages.** Everybody can keep up to ten pages at hand in the navigation.
+- **Inbox.** One list of what is overdue, what is due in the next 30 days and which notifications are new. Put something off, and
+  it comes back in time: a day before it is due at the latest.
+- **Pinned pages.** Everybody can keep up to ten pages at hand in the navigation, and sort them on the page of the inbox.
 - **Import and export.** Move a preset to another site as a JSON file. Files are checked before anything is saved.
 - **Nothing from outside.** No external fonts, scripts or services.
 
@@ -77,7 +79,7 @@ Colours need six digits, and the radius is a number of pixels from 0 to 32. Sett
 | `local/kenda:managenavigation` | Add, change and delete links in the navigation | Manager |
 | `local/kenda:publish` | Reserved for publishing drafts | Manager |
 | `local/kenda:viewtelemetry` | Reserved for the teaching overview | Manager, teacher, non-editing teacher |
-| `local/kenda:managepins` | Pin pages | Authenticated user |
+| `local/kenda:managepins` | Pin pages and put off things in the inbox | Authenticated user |
 
 ## Web services
 
@@ -88,13 +90,12 @@ Colours need six digits, and the radius is a number of pixels from 0 to 32. Sett
 
 ## Privacy
 
-The plugin stores the pages that a person pinned, with their titles. They are exported and deleted with the data of the
-person. There is also a table for saved versions of the configuration, which later versions will use; they stay without the
-name when a person is deleted.
+The plugin stores the pages that a person pinned and the things in the inbox that they put off, with their titles. They are
+exported and deleted with the data of the person. There is also a table for saved versions of the configuration, which later
+versions will use; they stay without the name when a person is deleted.
 
 ## Roadmap
 
-- An inbox for what needs attention
 - Overviews for students, teachers and administrators
 - A studio to edit presets and navigation, with drafts and rollback
 

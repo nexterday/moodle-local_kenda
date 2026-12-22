@@ -65,7 +65,11 @@ class shell_provider {
             features: array_intersect_key($navigation['features'], shell_config::FEATURES),
             terms: $terms + $base->terms,
             pins: $isvisitor ? $base->pins : [...$base->pins, ...$this->get_pins()],
-            tools: $isvisitor ? $base->tools : [...$base->tools, ...$this->get_tools()],
+            tools: $isvisitor ? $base->tools : [
+                ...$base->tools,
+                ...$this->get_inbox($navigation['features']['inbox']),
+                ...$this->get_tools(),
+            ],
             stagemodes: $this->get_stage_modes($preset->config['stage']['modules']),
         );
     }
@@ -133,6 +137,17 @@ class shell_provider {
     public static function create_pin(string $url, string $title, int $index = 0): shell_item {
         $label = format_string($title, true, ['context' => context_system::instance()]);
         return new shell_item("pin{$index}", $label, new moodle_url($url), 'i/star', false, ['data-kenda-pin' => $url]);
+    }
+
+    /**
+     * Returns the link to the inbox.
+     *
+     * @param bool $enabled Whether the preset has the inbox.
+     * @return shell_item[]
+     */
+    private function get_inbox(bool $enabled): array {
+        $url = new moodle_url('/local/kenda/inbox.php');
+        return $enabled ? [new shell_item('inbox', get_string('inbox', 'local_kenda'), $url, 'i/notifications')] : [];
     }
 
     /**

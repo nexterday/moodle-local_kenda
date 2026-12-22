@@ -2,6 +2,12 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.5.0
+
+- Needs version 0.6.0 of the Kenda theme. Upgrade both together.
+- The presets for universities and for medicine show the inbox, those for companies and for schools do not. Export a preset and
+  change `inbox` under `navigation.features` to choose something else.
+
 ## 0.4.0
 
 - Needs version 0.5.0 of the Kenda theme. Upgrade both together.

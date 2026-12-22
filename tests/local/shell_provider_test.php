@@ -121,9 +121,15 @@ final class shell_provider_test extends \advanced_testcase {
         $ids = $this->get_ids($config->items['learning']);
         $this->assertSame("node{$id}", end($ids));
         $this->assertSame('Home', $config->pins[0]->label);
-        $this->assertSame('true', $config->tools[0]->attributes['aria-pressed']);
-        $this->assertSame('Cells & more', $config->tools[0]->attributes['data-title']);
-        $this->assertSame('false', $this->build($this->getDataGenerator()->create_course())->tools[0]->attributes['aria-pressed']);
+        $this->assertSame(['inbox', 'pin'], $this->get_ids($config->tools));
+        $this->assertSame('true', $config->tools[1]->attributes['aria-pressed']);
+        $this->assertSame('Cells & more', $config->tools[1]->attributes['data-title']);
+        $this->assertSame('false', $this->build($this->getDataGenerator()->create_course())->tools[1]->attributes['aria-pressed']);
+
+        // This preset does not have the inbox.
+        $presets = new preset_manager();
+        $presets->assign($presets->get_by_shortname('corporate'));
+        $this->assertSame(['pin'], $this->get_ids($this->build()->tools));
     }
 
     /**

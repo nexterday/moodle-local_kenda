@@ -83,13 +83,7 @@ class pin_manager {
 
         $pins = $this->get($userid);
         if (isset($pins[$url])) {
-            $compare = $DB->sql_compare_text('url', 1333) . ' = ' . $DB->sql_compare_text(':url', 1333);
-            $DB->delete_records_select(
-                self::TABLE,
-                "userid = :userid AND itemtype = 'pin' AND {$compare}",
-                ['userid' => $userid, 'url' => $url],
-            );
-            $this->forget($userid);
+            $this->remove($userid, $url);
             return false;
         }
 
@@ -107,6 +101,54 @@ class pin_manager {
         ]);
         $this->forget($userid);
         return true;
+    }
+
+    /**
+     * Removes the pin of a page.
+     *
+     * @param int $userid The person.
+     * @param string $url The page, from the root of this site.
+     */
+    public function remove(int $userid, string $url): void {
+        global $DB;
+
+        $compare = $DB->sql_compare_text('url', 1333) . ' = ' . $DB->sql_compare_text(':url', 1333);
+        $DB->delete_records_select(
+            self::TABLE,
+            "userid = :userid AND itemtype = 'pin' AND {$compare}",
+            ['userid' => $userid, 'url' => $url],
+        );
+        $this->forget($userid);
+    }
+
+    /**
+     * Moves a pin up or down. Nothing happens at the ends of the list, or if the page is not pinned.
+     *
+     * @param int $userid The person.
+     * @param string $url The page, from the root of this site.
+     * @param int $step -1 for up, 1 for down.
+     */
+    public function move(int $userid, string $url, int $step): void {
+        global $DB;
+
+        $records = array_values($DB->get_records(
+            self::TABLE,
+            ['userid' => $userid, 'itemtype' => 'pin'],
+            'sortorder, id',
+            'id, url',
+        ));
+        $from = array_search($url, array_column($records, 'url'), true);
+        if ($from === false || !isset($records[$from + $step])) {
+            return;
+        }
+
+        [$records[$from], $records[$from + $step]] = [$records[$from + $step], $records[$from]];
+        $transaction = $DB->start_delegated_transaction();
+        foreach ($records as $index => $record) {
+            $DB->set_field(self::TABLE, 'sortorder', $index + 1, ['id' => $record->id]);
+        }
+        $transaction->allow_commit();
+        $this->forget($userid);
     }
 
     /**

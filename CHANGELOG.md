@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- **Inbox** in the navigation: dates that are overdue or come up in the next 30 days, and notifications that were not read yet.
+  It has the dates of all activities that use the calendar of Moodle.
+- Things can be put off for three hours, until tomorrow or for a week. They come back a day before they are due at the latest.
+- Pinned pages can be sorted and removed on the page of the inbox, also when the page behind a pin is gone.
+- The options `inbox` and `commandpalette` under `navigation` in a preset count now.
+
 ## 0.4.0
 
 - The options under `exam` in a preset count on the exam page of the theme: `calmtimer` for the quiet remaining time and
