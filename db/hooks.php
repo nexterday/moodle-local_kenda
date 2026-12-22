@@ -31,6 +31,10 @@ $callbacks = [
         'callback' => [\local_kenda\hook_callbacks::class, 'site_tokens'],
     ],
     [
+        'hook' => \theme_kenda\hook\build_shell::class,
+        'callback' => [\local_kenda\hook_callbacks::class, 'build_shell'],
+    ],
+    [
         'hook' => \core\hook\output\before_standard_head_html_generation::class,
         'callback' => [\local_kenda\hook_callbacks::class, 'before_standard_head_html_generation'],
     ],

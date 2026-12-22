@@ -2,6 +2,11 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.2.0
+
+- Needs version 0.3.0 of the Kenda theme. Upgrade both together.
+- The entries of the active preset now appear in the navigation. Check them before you upgrade a site with its own preset.
+
 ## 0.1.0
 
 First development version, nothing to upgrade from. The format of presets, the database and the web service may still change

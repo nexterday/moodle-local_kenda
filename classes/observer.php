@@ -18,6 +18,7 @@ namespace local_kenda;
 
 use core\event\course_category_deleted;
 use core\event\user_deleted;
+use local_kenda\local\pin_manager;
 use local_kenda\local\preset_manager;
 
 /**
@@ -44,8 +45,6 @@ class observer {
      * @param user_deleted $event The event.
      */
     public static function user_deleted(user_deleted $event): void {
-        global $DB;
-
-        $DB->delete_records('local_kenda_user_pins', ['userid' => $event->objectid]);
+        (new pin_manager())->delete_all((int) $event->objectid);
     }
 }

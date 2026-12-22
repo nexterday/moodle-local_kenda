@@ -26,6 +26,7 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use local_kenda\local\pin_manager;
 
 /**
  * Privacy information: pins belong to a person, saved versions remember who saved them.
@@ -128,7 +129,7 @@ class provider implements
         global $DB;
 
         if ($context instanceof context_user) {
-            $DB->delete_records(self::PINS, ['userid' => $context->instanceid]);
+            (new pin_manager())->delete_all((int) $context->instanceid);
         } else if ($context instanceof context_system) {
             $DB->set_field(self::DRAFTS, 'userid', 0);
         }
@@ -166,7 +167,7 @@ class provider implements
 
         foreach ($userids as $userid) {
             if (self::is_own_context($context, $userid)) {
-                $DB->delete_records(self::PINS, ['userid' => $userid]);
+                (new pin_manager())->delete_all($userid);
             } else if ($context instanceof context_system) {
                 $DB->set_field(self::DRAFTS, 'userid', 0, ['userid' => $userid]);
             }

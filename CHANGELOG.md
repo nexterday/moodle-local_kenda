@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- The theme shows the navigation of the preset, with a rail at the side or a bar at the top.
+- Page to add links to the navigation, for everybody or for some roles, cohorts or values of a profile field.
+- Pinned pages, with the web service `local_kenda_toggle_pin`.
+- Events when links are added, changed or deleted.
+
 ## 0.1.0
 
 - Presets for universities, medicine and labs, companies, and schools and bootcamps, with colours, corners, words, navigation

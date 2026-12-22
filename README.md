@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.1.0, not ready for production.
+**Status:** development version 0.2.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -13,11 +13,14 @@ inspired by watching a little kid navigate a Moodle LMS.
   labs, company, or school and bootcamp.
 - **Categories with their own look.** A faculty or department can use its own preset. Courses in subcategories follow the
   nearest category that has one.
+- **Links of your own.** Add pages to the navigation of the theme, for everybody or only for some roles, cohorts or values of a
+  profile field.
+- **Pinned pages.** Everybody can keep up to ten pages at hand in the navigation.
 - **Import and export.** Move a preset to another site as a JSON file. Files are checked before anything is saved.
 - **Nothing from outside.** No external fonts, scripts or services.
 
-In this version, the theme shows the colours and corners of a preset. Its words, navigation and course defaults are stored,
-but not shown yet.
+In this version, the theme shows the colours, corners and navigation of a preset, and its name for "My courses". The other
+words and the course defaults are stored, but not used yet.
 
 ## Requirements
 
@@ -40,6 +43,16 @@ but not shown yet.
   content keep the colours of the site.
 - Colours and corners in the settings of the theme win over the preset of the site.
 
+## Changing the navigation
+
+**Site administration > Appearance > Kenda navigation**
+
+- Links appear after the entries of the preset, in the space you choose: learning, teaching or administration.
+- Everything you fill in under **Who sees the link** has to be true for a person. With several roles or cohorts, one of them is
+  enough. A role counts if the person has it anywhere on the site.
+- A hidden link is not a locked door. The page it leads to decides who may open it.
+- A site can have up to 100 links.
+
 ## Preset files
 
 Export a preset to get a complete example. Only `schema`, `shortname` and `name` are required:
@@ -61,25 +74,27 @@ Colours need six digits, and the radius is a number of pixels from 0 to 32. Sett
 | Capability | Allows to | Default roles |
 | --- | --- | --- |
 | `local/kenda:managepresets` | Choose, import and delete presets; also in a single category through the web service | Manager |
-| `local/kenda:managenavigation` | Reserved for the navigation editor | Manager |
+| `local/kenda:managenavigation` | Add, change and delete links in the navigation | Manager |
 | `local/kenda:publish` | Reserved for publishing drafts | Manager |
 | `local/kenda:viewtelemetry` | Reserved for the teaching overview | Manager, teacher, non-editing teacher |
-| `local/kenda:managepins` | Reserved for pinned pages | Authenticated user |
+| `local/kenda:managepins` | Pin pages | Authenticated user |
 
 ## Web services
 
 | Function | Purpose |
 | --- | --- |
 | `local_kenda_apply_preset` | Uses a preset for the site or for a category |
+| `local_kenda_toggle_pin` | Pins a page for the current person, or removes the pin |
 
 ## Privacy
 
-The plugin has tables for pinned pages and for saved versions of the configuration, which later versions will use. The
-privacy provider already covers them. Pins are deleted with the person, saved versions stay without the name.
+The plugin stores the pages that a person pinned, with their titles. They are exported and deleted with the data of the
+person. There is also a table for saved versions of the configuration, which later versions will use; they stay without the
+name when a person is deleted.
 
 ## Roadmap
 
-- Navigation, pins and an inbox in the shell of the theme
+- An inbox for what needs attention
 - Overviews for students, teachers and administrators
 - A studio to edit presets and navigation, with drafts and rollback
 

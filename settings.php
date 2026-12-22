@@ -31,3 +31,9 @@ $ADMIN->add('appearance', new admin_externalpage(
     new moodle_url('/local/kenda/presets.php'),
     'local/kenda:managepresets',
 ));
+$ADMIN->add('appearance', new admin_externalpage(
+    'local_kenda_navigation',
+    new lang_string('navigation', 'local_kenda'),
+    new moodle_url('/local/kenda/navigation.php'),
+    'local/kenda:managenavigation',
+));

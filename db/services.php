@@ -33,4 +33,11 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/kenda:managepresets',
     ],
+    'local_kenda_toggle_pin' => [
+        'classname' => \local_kenda\external\toggle_pin::class,
+        'description' => 'Pins a page to the navigation of the current person, or removes the pin.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/kenda:managepins',
+    ],
 ];

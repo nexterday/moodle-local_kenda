@@ -19,7 +19,9 @@ namespace local_kenda;
 use core\hook\output\before_standard_head_html_generation;
 use html_writer;
 use local_kenda\local\preset_manager;
+use local_kenda\local\shell_provider;
 use moodle_page;
+use theme_kenda\hook\build_shell;
 use theme_kenda\hook\site_tokens;
 
 /**
@@ -59,6 +61,22 @@ class hook_callbacks {
         $preset = $path ? $manager->get_category_preset($path) : null;
         if ($preset) {
             $hook->add_html(html_writer::tag('style', $preset->get_tokens()->get_css()));
+        }
+    }
+
+    /**
+     * Fills the navigation of the theme.
+     *
+     * @param build_shell $hook The hook.
+     */
+    public static function build_shell(build_shell $hook): void {
+        if (!self::is_ready()) {
+            return;
+        }
+        $config = (new shell_provider($hook->page))->get_config($hook->get_config());
+        $hook->set_config($config);
+        if ($config->tools) {
+            $hook->page->requires->js_call_amd('local_kenda/pins', 'init');
         }
     }
 

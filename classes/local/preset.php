@@ -60,7 +60,7 @@ final class preset {
      * @return string HTML.
      */
     public function get_name(): string {
-        return $this->format($this->config['name']);
+        return self::format_text($this->config['name']);
     }
 
     /**
@@ -69,7 +69,7 @@ final class preset {
      * @return string HTML, empty if the preset does not say.
      */
     public function get_industry(): string {
-        return $this->format($this->config['industry']);
+        return self::format_text($this->config['industry']);
     }
 
     /**
@@ -80,7 +80,7 @@ final class preset {
      */
     public function get_term(string $term): ?string {
         $text = $this->config['terminology'][$term] ?? null;
-        return $text === null ? null : $this->format($text);
+        return $text === null ? null : self::format_text($text);
     }
 
     /**
@@ -101,7 +101,7 @@ final class preset {
      */
     public function export(): string {
         return json_encode(
-            $this->resolve($this->config),
+            self::resolve($this->config),
             JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,
         ) . "\n";
     }
@@ -112,11 +112,11 @@ final class preset {
      * @param array $config A part of the configuration.
      * @return array|string
      */
-    private function resolve(array $config): array|string {
+    private static function resolve(array $config): array|string {
         if (array_keys($config) === ['string']) {
             return get_string($config['string'], 'local_kenda');
         }
-        return array_map(fn($value) => is_array($value) ? $this->resolve($value) : $value, $config);
+        return array_map(fn($value) => is_array($value) ? self::resolve($value) : $value, $config);
     }
 
     /**
@@ -125,9 +125,9 @@ final class preset {
      * @param string|array $text The text or a reference to a language string.
      * @return string HTML.
      */
-    private function format(string|array $text): string {
+    public static function format_text(string|array $text): string {
         if (is_array($text)) {
-            $text = $this->resolve($text);
+            $text = self::resolve($text);
         }
         return format_string($text, true, ['context' => context_system::instance()]);
     }
