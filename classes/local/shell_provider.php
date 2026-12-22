@@ -32,6 +32,9 @@ use theme_kenda\local\stage_modes;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class shell_provider {
+    /** @var string[] What the presets call the features of courses, by the names of the theme. */
+    private const COURSE_FEATURES = ['courseline' => 'minimap', 'coursenext' => 'nextdock', 'quickadd' => 'slashinserter'];
+
     /**
      * Prepares the navigation of a page.
      *
@@ -55,6 +58,7 @@ class shell_provider {
     public function get_config(shell_config $base): shell_config {
         $preset = $this->presets->get_page_preset($this->page);
         $navigation = $preset->config['navigation'];
+        $course = $preset->config['course'];
         $terms = array_filter(['course' => $preset->get_term('course'), 'courses' => $preset->get_term('courses')]);
         $isvisitor = !isloggedin() || isguestuser();
         $facts = new user_facts($this->page);
@@ -64,7 +68,8 @@ class shell_provider {
             variant: $navigation['shell'],
             items: $isvisitor ? $base->items : $this->get_items($navigation['items'], $base->items, $facts),
             spaces: $navigation['spaces'],
-            features: array_intersect_key($navigation['features'], shell_config::FEATURES),
+            features: array_intersect_key($navigation['features'], shell_config::FEATURES)
+                + array_map(fn(string $name) => $course['features'][$name], self::COURSE_FEATURES),
             terms: $terms + $base->terms,
             pins: $isvisitor ? $base->pins : [...$base->pins, ...$this->get_pins()],
             tools: $isvisitor ? $base->tools : [
@@ -75,6 +80,7 @@ class shell_provider {
             stagemodes: $this->get_stage_modes($preset->config['stage']['modules']),
             simple: $base->simple || (!$isvisitor && $rules->apply_to($this->page, $facts)),
             simplepreview: $base->simplepreview || $rules->has_any(),
+            courselayout: $course['layout'],
         );
     }
 

@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.6.0, not ready for production.
+**Status:** development version 0.7.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -23,7 +23,7 @@ inspired by watching a little kid navigate a Moodle LMS.
 - **Nothing from outside.** No external fonts, scripts or services.
 
 In this version, the theme shows the colours, corners and navigation of a preset, its name for "My courses", and opens the
-activities it names in the focus view. The other words and the course defaults are stored, but not used yet.
+activities it names in the focus view, and starts courses with its layout. The other words are stored, but not used yet.
 
 ## Requirements
 

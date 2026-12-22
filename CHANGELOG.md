@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- The course defaults of a preset count now: `layout` is how courses start, and `minimap`, `nextdock` and `slashinserter` are the line
+  with the units, the next step in it, and the window for adding something. `missionbrief` has no effect yet.
+
 ## 0.6.0
 
 - Page to give Simple view of the theme to the courses of some categories or to the members of some cohorts. Changes are in the log

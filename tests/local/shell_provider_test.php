@@ -22,6 +22,7 @@ use moodle_page;
 use moodle_url;
 use PHPUnit\Framework\Attributes\CoversClass;
 use theme_kenda\hook\build_shell;
+use theme_kenda\local\course_layout;
 use theme_kenda\local\shell_builder;
 use theme_kenda\local\shell_config;
 use theme_kenda\local\shell_item;
@@ -95,6 +96,24 @@ final class shell_provider_test extends \advanced_testcase {
         $this->assertSame(shell_config::RAIL, $config->variant);
         $this->assertSame('My quests', $config->terms['courses']);
         $this->assertContains('badges', $this->get_ids($config->items['learning']));
+    }
+
+    /**
+     * The preset also says how courses start, and which help there is in them.
+     */
+    public function test_courses(): void {
+        $presets = new preset_manager();
+        $presets->assign($presets->get_by_shortname('corporate'));
+        $config = $this->build();
+        $this->assertSame(course_layout::PLAYLIST, $config->courselayout);
+        $this->assertFalse($config->features['courseline']);
+        $this->assertTrue($config->features['coursenext']);
+        $this->assertTrue($config->features['quickadd']);
+
+        $presets->assign($presets->get_by_shortname('university'));
+        $config = $this->build();
+        $this->assertSame(course_layout::SYLLABUS, $config->courselayout);
+        $this->assertTrue($config->features['courseline']);
     }
 
     /**

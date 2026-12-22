@@ -2,6 +2,11 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.7.0
+
+- Needs version 0.10.0 of the Kenda theme. Upgrade both together.
+- Courses that did not choose a layout start with the one of the preset. The setting of the theme and the choice of a course win.
+
 ## 0.6.0
 
 - Needs version 0.9.0 of the Kenda theme. Upgrade both together.
