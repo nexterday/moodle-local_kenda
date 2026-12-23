@@ -25,6 +25,7 @@ use core\output\templatable;
 use local_kenda\local\course_pulse;
 use local_kenda\local\grading_item;
 use local_kenda\local\grading_queue;
+use local_kenda\local\start_rules;
 use local_kenda\local\teaching_courses;
 use moodle_url;
 use stdClass;
@@ -205,7 +206,7 @@ class teaching_overview implements renderable, templatable {
         return [
             'name' => 'stuck',
             'title' => get_string('stopped', 'local_kenda'),
-            'intro' => get_string('stopped_desc', 'local_kenda'),
+            'intro' => get_string('stopped_desc', 'local_kenda', start_rules::get_number('stoppeddays')),
             'rows' => array_slice($steps, 0, self::ROWS),
             'empty' => get_string('stoppednone', 'local_kenda'),
         ];

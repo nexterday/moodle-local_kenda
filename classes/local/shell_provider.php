@@ -38,13 +38,10 @@ class shell_provider {
      * Prepares the navigation of a page.
      *
      * @param moodle_page $page The page.
-     * @param preset_manager $presets The presets.
      */
     public function __construct(
         /** @var moodle_page The page. */
         private readonly moodle_page $page,
-        /** @var preset_manager The presets. */
-        private readonly preset_manager $presets = new preset_manager(),
     ) {
     }
 
@@ -55,7 +52,8 @@ class shell_provider {
      * @return shell_config
      */
     public function get_config(shell_config $base): shell_config {
-        $preset = $this->presets->get_page_preset($this->page);
+        $look = page_look::for_page($this->page);
+        $preset = $look->preset;
         $navigation = $preset->config['navigation'];
         $course = $preset->config['course'];
         $terms = array_filter(['course' => $preset->get_term('course'), 'courses' => $preset->get_term('courses')]);
@@ -79,8 +77,9 @@ class shell_provider {
             menu: [...$base->menu, ...$this->get_menu($isvisitor ? null : $facts)],
             simple: $base->simple || (!$isvisitor && $rules->apply_to($this->page, $facts)),
             simplepreview: $base->simplepreview || $rules->has_any(),
-            courselayout: $course['layout'],
+            courselayout: $look->layout ?: $course['layout'],
             cards: decks::get_cards('learning'),
+            above: $base->above . (new page_additions($this->page))->get_html(),
         );
     }
 

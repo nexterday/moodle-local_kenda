@@ -23,6 +23,7 @@ use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
 use local_kenda\local\preset_manager;
+use local_kenda\local\studio\version_manager;
 
 /**
  * Web service that uses a preset for the site or for a category.
@@ -64,7 +65,12 @@ class apply_preset extends external_api {
 
         $manager = new preset_manager();
         $preset = $manager->get_by_shortname($params['shortname']);
-        $manager->assign($preset, $params['categoryid']);
+        $assign = fn() => $manager->assign($preset, $params['categoryid']);
+        if ($params['categoryid']) {
+            $assign();
+        } else {
+            (new version_manager())->change(html_entity_decode($preset->get_name(), ENT_QUOTES, 'UTF-8'), $assign);
+        }
 
         return ['presetid' => $preset->id, 'categoryid' => $params['categoryid']];
     }

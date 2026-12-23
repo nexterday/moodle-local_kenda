@@ -33,6 +33,13 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/kenda:managepresets',
     ],
+    'local_kenda_move_node' => [
+        'classname' => \local_kenda\external\move_node::class,
+        'description' => 'Moves a link that the site added to the navigation.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/kenda:managenavigation',
+    ],
     'local_kenda_toggle_pin' => [
         'classname' => \local_kenda\external\toggle_pin::class,
         'description' => 'Pins a page to the navigation of the current person, or removes the pin.',

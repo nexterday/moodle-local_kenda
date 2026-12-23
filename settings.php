@@ -26,6 +26,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $ADMIN->add('appearance', new admin_externalpage(
+    'local_kenda_studio',
+    new lang_string('studio', 'local_kenda'),
+    new moodle_url('/local/kenda/studio.php'),
+    'local/kenda:managepresets',
+));
+$ADMIN->add('appearance', new admin_externalpage(
     'local_kenda_presets',
     new lang_string('presets', 'local_kenda'),
     new moodle_url('/local/kenda/presets.php'),
@@ -42,4 +48,10 @@ $ADMIN->add('appearance', new admin_externalpage(
     new lang_string('simpleview', 'local_kenda'),
     new moodle_url('/local/kenda/simpleview.php'),
     'local/kenda:managenavigation',
+));
+$ADMIN->add('reports', new admin_externalpage(
+    'local_kenda_changed',
+    new lang_string('changedsettings', 'local_kenda'),
+    new moodle_url('/local/kenda/changed.php'),
+    'moodle/site:config',
 ));

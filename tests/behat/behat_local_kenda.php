@@ -32,12 +32,18 @@ class behat_local_kenda extends behat_base {
     /**
      * Returns the address of a page.
      *
-     * | Page        | Description               |
-     * | Presets     | Choose, import and export |
-     * | Navigation  | Links of the site         |
-     * | Inbox       | Inbox of the person       |
-     * | Grading     | What waits for a grade    |
-     * | Simple view | Who gets Simple view      |
+     * | Page           | Description               |
+     * | Presets        | Choose, import and export |
+     * | Navigation     | Links of the site         |
+     * | Inbox          | Inbox of the person       |
+     * | Grading        | What waits for a grade    |
+     * | Simple view    | Who gets Simple view      |
+     * | Studio         | Look of the site          |
+     * | Start pages    | Cards of the start pages  |
+     * | Additions      | Switches of the additions |
+     * | Versions       | Published versions        |
+     * | Changed        | Changed settings          |
+     * | Administration | Site administration       |
      *
      * @param string $page Name of the page.
      * @return moodle_url
@@ -48,6 +54,12 @@ class behat_local_kenda extends behat_base {
             'navigation' => new moodle_url('/local/kenda/navigation.php'),
             'simple view' => new moodle_url('/local/kenda/simpleview.php'),
             'grading' => new moodle_url('/local/kenda/grading.php'),
+            'studio' => new moodle_url('/local/kenda/studio.php'),
+            'start pages', 'additions', 'versions' => new moodle_url('/local/kenda/studio.php', [
+                'section' => strtok(strtolower($page), ' '),
+            ]),
+            'administration' => new moodle_url('/admin/search.php'),
+            'changed' => new moodle_url('/local/kenda/changed.php'),
             'inbox' => new moodle_url('/local/kenda/inbox.php'),
             default => throw new Exception("Unrecognised page '{$page}'."),
         };

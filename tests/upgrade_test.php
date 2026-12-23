@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\CoversFunction;
 #[CoversFunction('xmldb_local_kenda_upgrade')]
 final class upgrade_test extends \advanced_testcase {
     /**
-     * The presets that come with the plugin lose what has no effect any more, and the table fits its description.
+     * The presets that come with the plugin lose what has no effect any more, and the tables fit their description.
      */
     public function test_presets_and_table(): void {
         global $CFG, $DB;
@@ -41,14 +41,17 @@ final class upgrade_test extends \advanced_testcase {
         $old = json_decode($DB->get_field('local_kenda_presets', 'configjson', ['shortname' => 'medical']), true);
         $old['stage'] = ['modules' => ['mod_quiz']];
         $DB->set_field('local_kenda_presets', 'configjson', json_encode($old), ['shortname' => 'medical']);
+        $DB->get_manager()->drop_field(new \xmldb_table('local_kenda_assignments'), new \xmldb_field('lookjson'));
         set_config('version', 2026122207, 'local_kenda');
 
         $this->assertTrue(xmldb_local_kenda_upgrade(2026122207));
         $config = (new preset_manager())->get_by_shortname('medical')->config;
         $this->assertArrayNotHasKey('stage', $config);
-        $this->assertSame([], $DB->get_manager()->check_database_schema(
+        $errors = $DB->get_manager()->check_database_schema(
             $DB->get_manager()->get_install_xml_schema(),
             ['extratables' => false],
-        )['local_kenda_nav_nodes'] ?? []);
+        );
+        $this->assertSame([], $errors['local_kenda_nav_nodes'] ?? []);
+        $this->assertSame([], $errors['local_kenda_assignments'] ?? []);
     }
 }

@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_kenda/category_page
+
+    The look of a category.
+
+    Context variables required for this template:
+    * form - HTML of the form.
+    * sample - See local_kenda/look_sample.
+
+    Example context (json):
+    {
+        "form": "<form></form>",
+        "sample": {
+            "looks": "{}",
+            "fonts": "{}"
+        }
+    }
+}}
+<p>{{#str}}categorylook_intro, local_kenda{{/str}}</p>
+<div class="row">
+    <div class="col-lg-8" data-region="local-kenda-look">{{{form}}}</div>
+    <div class="col-lg-4">{{#sample}}{{> local_kenda/look_sample }}{{/sample}}</div>
+</div>

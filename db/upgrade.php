@@ -55,5 +55,16 @@ function xmldb_local_kenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122301, 'local', 'kenda');
     }
 
+    if ($oldversion < 2026122302) {
+        // Categories can change the look of their preset.
+        $table = new xmldb_table('local_kenda_assignments');
+        $field = new xmldb_field('lookjson', XMLDB_TYPE_TEXT, null, null, null, null, null, 'presetid');
+        if (!$DB->get_manager()->field_exists($table, $field)) {
+            $DB->get_manager()->add_field($table, $field);
+        }
+
+        upgrade_plugin_savepoint(true, 2026122302, 'local', 'kenda');
+    }
+
     return true;
 }

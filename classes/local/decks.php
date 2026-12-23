@@ -17,9 +17,10 @@
 namespace local_kenda\local;
 
 use context_system;
+use local_kenda\local\studio\preview;
 
 /**
- * What the dashboard shows in each space, as the preset of the site says.
+ * What the dashboard shows in each space, as the Studio or the preset of the site says.
  *
  * @package    local_kenda
  * @copyright  2026 Nexterday {@link https://github.com/Nexterday}
@@ -28,26 +29,38 @@ use context_system;
  */
 class decks {
     /** @var string[][] The cards that exist, by space. The next step always comes first for people who learn. */
-    private const READY = [
+    public const READY = [
         'learning' => ['deadlines', 'grades', 'courses', 'goal'],
         'teaching' => ['grading', 'atrisk', 'stuck', 'coursehealth'],
-        'admin' => ['adminhub', 'plugins'],
+        'admin' => ['adminhub', 'plugins', 'drafts'],
     ];
 
     /**
      * Returns the cards for the current person.
      *
      * @param string $space The space.
-     * @param preset|null $preset The preset, null for the one of the site.
+     * @param preset|null $preset A preset to look at, null for what the site shows.
      * @return string[] In the order of the preset.
      */
     public static function get_cards(string $space, ?preset $preset = null): array {
         if ($space === 'admin' && !has_capability('moodle/site:config', context_system::instance())) {
             return [];
         }
-        $preset ??= (new preset_manager())->get_site_preset();
-        $cards = preset_schema::clean_cards($space, $preset->config['decks'][$space] ?? []);
+        $cards = $preset ? null : (preview::get_start() ?? start_rules::load())->cards[$space] ?? null;
+        $cards ??= self::get_preset_cards($space, $preset);
         return array_values(array_intersect($cards, self::READY[$space] ?? []));
+    }
+
+    /**
+     * Returns the cards of a preset.
+     *
+     * @param string $space The space.
+     * @param preset|null $preset The preset, null for the one of the site.
+     * @return string[]
+     */
+    public static function get_preset_cards(string $space, ?preset $preset = null): array {
+        $preset ??= preview::get_site()['preset'] ?? (new preset_manager())->get_site_preset();
+        return preset_schema::clean_cards($space, $preset->config['decks'][$space] ?? []);
     }
 
     /**

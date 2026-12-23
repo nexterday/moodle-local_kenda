@@ -106,6 +106,9 @@ class navigation_page implements renderable, templatable {
         foreach ($nodes as $index => $node) {
             $rows[] = [
                 'id' => $node->id,
+                'parentid' => $node->parentid,
+                'name' => html_entity_decode($node->get_label(), ENT_QUOTES, 'UTF-8'),
+                'movetitle' => get_string('movename', 'local_kenda', html_entity_decode($node->get_label(), ENT_QUOTES, 'UTF-8')),
                 'label' => $node->get_label(),
                 'icon' => $output->pix_icon($node->icon, ''),
                 'url' => $node->get_url()->out(false),

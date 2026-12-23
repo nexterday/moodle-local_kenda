@@ -1,0 +1,54 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_kenda/look_sample
+
+    A small piece of a page that shows what is typed in the form beside it. The script local_kenda/studio fills it.
+
+    Context variables required for this template:
+    * looks - The presets by technical name as JSON: primary, accent, radius, font, course.
+    * fonts - The fonts by name as JSON.
+
+    Example context (json):
+    {
+        "looks": "{}",
+        "fonts": "{}"
+    }
+}}
+<section class="local-kenda-sample" data-region="local-kenda-sample" data-looks="{{looks}}" data-fonts="{{fonts}}"
+         aria-labelledby="local-kenda-sample-title" hidden>
+    <h3 class="h5" id="local-kenda-sample-title">{{#str}}sample, local_kenda{{/str}}</h3>
+    <div class="local-kenda-sample-page border">
+        <div class="local-kenda-sample-bar" data-region="local-kenda-sample-logo"></div>
+        <p class="local-kenda-sample-course" data-region="local-kenda-sample-course"></p>
+        <p>{{#str}}sampletext, local_kenda{{/str}}
+            <span class="local-kenda-sample-link">{{#str}}samplelink, local_kenda{{/str}}</span>.</p>
+        <span class="local-kenda-sample-button">{{#str}}samplebutton, local_kenda{{/str}}</span>
+    </div>
+    <p class="small mt-2" data-region="local-kenda-contrast" aria-live="polite"></p>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-action="local-kenda-logo-colour">{{!
+            }}{{#str}}colourfromlogo, local_kenda{{/str}}</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-action="local-kenda-undo" disabled>{{!
+            }}{{#str}}undochange, local_kenda{{/str}}</button>
+    </div>
+</section>
+{{#js}}
+require(['local_kenda/studio'], function(studio) {
+    studio.init();
+});
+{{/js}}

@@ -22,7 +22,7 @@ use stdClass;
 /**
  * Finds the steps of a course before which several people stopped.
  *
- * A person stopped if the last step was done more than a week ago, and the one that follows in the course is not done.
+ * A person stopped if the last step was done some time ago, a week by default, and the one that follows in the course is not done.
  *
  * @package    local_kenda
  * @copyright  2026 Nexterday {@link https://github.com/Nexterday}
@@ -30,9 +30,6 @@ use stdClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class stopped_steps {
-    /** @var int Number of people from which on a step is worth a look. Smaller numbers would be about single people. */
-    public const MINIMUM = 3;
-
     /** @var int Largest number of steps. */
     private const LIMIT = 3;
 
@@ -77,6 +74,7 @@ class stopped_steps {
         if (empty($CFG->enablecompletion) || !$this->course->enablecompletion) {
             return [];
         }
+        $minimum = start_rules::get_number('stoppedpeople');
         $steps = $this->get_steps();
         $waiting = [];
         foreach ($this->get_last_steps($people(), array_keys($steps)) as $userid => $cmid) {
@@ -85,7 +83,7 @@ class stopped_steps {
                 $waiting[$next->id][$userid] = true;
             }
         }
-        $waiting = array_filter($waiting, fn(array $users) => count($users) >= self::MINIMUM);
+        $waiting = array_filter($waiting, fn(array $users) => count($users) >= $minimum);
         if (!$waiting) {
             return [];
         }
@@ -100,7 +98,7 @@ class stopped_steps {
             unset($waiting[$record->coursemoduleid][$record->userid]);
         }
         $done->close();
-        $counts = array_filter(array_map('count', $waiting), fn(int $count) => $count >= self::MINIMUM);
+        $counts = array_filter(array_map('count', $waiting), fn(int $count) => $count >= $minimum);
         arsort($counts);
         return array_slice($counts, 0, self::LIMIT, true);
     }
@@ -127,7 +125,7 @@ class stopped_steps {
     }
 
     /**
-     * Finds the last step of the people who have not done any for a week.
+     * Finds the last step of the people who have not done any for some time.
      *
      * @param array $people Query for the people and its parameters.
      * @param int[] $order The activities in their order.
@@ -156,7 +154,7 @@ class stopped_steps {
             $params + self::get_done_params() + self::get_done_params('last') + [
                 'course' => $this->course->id,
                 'samecourse' => $this->course->id,
-                'before' => $this->now - WEEKSECS,
+                'before' => $this->now - start_rules::get_number('stoppeddays') * DAYSECS,
             ],
             0,
             self::MAX_RECORDS,

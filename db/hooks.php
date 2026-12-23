@@ -39,6 +39,10 @@ $callbacks = [
         'callback' => [\local_kenda\hook_callbacks::class, 'build_home'],
     ],
     [
+        'hook' => \theme_kenda\hook\build_logo::class,
+        'callback' => [\local_kenda\hook_callbacks::class, 'build_logo'],
+    ],
+    [
         'hook' => \theme_kenda\hook\build_exam::class,
         'callback' => [\local_kenda\hook_callbacks::class, 'build_exam'],
     ],

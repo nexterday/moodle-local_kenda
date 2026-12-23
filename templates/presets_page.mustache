@@ -24,7 +24,7 @@
     * sesskey - Session key.
     * presets - The presets: id, name, industry, primary, accent, radius, builtin, current, candelete, exporturl.
     * hascategories - Whether any category has its own preset.
-    * categories - Those categories: id, name, preset.
+    * categories - Those categories: id, name, preset, url of the page for its look.
     * categoryform - HTML of the form to choose a preset for a category.
     * importform - HTML of the form to import a preset.
     * settingswin - Whether settings of the theme win over the preset.
@@ -61,7 +61,7 @@
             }
         ],
         "hascategories": true,
-        "categories": [{"id": 3, "name": "Faculty of Medicine", "preset": "Medicine and labs"}],
+        "categories": [{"id": 3, "name": "Faculty of Medicine", "preset": "Medicine and labs", "url": "https://example.com/local/kenda/category.php?categoryid=3"}],
         "categoryform": "<form></form>",
         "importform": "<form></form>",
         "settingswin": true,
@@ -147,8 +147,12 @@
                         <tr>
                             <th scope="row">{{{name}}}</th>
                             <td>{{{preset}}}</td>
-                            <td>
-                                <form method="post" action="{{url}}">
+                            <td class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-outline-secondary btn-sm" href="{{url}}">
+                                    <span aria-hidden="true">{{#str}}edit{{/str}}</span>
+                                    <span class="visually-hidden">{{#str}}editnodename, local_kenda, {{{name}}}{{/str}}</span>
+                                </a>
+                                <form method="post">
                                     <input type="hidden" name="sesskey" value="{{sesskey}}">
                                     <input type="hidden" name="presetaction" value="remove">
                                     <input type="hidden" name="id" value="{{id}}">

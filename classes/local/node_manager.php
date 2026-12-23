@@ -222,6 +222,104 @@ class node_manager {
     }
 
     /**
+     * Moves a link in front of another one in the same place.
+     *
+     * @param node $node The link.
+     * @param int $beforeid The other link, 0 for the end.
+     * @return int[] Ids of all links in the space, in their order, each followed by the links in its list.
+     */
+    public function move_before(node $node, int $beforeid): array {
+        global $DB;
+
+        $all = array_filter($this->get_all(), fn(node $other) => $other->space === $node->space);
+        $ids = array_keys(array_filter(
+            $all,
+            fn(node $other) => $other->parentid === $node->parentid && $other->id !== $node->id,
+        ));
+        $position = array_search($beforeid, $ids, true);
+        array_splice($ids, $position === false ? count($ids) : $position, 0, [$node->id]);
+
+        $transaction = $DB->start_delegated_transaction();
+        foreach ($ids as $index => $id) {
+            $DB->set_field(self::TABLE, 'sortorder', $index + 1, ['id' => $id]);
+        }
+        $transaction->allow_commit();
+        $this->cache->purge();
+        $this->trigger(node_updated::class, $node->id, $node);
+
+        $order = [];
+        $all = array_filter($this->get_all(), fn(node $other) => $other->space === $node->space);
+        foreach (array_filter($all, fn(node $other) => !$other->parentid) as $id => $top) {
+            array_push($order, $id, ...array_keys(array_filter($all, fn(node $other) => $other->parentid === $id)));
+        }
+        return $order;
+    }
+
+    /**
+     * Returns all links without their ids, for a saved version.
+     *
+     * @return array[] Each with the links in its list as children.
+     */
+    public function export(): array {
+        $lists = [];
+        foreach ($this->get_all() as $node) {
+            $lists[$node->parentid][$node->id] = [
+                'space' => $node->space,
+                'label' => $node->label,
+                'url' => $node->url,
+                'icon' => $node->icon,
+                'newtab' => $node->newtab,
+                // A condition that cannot be read stays that way, so that the link stays hidden.
+                'visibility' => $node->visibility ? $node->visibility->to_json() : '-',
+            ];
+        }
+        $links = [];
+        foreach ($lists[0] ?? [] as $id => $link) {
+            $links[] = $link + ['children' => array_values($lists[$id] ?? [])];
+        }
+        return $links;
+    }
+
+    /**
+     * Replaces all links by those of a saved version.
+     *
+     * @param array[] $links What export() returned.
+     */
+    public function replace_all(array $links): void {
+        global $DB;
+
+        $transaction = $DB->start_delegated_transaction();
+        $DB->delete_records(self::TABLE);
+        $this->insert_all($links);
+        $transaction->allow_commit();
+        $this->cache->purge();
+    }
+
+    /**
+     * Adds links to the database.
+     *
+     * @param array[] $links The links.
+     * @param int $parentid The link with the list that they go into, 0 for the top level.
+     */
+    private function insert_all(array $links, int $parentid = 0): void {
+        global $DB;
+
+        foreach ($links as $index => $link) {
+            $id = $DB->insert_record(self::TABLE, (object) [
+                'parentid' => $parentid,
+                'space' => $link['space'],
+                'label' => $link['label'],
+                'url' => $link['url'],
+                'icon' => $link['icon'],
+                'newtab' => (int) $link['newtab'],
+                'visibilityjson' => $link['visibility'],
+                'sortorder' => $index + 1,
+            ]);
+            $this->insert_all($link['children'] ?? [], (int) $id);
+        }
+    }
+
+    /**
      * Deletes a link. The links in its list stay, at the top level.
      *
      * @param node $node The link.

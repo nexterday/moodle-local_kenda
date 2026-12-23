@@ -20,6 +20,7 @@ use core\check\check;
 use core\check\result;
 use local_kenda\local\decks;
 use local_kenda\local\preset_manager;
+use local_kenda\local\studio\version_manager;
 use local_kenda\local\site_health;
 use local_kenda\output\admin_overview;
 use local_kenda\output\grading_page;
@@ -135,7 +136,19 @@ final class overview_test extends \advanced_testcase {
             'decks' => ['teaching' => [], 'admin' => ['drafts']],
         ]));
         $presets->assign($preset);
-        $this->assertSame(['', ''], [$this->build('teaching'), $this->build('admin')]);
+        $this->assertSame('', $this->build('teaching'));
+        $this->assertNotSame('', $this->build('admin'));
+        $html = local_kenda_output_fragment_overview(['space' => 'admin']);
+        $this->assertStringNotContainsString('data-card=', $html);
+
+        // The card says what waits, and what was published last.
+        $manager = new version_manager();
+        $manager->change('Spring & summer', fn() => null);
+        $manager->save_draft('start', ['missing' => 3] + $manager->get_section('start', null), '');
+        $html = local_kenda_output_fragment_overview(['space' => 'admin']);
+        $this->assertStringContainsString('data-card="drafts"', $html);
+        $this->assertStringContainsString('A draft waits to be published', $html);
+        $this->assertStringContainsString('Spring &amp; summer', $html);
     }
 
     /**

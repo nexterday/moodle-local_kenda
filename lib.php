@@ -24,6 +24,7 @@
  */
 
 use local_kenda\local\decks;
+use local_kenda\local\logo_store;
 use local_kenda\output\admin_overview;
 use local_kenda\output\teaching_overview;
 
@@ -50,4 +51,45 @@ function local_kenda_output_fragment_overview(array $args): string {
     $overview = $space === 'admin' ? new admin_overview($cards) : new teaching_overview($cards);
     $output = $PAGE->get_renderer('core');
     return $output->render_from_template('local_kenda/overview_cards', $overview->export_for_template($output));
+}
+
+/**
+ * Sends a logo. Everybody may see it, also on the login page.
+ *
+ * @param stdClass $course The course.
+ * @param stdClass|null $cm The activity.
+ * @param context $context The context.
+ * @param string $filearea The file area.
+ * @param array $args The item id and the name of the file.
+ * @param bool $forcedownload Whether to download the file.
+ * @param array $options More options.
+ * @return bool False if there is no such file.
+ */
+function local_kenda_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []): bool {
+    $file = $context instanceof context_system && $filearea === logo_store::AREA
+        ? logo_store::get_file(implode('/', $args)) : null;
+    if (!$file) {
+        return false;
+    }
+    // A new image always gets a new address.
+    send_stored_file($file, YEARSECS, 0, $forcedownload, ['cacheability' => 'public', 'immutable' => true] + $options);
+}
+
+/**
+ * Adds the page for the look to the navigation of a category.
+ *
+ * @param navigation_node $navigation The navigation.
+ * @param context $context The category.
+ */
+function local_kenda_extend_navigation_category_settings(navigation_node $navigation, context $context): void {
+    if (has_capability('local/kenda:managepresets', $context)) {
+        $navigation->add(
+            get_string('categorylook', 'local_kenda'),
+            new moodle_url('/local/kenda/category.php', ['categoryid' => $context->instanceid]),
+            navigation_node::TYPE_SETTING,
+            null,
+            'local_kenda_category',
+            new pix_icon('i/settings', ''),
+        );
+    }
 }

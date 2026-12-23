@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.9.0, not ready for production.
+**Status:** development version 0.10.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -11,8 +11,8 @@ inspired by watching a little kid navigate a Moodle LMS.
 
 - **Presets.** Colours, corners, words, navigation and course defaults for a kind of institution: university, medicine and
   labs, company, or school and bootcamp.
-- **Categories with their own look.** A faculty or department can use its own preset. Courses in subcategories follow the
-  nearest category that has one.
+- **Categories with their own look.** A faculty or department can use its own preset, colours, logo and layout for courses.
+  Courses in subcategories follow the nearest category that has one.
 - **Links of your own.** Add pages to the navigation of the theme or to the bar at the top, for everybody or only for some roles,
   cohorts or values of a profile field.
 - **Overview for teaching.** The dashboard starts with the work to grade, then the people to check on, the steps where several people
@@ -24,11 +24,16 @@ inspired by watching a little kid navigate a Moodle LMS.
   it comes back in time: a day before it is due at the latest.
 - **Pinned pages.** Everybody can keep up to ten pages at hand in the navigation, and sort them on the page of the inbox.
 - **Simple view for some.** Give Simple view of the theme to the courses of some categories or to the members of some cohorts.
+- **Kenda Studio.** Change the look, the start pages and the additions of Kenda in a draft. Look at the whole site with it, publish it
+  when it is right, and go back to one of the last ten versions if it was not.
+- **A clearer site administration.** It starts with the places that people need most. A button on every page of settings leaves only
+  those that were changed, and a page lists all of them.
 - **Import and export.** Move a preset to another site as a JSON file. Files are checked before anything is saved.
 - **Nothing from outside.** No external fonts, scripts or services.
 
 In this version, the theme shows the colours, corners and navigation of a preset and its name for "My courses", and starts
-courses with its layout. The preset also chooses the cards of the dashboard. The other words are stored, but not used yet.
+courses with its layout. The preset also chooses the cards of the dashboard, unless the Studio does.
+The other words are stored, but not used yet.
 
 ## Requirements
 
@@ -42,6 +47,20 @@ courses with its layout. The preset also chooses the cards of the dashboard. The
 2. Copy this plugin to `local/kenda` (`public/local/kenda` in Moodle 5.1 and later).
 3. Open **Site administration > Notifications** and follow the steps.
 
+## The Studio
+
+**Site administration > Appearance > Kenda Studio**
+
+- **Look**: preset, two colours, corners, letters and logo, with a sample beside the form. It says when a colour is hard to read, and can
+  take the colour of the logo. Whatever is empty follows the preset.
+- **Start pages**: the cards of the dashboard for learning, teaching and administration, and from when on something is worth a look.
+- **Additions**: a switch for everything that Kenda adds to Moodle. These are the same settings as in the theme.
+- What you save is a draft, one for the whole site. Only the Studio and the preview show it. The preview is only for you, shows look,
+  words, navigation and start pages, and ends with a button. It comes close: some shades only change when the draft is published.
+- **Versions** keep the whole configuration: also categories, links of the navigation and Simple view, which are changed at once on their
+  own pages. Going back brings back presets that were deleted since. The state before is kept as a version, too.
+- After publishing, Moodle builds the stylesheet again. Until it is ready, usually within a minute, pages keep the old colours.
+
 ## Choosing a preset
 
 **Site administration > Appearance > Kenda presets**
@@ -49,7 +68,9 @@ courses with its layout. The preset also chooses the cards of the dashboard. The
 - **Use on this site** changes the look of the whole site.
 - **Apply to category** gives a category its own preset. Kenda's own elements use its colours; buttons and links in the
   content keep the colours of the site.
-- Colours and corners in the settings of the theme win over the preset.
+- Colours, corners and letters from the Studio win over the preset. They are settings of the theme.
+- **Kenda look** in the menu of a category changes colours, corners, logo and the layout of courses for this category.
+  People who manage only that category can use it, too. These changes show at once.
 
 ## Changing the navigation
 
@@ -63,6 +84,7 @@ courses with its layout. The preset also chooses the cards of the dashboard. The
 - Everything you fill in under **Who sees the link** has to be true for a person. With several roles or cohorts, one of them is
   enough. A role counts if the person has it anywhere on the site.
 - A hidden link is not a locked door. The page it leads to decides who may open it.
+- Drag a link by its handle to move it, or press the handle and choose the place from a list. The arrows do the same in steps.
 - A site can have up to 100 links.
 
 ## Giving Simple view to some people
@@ -78,6 +100,7 @@ courses with its layout. The preset also chooses the cards of the dashboard. The
 ## The overviews
 
 - They appear on the dashboard in the spaces for teaching and administration, if **Next step on the dashboard** is on in the theme.
+- The Studio changes the cards and the numbers. These are the numbers without a choice:
 - **People to check on** are people who were not in the course for ten days, or who did not hand in at least two assignments that were
   due in the last four weeks. Extensions, overrides and grades count. It is a hint to ask how somebody is, not a judgement.
 - **Where people stopped** lists steps that at least three people have not gone on to for a week. It needs completion tracking.
@@ -105,9 +128,9 @@ Colours need six digits, and the radius is a number of pixels from 0 to 32. Sett
 
 | Capability | Allows to | Default roles |
 | --- | --- | --- |
-| `local/kenda:managepresets` | Choose, import and delete presets; also in a single category through the web service | Manager |
+| `local/kenda:managepresets` | Use the Studio, save a draft and look at it; choose, import and delete presets; in a category: change its look | Manager |
 | `local/kenda:managenavigation` | Add, change and delete links in the navigation; choose who gets Simple view | Manager |
-| `local/kenda:publish` | Reserved for publishing drafts | Manager |
+| `local/kenda:publish` | Publish or discard the draft, and go back to a version | Manager |
 | `local/kenda:viewtelemetry` | See how people are doing in a course on the overview for teaching | Manager, teacher, non-editing teacher |
 | `local/kenda:managepins` | Pin pages and put off things in the inbox | Authenticated user |
 
@@ -121,13 +144,14 @@ Plugins with other work that people grade can add it to **To grade**. Listen to 
 | Function | Purpose |
 | --- | --- |
 | `local_kenda_apply_preset` | Uses a preset for the site or for a category |
+| `local_kenda_move_node` | Moves a link of the navigation |
 | `local_kenda_toggle_pin` | Pins a page for the current person, or removes the pin |
 
 ## Privacy
 
 The plugin stores the pages that a person pinned and the things in the inbox that they put off, with their titles. They are
-exported and deleted with the data of the person. There is also a table for saved versions of the configuration, which later
-versions will use; they stay without the name when a person is deleted.
+exported and deleted with the data of the person. Versions of the configuration are stored with the person who saved them; they stay
+without the name when a person is deleted. The browser remembers until its tab is closed whether only changed settings are shown.
 
 The overviews store nothing about people. What they show is calculated from the data of Moodle and kept in the cache for a short time.
 
@@ -138,9 +162,13 @@ The overviews store nothing about people. What they show is calculated from the 
 - For anonymous submissions and for teams, the grading page opens without choosing a person.
 - The overview for teaching looks at ten running courses at most.
 
+- There is one draft for the whole site. If two people change it at the same time, the second one is asked to look again.
+- Choosing a preset on its page, and everything about links, categories and Simple view, changes the site without a draft.
+- The list of changed settings compares values with the defaults that plugins declare. Some plugins declare none.
+
 ## Roadmap
 
-- A studio to edit presets and navigation, with drafts and rollback
+- Presets for more kinds of institutions
 
 ## Contributing and support
 

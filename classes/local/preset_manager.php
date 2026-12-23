@@ -50,6 +50,12 @@ class preset_manager {
     /** @var string Cache key of the assignments. */
     private const CACHE_ASSIGNMENTS = 'assignments';
 
+    /** @var string Cache key of the id of the default preset. */
+    private const CACHE_DEFAULT = 'default';
+
+    /** @var string Cache key of what categories change about their preset. */
+    private const CACHE_LOOKS = 'looks';
+
     /** @var cache Presets and assignments. */
     private readonly cache $cache;
 
@@ -107,8 +113,12 @@ class preset_manager {
      * @return preset
      */
     public function get_site_preset(): preset {
-        $id = $this->get_assignments()[0] ?? 0;
-        return $id ? $this->get($id) : $this->get_by_shortname(self::DEFAULT_PRESET);
+        $id = $this->get_assignments()[0] ?? $this->cache->get(self::CACHE_DEFAULT);
+        if (!$id) {
+            $id = $this->get_by_shortname(self::DEFAULT_PRESET)->id;
+            $this->cache->set(self::CACHE_DEFAULT, $id);
+        }
+        return $this->get($id);
     }
 
     /**
@@ -118,14 +128,52 @@ class preset_manager {
      * @return preset|null Null if the preset of the site is used.
      */
     public function get_category_preset(string $path): ?preset {
+        $categoryid = $this->find_category($path);
+        return $categoryid ? $this->get($this->get_assignments()[$categoryid]) : null;
+    }
+
+    /**
+     * Returns what a category changes about its preset.
+     *
+     * @param string $path The path of the category, such as /3/7.
+     * @return look Empty if nothing is changed.
+     */
+    public function get_category_look(string $path): look {
+        return $this->get_category_looks()[$this->find_category($path)] ?? new look();
+    }
+
+    /**
+     * Returns what categories change about their presets.
+     *
+     * @return look[] By category id, for all categories that have a preset.
+     */
+    public function get_category_looks(): array {
+        global $DB;
+
+        $looks = $this->cache->get(self::CACHE_LOOKS);
+        if (!is_array($looks)) {
+            $records = $DB->get_records_select_menu(self::TABLE_ASSIGNMENTS, 'categoryid <> 0', [], '', 'categoryid, lookjson');
+            $looks = array_map(fn(?string $json) => (array) json_decode((string) $json, true), $records);
+            $this->cache->set(self::CACHE_LOOKS, $looks);
+        }
+        return array_map(look::from_array(...), $looks);
+    }
+
+    /**
+     * Finds the category that decides about the look of a category: itself, or the nearest one above it with a preset.
+     *
+     * @param string $path The path of the category, such as /3/7.
+     * @return int Its id, 0 if there is none.
+     */
+    private function find_category(string $path): int {
         $assignments = $this->get_assignments();
         foreach (array_reverse(explode('/', trim($path, '/'))) as $categoryid) {
             // The key 0 is the site.
             if ((int) $categoryid && isset($assignments[(int) $categoryid])) {
-                return $this->get($assignments[(int) $categoryid]);
+                return (int) $categoryid;
             }
         }
-        return null;
+        return 0;
     }
 
     /**
@@ -171,12 +219,18 @@ class preset_manager {
      *
      * @param preset $preset The preset.
      * @param int $categoryid The category, 0 for the site.
+     * @param look $look What the category changes about the preset. The site has settings of the theme for that.
      */
-    public function assign(preset $preset, int $categoryid = 0): void {
+    public function assign(preset $preset, int $categoryid = 0, look $look = new look()): void {
         global $DB;
 
         $context = $categoryid ? context_coursecat::instance($categoryid) : context_system::instance();
-        $record = (object) ['categoryid' => $categoryid, 'presetid' => $preset->id, 'timemodified' => time()];
+        $record = (object) [
+            'categoryid' => $categoryid,
+            'presetid' => $preset->id,
+            'lookjson' => $categoryid && $look->has_any() ? json_encode($look->to_array()) : null,
+            'timemodified' => time(),
+        ];
         $id = $DB->get_field(self::TABLE_ASSIGNMENTS, 'id', ['categoryid' => $categoryid]);
         if ($id) {
             $record->id = $id;

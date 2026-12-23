@@ -30,9 +30,6 @@ use stdClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class missing_work {
-    /** @var int Number of assignments from which on it is worth a look. */
-    public const MINIMUM = 2;
-
     /** @var int How far back to look. */
     private const PERIOD = 4 * WEEKSECS;
 
@@ -60,8 +57,9 @@ class missing_work {
     public function find(array $people, int $limit): array {
         global $DB;
 
+        $minimum = start_rules::get_number('missing');
         $assignments = $this->get_assignments();
-        if (count($assignments) < self::MINIMUM) {
+        if (count($assignments) < $minimum) {
             return [];
         }
         [$sql, $params] = $people;
@@ -92,7 +90,7 @@ class missing_work {
            GROUP BY e.id
              HAVING COUNT(a.id) >= :minimum
            ORDER BY missing DESC, e.id",
-            $params + $inparams + ['extension' => $this->now, 'override' => $this->now, 'minimum' => self::MINIMUM],
+            $params + $inparams + ['extension' => $this->now, 'override' => $this->now, 'minimum' => $minimum],
             0,
             $limit,
         );

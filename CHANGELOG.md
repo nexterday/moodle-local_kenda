@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.0
+
+- **Kenda Studio**: look, start pages and additions of Kenda in one place, with a draft, a preview on the whole site that only you see,
+  and publishing.
+- **Versions**: the last ten states of the whole configuration, to go back to.
+- A logo for the site or for a category, letters, and a sample that shows the look while you choose it.
+- Categories can change colours, corners, logo and the layout of courses, also by people who manage only that category.
+- The cards of the dashboard, and the numbers behind **People to check on** and **Where people stopped**, can be chosen.
+- The site administration starts with the places that people need most. **Only changed settings** hides all others on a page, and
+  **Changed settings** under **Reports** lists them for the whole site.
+- Links of the navigation can be dragged, also with the keyboard.
+- The overview for administration shows the draft and the last version.
+
 ## 0.9.0
 
 - The dashboard of people who teach starts with an overview: work to grade, people to check on, steps where people stopped, and how many

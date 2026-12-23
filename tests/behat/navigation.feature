@@ -103,8 +103,7 @@ Feature: Add links to the navigation and pin pages
     And I should see "Catalogue" in the ".primary-navigation" "css_element"
     And I click on "Timetable" "text" in the ".primary-navigation" "css_element"
     And I switch to a second window
-    And I wait until the page is ready
-    And I should see "Calendar"
+    And ".calendarwrapper" "css_element" should be visible
     And I close all opened windows
     And I change window size to "mobile"
     And I am on the "reading" "Activity" page

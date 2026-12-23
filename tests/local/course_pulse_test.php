@@ -228,6 +228,14 @@ final class course_pulse_test extends \advanced_testcase {
         $DB->set_field('course_modules_completion', 'timemodified', self::NOW - 8 * DAYSECS, ['userid' => $students[2]->id]);
         $this->assertSame([$second => 4], $this->look()['stopped']);
 
+        // The Studio can change both numbers.
+        set_config('stoppedpeople', '5', 'local_kenda');
+        $this->assertSame([], $this->look()['stopped']);
+        set_config('stoppedpeople', '3', 'local_kenda');
+        set_config('stoppeddays', '14', 'local_kenda');
+        $this->assertSame([], $this->look()['stopped']);
+        set_config('stoppeddays', '7', 'local_kenda');
+
         // A step that is not open to everybody says nothing about people.
         $DB->set_field('course_modules', 'availability', '{"op":"&","c":[],"showc":[]}', ['id' => $second]);
         rebuild_course_cache($this->course->id);

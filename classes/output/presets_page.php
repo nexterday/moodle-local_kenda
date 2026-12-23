@@ -24,6 +24,7 @@ use local_kenda\form\category_form;
 use local_kenda\form\import_form;
 use local_kenda\local\preset;
 use local_kenda\local\preset_manager;
+use local_kenda\local\studio\version_manager;
 use moodle_url;
 
 /**
@@ -71,7 +72,10 @@ class presets_page implements renderable, templatable {
 
         $preset = $manager->get($id);
         if ($action === 'apply') {
-            $manager->assign($preset);
+            (new version_manager())->change(
+                html_entity_decode($preset->get_name(), ENT_QUOTES, 'UTF-8'),
+                fn() => $manager->assign($preset),
+            );
             return get_string('presetapplied', 'local_kenda', $preset->get_name());
         }
         if ($action === 'delete') {
@@ -99,6 +103,7 @@ class presets_page implements renderable, templatable {
                     'id' => $categoryid,
                     'name' => self::get_category_name($categoryid),
                     'preset' => $presets[$presetid]->get_name(),
+                    'url' => (new moodle_url('/local/kenda/category.php', ['categoryid' => $categoryid]))->out(false),
                 ];
             }
         }
@@ -144,13 +149,13 @@ class presets_page implements renderable, templatable {
     }
 
     /**
-     * Tells whether the theme has its own colours or corners.
+     * Tells whether the theme has its own colours, corners or letters.
      *
      * @return bool
      */
     private function has_theme_settings(): bool {
         $settings = get_config('theme_kenda');
-        foreach (['brandcolor', 'accentcolor', 'radius'] as $name) {
+        foreach (['brandcolor', 'accentcolor', 'radius', 'font'] as $name) {
             if (($settings->$name ?? '') !== '') {
                 return true;
             }

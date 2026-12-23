@@ -33,9 +33,6 @@ use stdClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_pulse {
-    /** @var int Days without a visit after which somebody is worth a look. */
-    public const QUIET_DAYS = 10;
-
     /** @var int Largest number of people that are kept for a course. */
     private const MAX_PEOPLE = 5;
 
@@ -183,7 +180,7 @@ class course_pulse {
         global $DB;
 
         [$sql, $params] = $people;
-        $before = $this->now - self::QUIET_DAYS * DAYSECS;
+        $before = $this->now - start_rules::get_number('quietdays') * DAYSECS;
         // A course that has just started has nobody who stays away.
         if ($this->course->startdate > $before) {
             return [];

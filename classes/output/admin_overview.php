@@ -16,14 +16,17 @@
 
 namespace local_kenda\output;
 
+use context_system;
 use core\output\renderable;
 use core\output\renderer_base;
 use core\output\templatable;
 use local_kenda\local\site_health;
+use local_kenda\local\studio\version;
+use local_kenda\local\studio\version_manager;
 use moodle_url;
 
 /**
- * The overview for administrators: what needs a look, and the state of the plugins.
+ * The overview for administrators: what needs a look, the state of the plugins, and the versions of the configuration.
  *
  * @package    local_kenda
  * @copyright  2026 Nexterday {@link https://github.com/Nexterday}
@@ -66,6 +69,7 @@ class admin_overview implements renderable, templatable {
             'cards' => array_values(array_filter(array_map(fn(string $card) => match ($card) {
                 'adminhub' => $this->export_checks($checks),
                 'plugins' => $this->export_plugins($plugins),
+                'drafts' => $this->export_drafts(),
                 default => null,
             }, $this->cards))),
         ];
@@ -113,5 +117,42 @@ class admin_overview implements renderable, templatable {
             }
         }
         return ['name' => 'plugins', 'title' => get_string('plugins', 'admin'), 'rows' => $rows];
+    }
+
+    /**
+     * Returns the draft of the configuration and the version that was published last.
+     *
+     * @return array|null Null if there is neither, or the person may not see them.
+     */
+    private function export_drafts(): ?array {
+        if (!has_capability('local/kenda:managepresets', context_system::instance())) {
+            return null;
+        }
+        $manager = new version_manager();
+        $rows = [];
+        if ($draft = $manager->get_draft()) {
+            $rows[] = self::export_version($draft, get_string('draftopen', 'local_kenda'), 'look');
+        }
+        if ($version = $manager->get_versions()[0] ?? null) {
+            $rows[] = self::export_version($version, $version->label ?: get_string('versionunnamed', 'local_kenda'), 'versions');
+        }
+        return $rows ? ['name' => 'drafts', 'title' => get_string('card_drafts', 'local_kenda'), 'rows' => $rows] : null;
+    }
+
+    /**
+     * Returns the row of a version.
+     *
+     * @param version $version The version.
+     * @param string $name Its name, as text.
+     * @param string $section The page of the Studio to open.
+     * @return array
+     */
+    private static function export_version(version $version, string $name, string $section): array {
+        return [
+            'name' => s($name),
+            'note' => s(studio_page::get_note($version)),
+            'detail' => '',
+            'url' => (new moodle_url('/local/kenda/studio.php', ['section' => $section]))->out(false),
+        ];
     }
 }

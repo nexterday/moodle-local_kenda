@@ -2,6 +2,15 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.10.0
+
+- Needs version 0.13.0 of the Kenda theme. Upgrade both together.
+- New field `lookjson` in `local_kenda_assignments`. Nothing changes on the site before somebody publishes something.
+- `local/kenda:publish` has a meaning now: check who has it. `local/kenda:managepresets` in a category gives access to its look.
+- The additions to the site administration are on. Switch them off in the Studio under **Additions**.
+- The preset of the site that is chosen on its page or with `local_kenda_apply_preset` is kept as a version as well.
+- The constants `QUIET_DAYS` and `MINIMUM` of the overview for teaching are now numbers of `local_kenda\local\start_rules`.
+
 ## 0.9.0
 
 - Needs version 0.12.0 of the Kenda theme. Upgrade both together.

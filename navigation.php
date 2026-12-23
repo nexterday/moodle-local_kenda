@@ -25,6 +25,7 @@
 
 use local_kenda\local\node_manager;
 use local_kenda\output\navigation_page;
+use local_kenda\output\studio_tabs;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
@@ -45,5 +46,6 @@ $page = new navigation_page($manager);
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('navigation', 'local_kenda'));
+echo $OUTPUT->render_from_template('local_kenda/studio_tabs', (new studio_tabs('navigation'))->export_for_template($OUTPUT));
 echo $OUTPUT->render_from_template('local_kenda/navigation_page', $page->export_for_template($OUTPUT));
 echo $OUTPUT->footer();

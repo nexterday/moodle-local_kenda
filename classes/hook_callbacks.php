@@ -19,12 +19,15 @@ namespace local_kenda;
 use core\hook\output\before_standard_head_html_generation;
 use html_writer;
 use local_kenda\local\decks;
+use local_kenda\local\logo_store;
+use local_kenda\local\page_look;
 use local_kenda\local\preset_manager;
 use local_kenda\local\shell_provider;
 use moodle_page;
 use moodle_url;
 use theme_kenda\hook\build_exam;
 use theme_kenda\hook\build_home;
+use theme_kenda\hook\build_logo;
 use theme_kenda\hook\build_shell;
 use theme_kenda\hook\site_tokens;
 use theme_kenda\local\exam_config;
@@ -50,7 +53,7 @@ class hook_callbacks {
     }
 
     /**
-     * Adds the colours and corners of a category that has its own preset to the page.
+     * Adds the colours and corners of a category that has its own preset to the page, and those of the draft in a preview.
      *
      * @param before_standard_head_html_generation $hook The hook.
      */
@@ -60,12 +63,21 @@ class hook_callbacks {
             return;
         }
 
-        $manager = new preset_manager();
-        // Reading the category of the page can need a query, so only do it on sites that use this.
-        $path = $manager->has_category_presets() ? ($page->category->path ?? '') : '';
-        $preset = $path ? $manager->get_category_preset($path) : null;
-        if ($preset) {
-            $hook->add_html(html_writer::tag('style', $preset->get_tokens()->get_css()));
+        $css = page_look::for_page($page)->css;
+        if ($css !== '') {
+            $hook->add_html(html_writer::tag('style', $css));
+        }
+    }
+
+    /**
+     * Gives the page the logo of its category or of the site, if one was chosen in the Studio.
+     *
+     * @param build_logo $hook The hook.
+     */
+    public static function build_logo(build_logo $hook): void {
+        if (self::is_ready()) {
+            $logo = logo_store::get_url(page_look::for_page($hook->page)->logo);
+            $hook->set_url($logo ?? $hook->get_url());
         }
     }
 

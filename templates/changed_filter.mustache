@@ -1,0 +1,35 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_kenda/changed_filter
+
+    Button that leaves only the changed settings of a page. The script local_kenda/changed shows it.
+
+    Context variables required for this template:
+    * ids - Ids of the rows of changed settings as JSON.
+    * amount - Number of changed settings.
+
+    Example context (json):
+    {
+        "ids": "[\"admin-brandcolor\"]",
+        "amount": 1
+    }
+}}
+<div class="mx-3 mb-3" data-region="local-kenda-changed" data-ids="{{ids}}" hidden>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-action="local-kenda-changed" aria-pressed="false">{{!
+        }}{{#str}}changedfilter, local_kenda, {{amount}}{{/str}}</button>
+</div>

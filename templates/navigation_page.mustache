@@ -22,7 +22,7 @@
     Context variables required for this template:
     * sesskey - Session key.
     * addurl - Page to add a link.
-    * spaces - The spaces: label, hasnodes, nodes (id, label and icon as HTML, url, address,
+    * spaces - The spaces: label, hasnodes, nodes (id, parentid, name as text, movetitle, label and icon as HTML, url, address,
       child for one in the list of the link before, newtab, everybody, editurl, canup, candown).
 
     Example context (json):
@@ -36,6 +36,9 @@
                 "nodes": [
                     {
                         "id": 1,
+                        "parentid": 0,
+                        "name": "Library",
+                        "movetitle": "Move Library",
                         "label": "Library",
                         "icon": "",
                         "url": "https://example.com/library",
@@ -61,9 +64,12 @@
         <h3 class="h5 mt-4">{{label}}</h3>
         {{^hasnodes}}<p class="text-body-secondary">{{#str}}nonodes, local_kenda{{/str}}</p>{{/hasnodes}}
         {{#hasnodes}}
-            <ul class="list-group">
+            <ul class="list-group" data-region="local-kenda-nodes">
                 {{#nodes}}
-                    <li class="list-group-item d-flex flex-wrap align-items-center gap-2{{#child}} ps-5{{/child}}" data-node="{{id}}">
+                    <li class="list-group-item d-flex flex-wrap align-items-center gap-2{{#child}} ps-5{{/child}}"
+                        data-node="{{id}}" data-parent="{{parentid}}" data-name="{{name}}">
+                        <span class="local-kenda-handle" data-region="local-kenda-handle" hidden>{{!
+                            }}{{#movetitle}}{{> core/drag_handle }}{{/movetitle}}</span>
                         <div class="me-auto text-break">
                             <a href="{{url}}">{{{icon}}}{{{label}}}</a>
                             <div class="small text-body-secondary">{{address}}</div>
@@ -76,18 +82,16 @@
                         <form class="d-flex gap-1" method="post">
                             <input type="hidden" name="sesskey" value="{{sesskey}}">
                             <input type="hidden" name="id" value="{{id}}">
-                            {{#canup}}
-                                <button type="submit" class="btn btn-outline-secondary btn-sm" name="nodeaction" value="up">
-                                    {{#pix}}t/up, core{{/pix}}
-                                    <span class="visually-hidden">{{#str}}moveupname, local_kenda, {{{label}}}{{/str}}</span>
-                                </button>
-                            {{/canup}}
-                            {{#candown}}
-                                <button type="submit" class="btn btn-outline-secondary btn-sm" name="nodeaction" value="down">
-                                    {{#pix}}t/down, core{{/pix}}
-                                    <span class="visually-hidden">{{#str}}movedownname, local_kenda, {{{label}}}{{/str}}</span>
-                                </button>
-                            {{/candown}}
+                            <button type="submit" class="btn btn-outline-secondary btn-sm" name="nodeaction" value="up"
+                                    {{^canup}}disabled{{/canup}}>
+                                {{#pix}}t/up, core{{/pix}}
+                                <span class="visually-hidden">{{#str}}moveupname, local_kenda, {{{label}}}{{/str}}</span>
+                            </button>
+                            <button type="submit" class="btn btn-outline-secondary btn-sm" name="nodeaction" value="down"
+                                    {{^candown}}disabled{{/candown}}>
+                                {{#pix}}t/down, core{{/pix}}
+                                <span class="visually-hidden">{{#str}}movedownname, local_kenda, {{{label}}}{{/str}}</span>
+                            </button>
                         </form>
                         <a class="btn btn-outline-secondary btn-sm" href="{{editurl}}">
                             <span aria-hidden="true">{{#str}}edit{{/str}}</span>
@@ -112,3 +116,8 @@
         {{/hasnodes}}
     {{/spaces}}
 </div>
+{{#js}}
+require(['local_kenda/nodes'], function(nodes) {
+    nodes.init();
+});
+{{/js}}

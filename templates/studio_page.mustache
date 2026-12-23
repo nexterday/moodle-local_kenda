@@ -1,0 +1,142 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_kenda/studio_page
+
+    The Studio: the draft, a form for a part of the configuration, and the versions.
+
+    Context variables required for this template:
+    * url - Address of the page.
+    * sesskey - Session key.
+    * canpublish - Whether the person may publish and go back.
+    * othertheme - Whether the site uses another theme.
+    * draft - The draft: changes (names of settings) and note (who and when), or false.
+    * form - HTML of the form.
+    * sample - See local_kenda/look_sample, or false.
+    * isversions - Whether this is the list of versions.
+    * versions - The versions: id, name, note, current, canrestore.
+
+    Example context (json):
+    {
+        "url": "https://example.com/local/kenda/studio.php?section=look",
+        "sesskey": "abc",
+        "canpublish": true,
+        "othertheme": false,
+        "draft": {
+            "changes": [
+                "Brand colour",
+                "Logo"
+            ],
+            "note": "1/12/26, 10:15, Mia Manager"
+        },
+        "form": "<form></form>",
+        "sample": {
+            "looks": "{}",
+            "fonts": "{}"
+        },
+        "isversions": false,
+        "versions": [
+            {
+                "id": 3,
+                "name": "New logo",
+                "note": "1/12/26, 10:15, Mia Manager",
+                "current": true,
+                "canrestore": false
+            }
+        ]
+    }
+}}
+<div class="local-kenda-studio">
+    {{#othertheme}}<div class="alert alert-warning">{{#str}}othertheme, local_kenda{{/str}}</div>{{/othertheme}}
+
+    {{#draft}}
+        <section class="card mb-4" data-region="local-kenda-draft" aria-labelledby="local-kenda-draft-title">
+            <div class="card-body">
+                <h3 class="h5" id="local-kenda-draft-title">{{#str}}draftopen, local_kenda{{/str}}</h3>
+                <p class="mb-1">{{#changes}}<span class="badge text-bg-info me-1">{{.}}</span>{{/changes}}</p>
+                <p class="small text-body-secondary">{{note}}</p>
+                <div class="d-flex flex-wrap align-items-end gap-2">
+                    <form method="post" action="{{url}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="studioaction" value="preview">
+                        <button type="submit" class="btn btn-outline-primary">{{#str}}previewdraft, local_kenda{{/str}}</button>
+                    </form>
+                    {{#canpublish}}
+                        <form method="post" action="{{url}}" class="d-flex flex-wrap align-items-end gap-2">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="studioaction" value="publish">
+                            <div>
+                                <label class="small" for="local-kenda-label">{{#str}}publishlabel, local_kenda{{/str}}</label>
+                                <input type="text" class="form-control" id="local-kenda-label" name="label" maxlength="100">
+                            </div>
+                            <button type="submit" class="btn btn-primary">{{#str}}publish, local_kenda{{/str}}</button>
+                        </form>
+                        <form method="post" action="{{url}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="studioaction" value="discard">
+                            <button type="submit" class="btn btn-outline-danger"
+                                    data-modal="confirmation" data-modal-type="delete"
+                                    data-modal-title-str='["discarddraft", "local_kenda"]'
+                                    data-modal-content-str='["discarddraftconfirm", "local_kenda"]'
+                                    data-modal-yes-button-str='["discarddraft", "local_kenda"]'>{{!
+                                }}{{#str}}discarddraft, local_kenda{{/str}}</button>
+                        </form>
+                    {{/canpublish}}
+                    {{^canpublish}}<p class="mb-0">{{#str}}draftwait, local_kenda{{/str}}</p>{{/canpublish}}
+                </div>
+            </div>
+        </section>
+    {{/draft}}
+
+    {{^isversions}}
+        <div class="row">
+            <div class="{{#sample}}col-lg-8{{/sample}}{{^sample}}col-12{{/sample}}" data-region="local-kenda-look">{{{form}}}</div>
+            {{#sample}}<div class="col-lg-4">{{> local_kenda/look_sample }}</div>{{/sample}}
+        </div>
+    {{/isversions}}
+
+    {{#isversions}}
+        <p>{{#str}}versions_intro, local_kenda, 10{{/str}}</p>
+        <ul class="list-group">
+            {{#versions}}
+                <li class="list-group-item d-flex flex-wrap align-items-center gap-2" data-version="{{id}}">
+                    <div class="me-auto text-break">
+                        <span class="fw-bold">{{name}}</span>
+                        <div class="small text-body-secondary">{{note}}</div>
+                    </div>
+                    {{#current}}<span class="badge text-bg-primary">{{#str}}versioncurrent, local_kenda{{/str}}</span>{{/current}}
+                    {{#canrestore}}
+                        <form method="post" action="{{url}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="studioaction" value="restore">
+                            <input type="hidden" name="id" value="{{id}}">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm"
+                                    data-modal="confirmation"
+                                    data-modal-title-str='["restoreversion", "local_kenda"]'
+                                    data-modal-content-str='["restoreversionconfirm", "local_kenda"]'
+                                    data-modal-yes-button-str='["restoreversion", "local_kenda"]'>
+                                <span aria-hidden="true">{{#str}}restoreversion, local_kenda{{/str}}</span>
+                                <span class="visually-hidden">{{#str}}restoreversionname, local_kenda, {{name}}{{/str}}</span>
+                            </button>
+                        </form>
+                    {{/canrestore}}
+                </li>
+            {{/versions}}
+            {{^versions}}<li class="list-group-item">{{#str}}versionsnone, local_kenda{{/str}}</li>{{/versions}}
+        </ul>
+    {{/isversions}}
+</div>
