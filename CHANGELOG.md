@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.0
+
+- Six presets: **Kids**, **School**, **University**, **Training**, **Enterprise** and **Medicine and labs**. **Kids** switches on Simple
+  view and the pictures of the theme, and leaves out the goal for the week.
+- **School and bootcamp** is now **School**, with plainer words and units instead of a board. **Company** is now **Enterprise**. Sites and
+  categories that use them keep them under the new name.
+- Its entry **Certificates** is now called **Badges**, because that is what the page shows.
+- The page with the presets says which features a preset switches on or off.
+- Presets no longer have `missionbrief`, which never had an effect. Files with it still load.
+- The Studio showed the features of the preset of the site, not of the one in the draft, if the site uses an imported preset.
+
 ## 0.11.0
 
 - Presets decide which features of the Kenda theme are on, with the section `features`. What the site decides itself counts more.

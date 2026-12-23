@@ -2,6 +2,13 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.12.0
+
+- Needs version 0.15.0 of the Kenda theme. Upgrade both together.
+- The preset `corporate` is now `enterprise`, and `k12_bootcamp` is now `school`. Use the new names with `local_kenda_apply_preset`.
+- Sites with **School and bootcamp** get other words (subject instead of quest), another order in the navigation, and units instead of
+  a board. To keep the old ones, export the preset before the upgrade and import it afterwards.
+
 ## 0.11.0
 
 - Needs version 0.14.0 of the Kenda theme. Upgrade both together.

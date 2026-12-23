@@ -1,0 +1,114 @@
+{
+    "schema": 1,
+    "shortname": "training",
+    "name": {
+        "string": "preset_training"
+    },
+    "industry": {
+        "string": "preset_training_industry"
+    },
+    "terminology": {
+        "course": {
+            "string": "preset_training_term_course"
+        },
+        "courses": {
+            "string": "preset_training_term_courses"
+        },
+        "category": {
+            "string": "preset_training_term_category"
+        },
+        "teacher": {
+            "string": "preset_training_term_teacher"
+        },
+        "student": {
+            "string": "preset_training_term_student"
+        },
+        "term": {
+            "string": "preset_training_term_term"
+        }
+    },
+    "tokens": {
+        "primary": "#0369a1",
+        "accent": "#be185d",
+        "radius": 12
+    },
+    "navigation": {
+        "shell": "app_rail",
+        "items": [
+            {
+                "id": "dashboard",
+                "label": {
+                    "string": "preset_training_nav_dashboard"
+                },
+                "icon": "i/home",
+                "url": "/my/"
+            },
+            {
+                "id": "courses",
+                "label": {
+                    "string": "preset_training_nav_courses"
+                },
+                "icon": "i/course",
+                "url": "/my/courses.php",
+                "drawer": true
+            },
+            {
+                "id": "deadlines",
+                "label": {
+                    "string": "preset_training_nav_deadlines"
+                },
+                "icon": "i/calendar",
+                "url": "/calendar/view.php"
+            },
+            {
+                "id": "badges",
+                "label": {
+                    "string": "preset_training_nav_badges"
+                },
+                "icon": "i/badge",
+                "url": "/badges/mybadges.php"
+            }
+        ],
+        "spaces": [
+            "learning",
+            "teaching",
+            "admin"
+        ],
+        "features": {
+            "breadcrumbs": true,
+            "commandpalette": true,
+            "inbox": false,
+            "peek": true
+        }
+    },
+    "course": {
+        "layout": "cinema_playlist",
+        "features": {
+            "minimap": false,
+            "nextdock": true,
+            "slashinserter": true
+        }
+    },
+    "decks": {
+        "learning": [
+            "resume",
+            "courses",
+            "deadlines",
+            "goal"
+        ],
+        "teaching": [
+            "coursehealth",
+            "stuck",
+            "grading",
+            "atrisk"
+        ],
+        "admin": [
+            "adminhub",
+            "plugins",
+            "drafts"
+        ]
+    },
+    "exam": {
+        "calmtimer": true
+    }
+}

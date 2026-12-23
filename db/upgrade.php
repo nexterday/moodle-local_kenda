@@ -96,5 +96,28 @@ function xmldb_local_kenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122304, 'local', 'kenda');
     }
 
+    if ($oldversion < 2026122305) {
+        // Two presets have new names, and there are three more.
+        $names = ['corporate' => 'enterprise', 'k12_bootcamp' => 'school'];
+        $manager = new \local_kenda\local\preset_manager();
+        foreach ($names as $old => $new) {
+            $manager->rename_builtin($old, $new);
+        }
+        $manager->sync_builtin();
+
+        // The draft and the versions remember presets by name. Those with a configuration are not from the plugin.
+        foreach ($DB->get_records('local_kenda_drafts', null, '', 'id, snapshotjson') as $record) {
+            $data = json_decode($record->snapshotjson, true);
+            array_walk_recursive($data, function (&$value, $key) use ($names): void {
+                if ($key === 'preset' && is_string($value)) {
+                    $value = $names[$value] ?? $value;
+                }
+            });
+            $DB->set_field('local_kenda_drafts', 'snapshotjson', json_encode($data), ['id' => $record->id]);
+        }
+
+        upgrade_plugin_savepoint(true, 2026122305, 'local', 'kenda');
+    }
+
     return true;
 }

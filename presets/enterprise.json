@@ -1,44 +1,44 @@
 {
     "schema": 1,
-    "shortname": "k12_bootcamp",
+    "shortname": "enterprise",
     "name": {
-        "string": "preset_k12_bootcamp"
+        "string": "preset_enterprise"
     },
     "industry": {
-        "string": "preset_k12_bootcamp_industry"
+        "string": "preset_enterprise_industry"
     },
     "terminology": {
         "course": {
-            "string": "preset_k12_bootcamp_term_course"
+            "string": "preset_enterprise_term_course"
         },
         "courses": {
-            "string": "preset_k12_bootcamp_term_courses"
+            "string": "preset_enterprise_term_courses"
         },
         "category": {
-            "string": "preset_k12_bootcamp_term_category"
+            "string": "preset_enterprise_term_category"
         },
         "teacher": {
-            "string": "preset_k12_bootcamp_term_teacher"
+            "string": "preset_enterprise_term_teacher"
         },
         "student": {
-            "string": "preset_k12_bootcamp_term_student"
+            "string": "preset_enterprise_term_student"
         },
         "term": {
-            "string": "preset_k12_bootcamp_term_term"
+            "string": "preset_enterprise_term_term"
         }
     },
     "tokens": {
-        "primary": "#c2410c",
-        "accent": "#0284c7",
-        "radius": 20
+        "primary": "#4f46e5",
+        "accent": "#db2777",
+        "radius": 8
     },
     "navigation": {
-        "shell": "app_rail",
+        "shell": "top_mega_bar",
         "items": [
             {
                 "id": "dashboard",
                 "label": {
-                    "string": "preset_k12_bootcamp_nav_dashboard"
+                    "string": "preset_enterprise_nav_dashboard"
                 },
                 "icon": "i/home",
                 "url": "/my/"
@@ -46,26 +46,26 @@
             {
                 "id": "courses",
                 "label": {
-                    "string": "preset_k12_bootcamp_nav_courses"
+                    "string": "preset_enterprise_nav_courses"
                 },
-                "icon": "i/location",
+                "icon": "i/course",
                 "url": "/my/courses.php",
                 "drawer": true
             },
             {
-                "id": "deadlines",
+                "id": "catalogue",
                 "label": {
-                    "string": "preset_k12_bootcamp_nav_deadlines"
+                    "string": "preset_enterprise_nav_catalogue"
                 },
-                "icon": "i/calendar",
-                "url": "/calendar/view.php"
+                "icon": "i/folder",
+                "url": "/course/index.php"
             },
             {
                 "id": "badges",
                 "label": {
-                    "string": "preset_k12_bootcamp_nav_badges"
+                    "string": "preset_enterprise_nav_badges"
                 },
-                "icon": "i/star",
+                "icon": "i/badge",
                 "url": "/badges/mybadges.php"
             }
         ],
@@ -82,10 +82,9 @@
         }
     },
     "course": {
-        "layout": "kanban_sprint",
+        "layout": "cinema_playlist",
         "features": {
             "minimap": false,
-            "missionbrief": true,
             "nextdock": true,
             "slashinserter": true
         }
@@ -100,9 +99,8 @@
         ],
         "teaching": [
             "grading",
-            "atrisk",
-            "stuck",
-            "coursehealth"
+            "coursehealth",
+            "atrisk"
         ],
         "admin": [
             "adminhub",

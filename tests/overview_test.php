@@ -125,7 +125,7 @@ final class overview_test extends \advanced_testcase {
         $presets = new preset_manager();
         $this->setAdminUser();
         $this->assertSame(['grading', 'atrisk', 'stuck', 'coursehealth'], decks::get_cards('teaching'));
-        $presets->assign($presets->get_by_shortname('corporate'));
+        $presets->assign($presets->get_by_shortname('enterprise'));
         $this->assertSame(['grading', 'coursehealth', 'atrisk'], decks::get_cards('teaching'));
         $this->assertSame(['deadlines', 'grades', 'courses', 'goal'], decks::get_cards('learning'));
 

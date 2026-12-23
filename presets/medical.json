@@ -85,7 +85,6 @@
         "layout": "syllabus_hub",
         "features": {
             "minimap": true,
-            "missionbrief": true,
             "nextdock": true,
             "slashinserter": true
         }

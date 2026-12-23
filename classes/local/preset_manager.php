@@ -351,6 +351,27 @@ class preset_manager {
     }
 
     /**
+     * Gives a preset that comes with the plugin another technical name. It is still used where it was.
+     *
+     * @param string $old The name until now.
+     * @param string $new The name from now on, as in the file that sync_builtin() reads afterwards.
+     */
+    public function rename_builtin(string $old, string $new): void {
+        global $DB;
+        $record = $DB->get_record(self::TABLE, ['shortname' => $old, 'builtin' => 1]);
+        if (!$record) {
+            return;
+        }
+        $taken = $DB->get_record(self::TABLE, ['shortname' => $new]);
+        if ($taken) {
+            $custom = $this->create($taken);
+            $this->save(new preset($custom->id, false, ['shortname' => $this->get_free_shortname($new)] + $custom->config));
+        }
+        $DB->set_field(self::TABLE, 'shortname', $new, ['id' => $record->id]);
+        $this->purge();
+    }
+
+    /**
      * Writes a preset to the database.
      *
      * @param preset $preset The preset, with the id 0 if it is new.

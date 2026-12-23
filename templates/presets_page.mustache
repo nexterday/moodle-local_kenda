@@ -44,6 +44,7 @@
                 "primary": "#2563eb",
                 "accent": "#7c3aed",
                 "radius": 16,
+                "switches": ["Switches on: Simple view"],
                 "builtin": true,
                 "current": true,
                 "candelete": false,
@@ -94,6 +95,7 @@
                         <h3 class="h5 card-title">{{{name}}}</h3>
                         {{#industry}}<p class="mb-1">{{{industry}}}</p>{{/industry}}
                         <p class="text-body-secondary">{{#str}}cornerspixels, local_kenda, {{radius}}{{/str}}</p>
+                        {{#switches}}<p class="small">{{.}}</p>{{/switches}}
                         <div class="d-flex flex-wrap align-items-center gap-2 mt-auto">
                             {{#current}}
                                 <span class="badge text-bg-primary">{{#str}}inuse, local_kenda{{/str}}</span>

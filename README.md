@@ -3,14 +3,14 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.11.0, not ready for production.
+**Status:** development version 0.12.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
 ## What it does
 
-- **Presets.** Colours, corners, words, navigation and course defaults for a kind of institution: university, medicine and
-  labs, company, or school and bootcamp.
+- **Presets.** Colours, corners, words, navigation and course defaults for a kind of institution: kids, school, university,
+  training, enterprise, or medicine and labs.
 - **Categories with their own look.** A faculty or department can use its own preset, colours, logo and layout for courses.
   Courses in subcategories follow the nearest category that has one.
 - **Links of your own.** Add pages to the navigation of the theme or to the bar at the top, for everybody or only for some roles,
@@ -69,6 +69,8 @@ The other words are stored, but not used yet.
 - **Use on this site** changes the look of the whole site at once. It needs `local/kenda:publish`.
 - **Apply to category** gives a category its own preset. Kenda's own elements use its colours; buttons and links in the
   content keep the colours of the site.
+- **Kids** switches on Simple view and drawings beside the next step. This counts for a preset of the whole site. In a category, a preset only
+  changes the look, the words, the navigation and how courses start: choose the category under **Kenda Simple view** as well.
 - Colours, corners and letters from the Studio win over the preset. They are settings of the theme.
 - **Kenda look** in the menu of a category changes colours, corners, logo and the layout of courses for this category.
   People who manage only that category can use it, too. These changes show at once.
@@ -167,10 +169,6 @@ The overviews store nothing about people. What they show is calculated from the 
 - There is one draft for the whole site. If two people change it at the same time, the second one is asked to look again.
 - Choosing a preset on its page, and everything about links, categories and Simple view, changes the site without a draft.
 - The list of changed settings compares values with the defaults that plugins declare. Some plugins declare none.
-
-## Roadmap
-
-- Presets for more kinds of institutions
 
 ## Contributing and support
 

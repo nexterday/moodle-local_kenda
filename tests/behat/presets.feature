@@ -49,9 +49,9 @@ Feature: Choose a preset for the site and for categories
     Given I log in as "<user>"
     And I am on the "local_kenda > Presets" page
     And I should see "Used on this site" in the "University" "local_kenda > Preset"
-    When I press "Use School and bootcamp on this site"
-    Then I should see "School and bootcamp is now used on this site."
-    And I should see "Used on this site" in the "School and bootcamp" "local_kenda > Preset"
+    When I press "Use Kids on this site"
+    Then I should see "Kids is now used on this site."
+    And I should see "Used on this site" in the "Kids" "local_kenda > Preset"
     And I should not see "Used on this site" in the "University" "local_kenda > Preset"
 
     Examples:
@@ -64,7 +64,7 @@ Feature: Choose a preset for the site and for categories
     Given I log in as "drafter1"
     When I am on the "local_kenda > Presets" page
     Then I should see "Only people who may publish can change the preset of the site."
-    And "Use School and bootcamp on this site" "button" should not exist
+    And "Use Kids on this site" "button" should not exist
 
   Scenario: The page is part of the site administration
     Given I log in as "admin"

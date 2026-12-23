@@ -1,44 +1,44 @@
 {
     "schema": 1,
-    "shortname": "corporate",
+    "shortname": "kids",
     "name": {
-        "string": "preset_corporate"
+        "string": "preset_kids"
     },
     "industry": {
-        "string": "preset_corporate_industry"
+        "string": "preset_kids_industry"
     },
     "terminology": {
         "course": {
-            "string": "preset_corporate_term_course"
+            "string": "preset_kids_term_course"
         },
         "courses": {
-            "string": "preset_corporate_term_courses"
+            "string": "preset_kids_term_courses"
         },
         "category": {
-            "string": "preset_corporate_term_category"
+            "string": "preset_kids_term_category"
         },
         "teacher": {
-            "string": "preset_corporate_term_teacher"
+            "string": "preset_kids_term_teacher"
         },
         "student": {
-            "string": "preset_corporate_term_student"
+            "string": "preset_kids_term_student"
         },
         "term": {
-            "string": "preset_corporate_term_term"
+            "string": "preset_kids_term_term"
         }
     },
     "tokens": {
-        "primary": "#4f46e5",
-        "accent": "#db2777",
-        "radius": 8
+        "primary": "#7e22ce",
+        "accent": "#c2410c",
+        "radius": 24
     },
     "navigation": {
-        "shell": "top_mega_bar",
+        "shell": "app_rail",
         "items": [
             {
                 "id": "dashboard",
                 "label": {
-                    "string": "preset_corporate_nav_dashboard"
+                    "string": "preset_kids_nav_dashboard"
                 },
                 "icon": "i/home",
                 "url": "/my/"
@@ -46,27 +46,19 @@
             {
                 "id": "courses",
                 "label": {
-                    "string": "preset_corporate_nav_courses"
+                    "string": "preset_kids_nav_courses"
                 },
                 "icon": "i/course",
                 "url": "/my/courses.php",
                 "drawer": true
             },
             {
-                "id": "catalogue",
+                "id": "deadlines",
                 "label": {
-                    "string": "preset_corporate_nav_catalogue"
+                    "string": "preset_kids_nav_deadlines"
                 },
-                "icon": "i/folder",
-                "url": "/course/index.php"
-            },
-            {
-                "id": "certificates",
-                "label": {
-                    "string": "preset_corporate_nav_certificates"
-                },
-                "icon": "i/badge",
-                "url": "/badges/mybadges.php"
+                "icon": "i/calendar",
+                "url": "/calendar/view.php"
             }
         ],
         "spaces": [
@@ -76,16 +68,15 @@
         ],
         "features": {
             "breadcrumbs": true,
-            "commandpalette": true,
+            "commandpalette": false,
             "inbox": false,
-            "peek": true
+            "peek": false
         }
     },
     "course": {
-        "layout": "cinema_playlist",
+        "layout": "syllabus_hub",
         "features": {
-            "minimap": false,
-            "missionbrief": true,
+            "minimap": true,
             "nextdock": true,
             "slashinserter": true
         }
@@ -94,20 +85,24 @@
         "learning": [
             "resume",
             "deadlines",
-            "grades",
-            "courses",
-            "goal"
+            "courses"
         ],
         "teaching": [
             "grading",
-            "coursehealth",
-            "atrisk"
+            "atrisk",
+            "stuck",
+            "coursehealth"
         ],
         "admin": [
             "adminhub",
             "plugins",
             "drafts"
         ]
+    },
+    "features": {
+        "simpleview": true,
+        "pictures": true,
+        "weeklygoal": false
     },
     "exam": {
         "calmtimer": true

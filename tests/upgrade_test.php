@@ -58,6 +58,44 @@ final class upgrade_test extends \advanced_testcase {
     }
 
     /**
+     * Presets with a new name are still used where they were, and versions find them.
+     */
+    public function test_names(): void {
+        global $CFG, $DB;
+        require_once("{$CFG->libdir}/upgradelib.php");
+        require_once("{$CFG->dirroot}/local/kenda/db/upgrade.php");
+        $this->resetAfterTest();
+        $category = $this->getDataGenerator()->create_category();
+        $manager = new preset_manager();
+        // As it was before, with a preset from a file that already has one of the new names.
+        $DB->set_field('local_kenda_presets', 'shortname', 'corporate', ['shortname' => 'enterprise']);
+        $DB->set_field('local_kenda_presets', 'shortname', 'k12_bootcamp', ['shortname' => 'school']);
+        $custom = $manager->import('{"schema": 1, "shortname": "school", "name": "Our school"}');
+        $company = $manager->get_by_shortname('corporate');
+        $school = $manager->get_by_shortname('k12_bootcamp');
+        $versions = new version_manager();
+        $versions->change('Old', function () use ($manager, $company, $school, $category): void {
+            $manager->assign($company);
+            $manager->assign($school, (int) $category->id);
+        });
+        [$version] = $versions->get_versions();
+
+        set_config('version', 2026122304, 'local_kenda');
+        $this->assertTrue(xmldb_local_kenda_upgrade(2026122304));
+
+        $manager = new preset_manager();
+        $this->assertSame('enterprise', $manager->get_site_preset()->get_shortname());
+        $this->assertSame($company->id, $manager->get_site_preset()->id);
+        $this->assertSame('school', $manager->get_category_preset($category->path)->get_shortname());
+        $this->assertSame('Our school', $manager->get($custom->id)->get_name());
+        $this->assertCount(7, $manager->get_all());
+
+        $manager->assign($manager->get_by_shortname('medical'));
+        $versions->restore($version->id);
+        $this->assertSame('enterprise', (new preset_manager())->get_site_preset()->get_shortname());
+    }
+
+    /**
      * Versions from before every feature had a switch can still be published.
      */
     public function test_versions(): void {

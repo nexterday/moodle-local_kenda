@@ -72,7 +72,7 @@ class look_sample implements renderable, templatable {
             'accent' => $tokens->accent,
             'radius' => $tokens->radius,
             'font' => $tokens->font,
-            'course' => html_entity_decode($preset->get_term('course'), ENT_QUOTES, 'UTF-8'),
+            'course' => html_entity_decode($preset->get_term('course') ?? get_string('course'), ENT_QUOTES, 'UTF-8'),
         ];
     }
 }

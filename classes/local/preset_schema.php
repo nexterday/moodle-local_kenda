@@ -71,7 +71,6 @@ final class preset_schema {
     /** @var bool[] Parts of the course page that can be switched off, with their defaults. */
     private const COURSE_FEATURES = [
         'minimap' => true,
-        'missionbrief' => true,
         'nextdock' => true,
         'slashinserter' => true,
     ];
@@ -126,6 +125,9 @@ final class preset_schema {
         unset($data['stage']);
         if (is_array($data['exam'] ?? null)) {
             unset($data['exam']['expandcanvas']);
+        }
+        if (is_array($data['course']['features'] ?? null)) {
+            unset($data['course']['features']['missionbrief']);
         }
 
         return [

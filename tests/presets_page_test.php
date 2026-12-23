@@ -137,8 +137,13 @@ final class presets_page_test extends \advanced_testcase {
         $data = (new presets_page($manager, $url, ...$forms))->export_for_template($OUTPUT);
 
         $presets = array_column($data['presets'], null, 'name');
-        $this->assertCount(5, $presets);
+        $this->assertCount(7, $presets);
         $this->assertTrue($presets['University']['current']);
+        $this->assertSame([], $presets['University']['switches']);
+        $this->assertSame([
+            'Switches off: Goal for the week',
+            'Switches on: Simple view, Pictures beside the next step',
+        ], $presets['Kids']['switches']);
         $this->assertFalse($presets['University']['candelete']);
         $this->assertFalse($presets['Music school']['current']);
         $this->assertTrue($presets['Music school']['candelete']);
@@ -158,7 +163,7 @@ final class presets_page_test extends \advanced_testcase {
         $this->assertFalse($manager->has_category_presets());
         presets_page::run_action($manager, 'apply', $manager->get_by_shortname('university')->id);
         presets_page::run_action($manager, 'delete', $custom->id);
-        $this->assertCount(4, $manager->get_all());
+        $this->assertCount(6, $manager->get_all());
     }
 
     /**

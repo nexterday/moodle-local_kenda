@@ -250,7 +250,7 @@ final class preset_schema_test extends \advanced_testcase {
      */
     public static function builtin_provider(): array {
         $files = [];
-        foreach (['university', 'medical', 'corporate', 'k12_bootcamp'] as $name) {
+        foreach (['kids', 'school', 'university', 'training', 'enterprise', 'medical'] as $name) {
             $files[$name] = [__DIR__ . "/../../presets/{$name}.json"];
         }
         return $files;

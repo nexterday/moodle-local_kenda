@@ -87,9 +87,10 @@ class additions_section implements draft_section {
      */
     public static function get_defaults(array $site): array {
         try {
-            $config = $site['config'] ?? (new preset_manager())->get_by_shortname($site['preset'])->config;
+            // The draft can have another preset than the site, so what the site has beside it does not count.
+            $config = (new preset_manager())->get_by_shortname($site['preset'])->config;
         } catch (\dml_missing_record_exception) {
-            $config = [];
+            $config = $site['config'] ?? [];
         }
         return array_merge(features::DEFAULTS, array_intersect_key($config['features'] ?? [], features::DEFAULTS));
     }

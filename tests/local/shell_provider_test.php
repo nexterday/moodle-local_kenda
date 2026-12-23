@@ -83,8 +83,8 @@ final class shell_provider_test extends \advanced_testcase {
         $category = $generator->create_category();
         $inside = $generator->create_course(['category' => $category->id]);
         $presets = new preset_manager();
-        $presets->assign($presets->get_by_shortname('corporate'));
-        $presets->assign($presets->get_by_shortname('k12_bootcamp'), (int) $category->id);
+        $presets->assign($presets->get_by_shortname('enterprise'));
+        $presets->assign($presets->get_by_shortname('school'), (int) $category->id);
 
         $config = $this->build();
         $this->assertSame(shell_config::TOP, $config->variant);
@@ -94,8 +94,8 @@ final class shell_provider_test extends \advanced_testcase {
 
         $config = $this->build($inside);
         $this->assertSame(shell_config::RAIL, $config->variant);
-        $this->assertSame('My quests', $config->terms['courses']);
-        $this->assertContains('badges', $this->get_ids($config->items['learning']));
+        $this->assertSame('My subjects', $config->terms['courses']);
+        $this->assertContains('grades', $this->get_ids($config->items['learning']));
     }
 
     /**
@@ -119,7 +119,7 @@ final class shell_provider_test extends \advanced_testcase {
      */
     public function test_courses(): void {
         $presets = new preset_manager();
-        $presets->assign($presets->get_by_shortname('corporate'));
+        $presets->assign($presets->get_by_shortname('enterprise'));
         $config = $this->build();
         $this->assertSame(course_layout::PLAYLIST, $config->courselayout);
         $this->assertFalse($config->features['courseline']);
@@ -174,7 +174,7 @@ final class shell_provider_test extends \advanced_testcase {
 
         // This preset does not have the inbox.
         $presets = new preset_manager();
-        $presets->assign($presets->get_by_shortname('corporate'));
+        $presets->assign($presets->get_by_shortname('enterprise'));
         $this->assertSame(['pin'], $this->get_ids($this->build()->tools));
     }
 

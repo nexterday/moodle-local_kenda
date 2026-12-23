@@ -193,7 +193,7 @@ final class version_manager_test extends \advanced_testcase {
 
         $presets->unassign($first);
         $presets->delete($music);
-        $presets->assign($presets->get_by_shortname('corporate'), $third);
+        $presets->assign($presets->get_by_shortname('enterprise'), $third);
         \core_course_category::get($second)->delete_full(false);
         $nodes->delete($nodes->get($parent));
         (new simple_rules([], []))->save();

@@ -67,14 +67,14 @@ final class preset_manager_test extends \advanced_testcase {
     }
 
     /**
-     * After the installation the four presets are there, and University is used.
+     * After the installation the six presets are there, and University is used.
      */
     public function test_installation(): void {
         $manager = new preset_manager();
         $presets = $manager->get_all();
 
         $names = array_map(fn(preset $preset) => $preset->get_shortname(), array_values($presets));
-        $this->assertEqualsCanonicalizing(['university', 'medical', 'corporate', 'k12_bootcamp'], $names);
+        $this->assertEqualsCanonicalizing(['kids', 'school', 'university', 'training', 'enterprise', 'medical'], $names);
         $this->assertSame([], array_filter($presets, fn(preset $preset) => !$preset->builtin));
 
         $site = $manager->get_site_preset();
@@ -96,7 +96,7 @@ final class preset_manager_test extends \advanced_testcase {
         $bottom = $generator->create_category(['parent' => $middle->id]);
         $other = $generator->create_category();
         $manager = new preset_manager();
-        $manager->assign($manager->get_by_shortname('corporate'));
+        $manager->assign($manager->get_by_shortname('enterprise'));
         $this->assertFalse($manager->has_category_presets());
 
         $manager->assign($manager->get_by_shortname('medical'), (int) $top->id);
@@ -105,12 +105,12 @@ final class preset_manager_test extends \advanced_testcase {
         $this->assertNull($manager->get_category_preset($other->path));
         $this->assertNull($manager->get_category_preset(''));
 
-        $manager->assign($manager->get_by_shortname('k12_bootcamp'), (int) $middle->id);
+        $manager->assign($manager->get_by_shortname('school'), (int) $middle->id);
         $this->assertSame('medical', $manager->get_category_preset($top->path)->get_shortname());
-        $this->assertSame('k12_bootcamp', $manager->get_category_preset($bottom->path)->get_shortname());
+        $this->assertSame('school', $manager->get_category_preset($bottom->path)->get_shortname());
 
         // The site is not affected, and another manager sees the same.
-        $this->assertSame('corporate', (new preset_manager())->get_site_preset()->get_shortname());
+        $this->assertSame('enterprise', (new preset_manager())->get_site_preset()->get_shortname());
 
         $manager->unassign((int) $middle->id);
         $this->assertSame('medical', $manager->get_category_preset($bottom->path)->get_shortname());
@@ -130,7 +130,7 @@ final class preset_manager_test extends \advanced_testcase {
         $sink = $this->redirectEvents();
         $manager->assign($medical, (int) $category->id);
         $this->assertFalse($this->has_new_stylesheet());
-        $manager->assign($manager->get_by_shortname('corporate'));
+        $manager->assign($manager->get_by_shortname('enterprise'));
         $manager->assign($medical);
         $this->assertTrue($this->has_new_stylesheet());
         $events = $sink->get_events();
@@ -311,15 +311,15 @@ final class preset_manager_test extends \advanced_testcase {
         $DB->set_field('local_kenda_presets', 'configjson', '{"shortname": "medical"}', ['id' => $medical->id]);
 
         // An imported preset has the name of one that is new in this version.
-        $corporate = $manager->get_by_shortname('corporate');
-        $DB->set_field('local_kenda_presets', 'builtin', 0, ['id' => $corporate->id]);
+        $enterprise = $manager->get_by_shortname('enterprise');
+        $DB->set_field('local_kenda_presets', 'builtin', 0, ['id' => $enterprise->id]);
 
         $manager->sync_builtin();
 
         $this->assertEquals($medical, $manager->get_site_preset());
         $this->assertEquals($custom, $manager->get_by_shortname('music'));
-        $this->assertSame($corporate->id, $manager->get_by_shortname('corporate_2')->id);
-        $this->assertTrue($manager->get_by_shortname('corporate')->builtin);
+        $this->assertSame($enterprise->id, $manager->get_by_shortname('enterprise_2')->id);
+        $this->assertTrue($manager->get_by_shortname('enterprise')->builtin);
         $this->assertCount(6, $manager->get_all());
     }
 }

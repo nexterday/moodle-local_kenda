@@ -27,6 +27,7 @@ use local_kenda\local\preset;
 use local_kenda\local\preset_manager;
 use local_kenda\local\studio\version_manager;
 use moodle_url;
+use theme_kenda\local\features;
 
 /**
  * Page to choose, import and export presets.
@@ -145,10 +146,33 @@ class presets_page implements renderable, templatable {
             'accent' => $tokens->accent,
             'radius' => $tokens->radius,
             'builtin' => $preset->builtin,
+            'switches' => self::get_switches($preset),
             'current' => $preset->id === $siteid,
             'candelete' => !$preset->builtin && !in_array($preset->id, $assignments, true),
             'exporturl' => (new moodle_url($this->url, ['presetaction' => 'export', 'id' => $preset->id]))->out(false),
         ];
+    }
+
+    /**
+     * Returns which features a preset switches on or off on a site that has not decided it.
+     *
+     * @param preset $preset The preset.
+     * @return string[]
+     */
+    private static function get_switches(preset $preset): array {
+        $names = [];
+        // Presets that were saved with an earlier version do not have any.
+        foreach (array_intersect_key($preset->config['features'] ?? [], features::DEFAULTS) as $name => $enabled) {
+            if ($enabled !== features::DEFAULTS[$name]) {
+                $names[$enabled ? 'presetswitcheson' : 'presetswitchesoff'][] = get_string($name, 'theme_kenda');
+            }
+        }
+        ksort($names);
+        return array_values(array_map(
+            fn(string $string, array $list) => get_string($string, 'local_kenda', implode(', ', $list)),
+            array_keys($names),
+            $names,
+        ));
     }
 
     /**

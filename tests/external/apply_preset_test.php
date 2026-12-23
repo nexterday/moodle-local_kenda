@@ -55,9 +55,9 @@ final class apply_preset_test extends \advanced_testcase {
         $this->assertSame(['presetid' => $manager->get_by_shortname('medical')->id, 'categoryid' => 0], $result);
         $this->assertSame('medical', $manager->get_site_preset()->get_shortname());
 
-        $result = $this->call('corporate', (int) $category->id);
+        $result = $this->call('enterprise', (int) $category->id);
         $this->assertSame((int) $category->id, $result['categoryid']);
-        $this->assertSame('corporate', $manager->get_category_preset($category->path)->get_shortname());
+        $this->assertSame('enterprise', $manager->get_category_preset($category->path)->get_shortname());
     }
 
     /**
