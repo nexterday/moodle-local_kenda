@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.13.0, not ready for production.
+**Status:** development version 0.14.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
