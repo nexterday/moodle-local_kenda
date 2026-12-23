@@ -25,6 +25,7 @@ use local_kenda\event\preset_assigned;
 use local_kenda\event\preset_deleted;
 use local_kenda\event\preset_imported;
 use local_kenda\event\preset_unassigned;
+use local_kenda\local\studio\version_manager;
 use moodle_page;
 use stdClass;
 
@@ -332,7 +333,11 @@ class preset_manager {
         if ($preset->builtin) {
             throw new preset_exception('errorpresetbuiltin');
         }
-        if ($DB->record_exists(self::TABLE_ASSIGNMENTS, ['presetid' => $preset->id])) {
+        // Publishing a draft without its preset would give the site another one.
+        if (
+            $DB->record_exists(self::TABLE_ASSIGNMENTS, ['presetid' => $preset->id])
+                || (new version_manager())->has_in_draft($preset->get_shortname())
+        ) {
             throw new preset_exception('errorpresetinuse');
         }
 

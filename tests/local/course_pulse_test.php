@@ -191,6 +191,60 @@ final class course_pulse_test extends \advanced_testcase {
     }
 
     /**
+     * An assignment only counts if the person can grade it and see everybody in it. Anonymous ones never count.
+     */
+    public function test_missing_work_of_others(): void {
+        $generator = $this->getDataGenerator();
+        $create = fn(array $options) => $generator->create_module('assign', $options + [
+            'course' => $this->course->id,
+            'duedate' => self::NOW - 2 * DAYSECS,
+            'assignsubmission_onlinetext_enabled' => 1,
+        ]);
+        $this->create_student('Missing');
+        $this->setUser($generator->create_and_enrol($this->course, 'teacher'));
+        $first = $create([]);
+        $create(['blindmarking' => 1]);
+        $create(['groupmode' => SEPARATEGROUPS]);
+        $this->assertSame([], $this->look()['people']);
+
+        $create([]);
+        $this->assertSame([2], array_column($this->look()['people'], 'missing'));
+        $roleid = array_key_first(get_archetype_roles('teacher'));
+        assign_capability('mod/assign:grade', CAP_PROHIBIT, $roleid, \context_module::instance($first->cmid)->id, true);
+        $this->assertSame([], $this->look()['people']);
+    }
+
+    /**
+     * Whoever loses a permission or a group does not get the names from before.
+     */
+    public function test_cache_and_rights(): void {
+        global $DB;
+
+        $generator = $this->getDataGenerator();
+        $away = $this->create_student('Away', 12);
+        $this->create_student('Suspended', 12);
+        $DB->set_field('user', 'suspended', 1, ['firstname' => 'Suspended']);
+        $tutor = $generator->create_and_enrol($this->course, 'teacher');
+        $group = $generator->create_group(['courseid' => $this->course->id]);
+        $DB->set_field('course', 'groupmode', SEPARATEGROUPS, ['id' => $this->course->id]);
+        rebuild_course_cache($this->course->id);
+        foreach ([$tutor, $away] as $member) {
+            $generator->create_group_member(['groupid' => $group->id, 'userid' => $member->id]);
+        }
+        $this->setUser($tutor);
+        $get = fn(): array => array_column(course_pulse::get(teaching_courses::get())[$this->course->id]['people'], 'name');
+        $this->assertSame(['Away S'], $get());
+
+        groups_remove_member($group->id, $tutor->id);
+        $this->assertSame([], $get());
+        groups_add_member($group->id, $tutor->id);
+        $this->assertSame(['Away S'], $get());
+
+        $this->setUser($generator->create_and_enrol($this->course, 'editingteacher'));
+        $this->assertSame(['Away S'], $get());
+    }
+
+    /**
      * People with two reasons come first.
      */
     public function test_order(): void {

@@ -17,6 +17,8 @@
 namespace local_kenda\local;
 
 use context_system;
+use core\clock;
+use core\di;
 use moodle_url;
 use stored_file;
 
@@ -35,8 +37,14 @@ class logo_store {
     /** @var string The file area. */
     public const AREA = 'logo';
 
+    /** @var int Largest size of a logo in bytes. Every page loads it. */
+    public const MAX_BYTES = 1024 * 1024;
+
     /** @var array Options for the field in forms. */
-    public const OPTIONS = ['subdirs' => 0, 'maxfiles' => 1, 'accepted_types' => ['web_image']];
+    public const OPTIONS = ['subdirs' => 0, 'maxfiles' => 1, 'maxbytes' => self::MAX_BYTES, 'accepted_types' => ['web_image']];
+
+    /** @var int How long a logo is kept that nothing uses, because somebody may be saving it right now. */
+    private const GRACE = HOURSECS;
 
     /**
      * Copies a logo to the files of a form.
@@ -59,12 +67,8 @@ class logo_store {
      * @return string The logo, empty for none.
      */
     public static function save(int $draftid, string $old): string {
-        global $USER;
-
         $storage = get_file_storage();
-        $contextid = \context_user::instance($USER->id)->id;
-        $files = $storage->get_area_files($contextid, 'user', 'draft', $draftid, 'id', false);
-        $file = reset($files);
+        $file = self::get_draft_file($draftid);
         if (!$file) {
             return '';
         }
@@ -77,7 +81,34 @@ class logo_store {
             $itemid = random_int(1, 999999999);
         } while (!$storage->is_area_empty(self::get_context_id(), 'local_kenda', self::AREA, $itemid));
         file_save_draft_area_files($draftid, self::get_context_id(), 'local_kenda', self::AREA, $itemid, self::OPTIONS);
-        return "{$itemid}/{$file->get_filename()}";
+        $logo = "{$itemid}/{$file->get_filename()}";
+        // The copy would have the time of the upload.
+        self::get_file($logo)?->set_timecreated(di::get(clock::class)->time());
+        return $logo;
+    }
+
+    /**
+     * Tells whether the image in a form is too large. The browser checks it as well, but can be told not to.
+     *
+     * @param int $draftid Id of the files of the form.
+     * @return bool
+     */
+    public static function is_too_large(int $draftid): bool {
+        return self::get_draft_file($draftid)?->get_filesize() > self::MAX_BYTES;
+    }
+
+    /**
+     * Returns the image that is in a form.
+     *
+     * @param int $draftid Id of the files of the form.
+     * @return stored_file|null
+     */
+    private static function get_draft_file(int $draftid): ?stored_file {
+        global $USER;
+
+        $contextid = \context_user::instance($USER->id)->id;
+        $files = get_file_storage()->get_area_files($contextid, 'user', 'draft', $draftid, 'id', false);
+        return reset($files) ?: null;
     }
 
     /**
@@ -110,9 +141,10 @@ class logo_store {
      * @param string[] $used The logos to keep.
      */
     public static function delete_unused(array $used): void {
+        $before = di::get(clock::class)->time() - self::GRACE;
         $keep = array_flip(array_map('intval', array_filter($used)));
         foreach (get_file_storage()->get_area_files(self::get_context_id(), 'local_kenda', self::AREA) as $file) {
-            if (!isset($keep[(int) $file->get_itemid()])) {
+            if (!isset($keep[(int) $file->get_itemid()]) && $file->get_timecreated() < $before) {
                 $file->delete();
             }
         }

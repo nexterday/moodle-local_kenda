@@ -45,8 +45,8 @@ class look_form extends \moodleform {
 
         $presets = $iscategory ? ['' => get_string('presetnone', 'local_kenda')] : [];
         foreach ($this->_customdata['presets'] as $preset) {
-            // Options of a select are escaped on output.
-            $presets[$preset->get_shortname()] = html_entity_decode($preset->get_name(), ENT_QUOTES, 'UTF-8');
+            // The name is safe HTML already, and options of a select are not escaped on output.
+            $presets[$preset->get_shortname()] = $preset->get_name();
         }
         $mform->addElement('select', 'preset', get_string('preset', 'local_kenda'), $presets);
 
@@ -103,6 +103,9 @@ class look_form extends \moodleform {
             if ($colour !== '' && (new tokens($colour))->primary !== $colour) {
                 $errors[$name] = get_string('errorcolour', 'local_kenda');
             }
+        }
+        if (logo_store::is_too_large((int) ($data['logo'] ?? 0))) {
+            $errors['logo'] = get_string('errorlogosize', 'local_kenda', display_size(logo_store::MAX_BYTES));
         }
         return $errors;
     }

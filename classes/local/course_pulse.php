@@ -68,15 +68,29 @@ class course_pulse {
         $found = [];
         foreach ($courses as $id => $course) {
             // What a person may see depends on roles and groups, so everybody has an own copy.
-            $key = "{$USER->id}_{$id}";
+            $pulse = new self($course);
+            $key = "{$USER->id}_{$id}_{$pulse->get_rights()}";
             $data = $cache->get($key);
             if (!is_array($data)) {
-                $data = (new self($course))->look();
+                $data = $pulse->look();
                 $cache->set($key, $data);
             }
             $found[$id] = $data;
         }
         return $found;
+    }
+
+    /**
+     * Returns a short text that changes with what the current person may see. So nobody gets a copy from before.
+     *
+     * @return string
+     */
+    private function get_rights(): string {
+        return md5(json_encode([
+            teaching_courses::get_groups($this->course),
+            $this->shows_access(),
+            has_capability('moodle/site:viewfullnames', $this->context),
+        ]));
     }
 
     /**
@@ -90,7 +104,10 @@ class course_pulse {
             return ['total' => 0, 'active' => null, 'people' => [], 'stopped' => []];
         }
         // These names of parameters are new on each call, so the list can be used more than once in a query.
-        $people = fn(): array => get_enrolled_sql($this->context, 'moodle/course:isincompletionreports', $groups ?? 0, true);
+        $people = function () use ($groups): array {
+            [$sql, $params] = get_enrolled_sql($this->context, 'moodle/course:isincompletionreports', $groups ?? 0, true);
+            return ["SELECT x.id FROM ({$sql}) x JOIN {user} xu ON xu.id = x.id AND xu.suspended = 0", $params];
+        };
         $showaccess = $this->shows_access();
         return $this->count($people(), $showaccess) + [
             'people' => $this->find_people($people, $showaccess),

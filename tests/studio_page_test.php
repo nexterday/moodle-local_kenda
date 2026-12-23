@@ -19,6 +19,7 @@ namespace local_kenda;
 use local_kenda\form\additions_form;
 use local_kenda\form\look_form;
 use local_kenda\form\start_form;
+use local_kenda\local\logo_store;
 use local_kenda\local\preset_manager;
 use local_kenda\local\start_rules;
 use local_kenda\local\studio\additions_section;
@@ -117,7 +118,13 @@ final class studio_page_test extends \advanced_testcase {
         if (!$canpublish) {
             $this->expectException(\required_capability_exception::class);
         }
-        $this->assertStringContainsString('published', studio_page::run_action($manager, 'publish', 0, ' Mine '));
+        $this->assertStringContainsString('published', studio_page::run_action(
+            $manager,
+            'publish',
+            0,
+            ' Mine ',
+            $data['draft']['hash'],
+        ));
         [$version] = (new studio_page($manager, 'versions'))->export_for_template($output)['versions'];
         $this->assertSame(['Mine', true, false], [$version['name'], $version['current'], $version['canrestore']]);
         set_config('home', '0', 'theme_kenda');
@@ -161,6 +168,48 @@ final class studio_page_test extends \advanced_testcase {
     public function test_unknown_action(): void {
         $this->expectException(\moodle_exception::class);
         studio_page::run_action(new version_manager(), 'other');
+    }
+
+    /**
+     * The name of a preset is a text in both forms, whatever a file has in it.
+     */
+    public function test_name_of_preset_is_text(): void {
+        $manager = new preset_manager();
+        $manager->import(json_encode([
+            'schema' => 1, 'shortname' => 'evil',
+            'name' => '&lt;/option&gt;&lt;/select&gt;&lt;img src=x onerror=alert(1)&gt;',
+        ]));
+        $custom = ['presets' => $manager->get_all(), 'iscategory' => false];
+        foreach ([new look_form(null, $custom), new \local_kenda\form\category_form(null, $custom)] as $form) {
+            $html = $form->render();
+            $this->assertStringNotContainsString('<img src=x', $html);
+            $this->assertStringContainsString('onerror=alert(1)', $html);
+        }
+    }
+
+    /**
+     * A logo that is too large is refused, also if the browser did not check it.
+     */
+    public function test_large_logo(): void {
+        global $USER;
+
+        $custom = ['presets' => (new preset_manager())->get_all(), 'iscategory' => false];
+        foreach ([logo_store::MAX_BYTES => true, logo_store::MAX_BYTES + 1 => false] as $size => $expected) {
+            $draftid = file_get_unused_draft_itemid();
+            get_file_storage()->create_file_from_string([
+                'contextid' => \context_user::instance($USER->id)->id,
+                'component' => 'user',
+                'filearea' => 'draft',
+                'itemid' => $draftid,
+                'filepath' => '/',
+                'filename' => 'logo.png',
+            ], str_repeat('a', $size));
+            look_form::mock_submit([
+                'preset' => 'medical', 'primary' => '', 'accent' => '', 'radius' => '', 'font' => '', 'hash' => '',
+                'logo' => $draftid,
+            ]);
+            $this->assertSame($expected, (new look_form(null, $custom))->is_validated());
+        }
     }
 
     /**

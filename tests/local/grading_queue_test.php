@@ -300,6 +300,18 @@ final class grading_queue_test extends \advanced_testcase {
     }
 
     /**
+     * Whoever may not grade an assignment any more does not get the number from before.
+     */
+    public function test_cache_and_rights(): void {
+        $assignment = $this->create_assignment();
+        $this->submit($assignment, $this->getDataGenerator()->create_and_enrol($this->course));
+        $this->assertSame([$assignment->cmid => 1], $this->get_amounts());
+        $roleid = array_key_first(get_archetype_roles('editingteacher'));
+        assign_capability('mod/assign:grade', CAP_PROHIBIT, $roleid, \context_module::instance($assignment->cmid)->id, true);
+        $this->assertSame([], $this->get_amounts(null, false));
+    }
+
+    /**
      * Many activities do not need more queries, as long as nobody is limited to groups.
      */
     public function test_queries(): void {

@@ -21,6 +21,7 @@ use local_kenda\local\preset;
 use local_kenda\local\preset_exception;
 use local_kenda\local\preset_manager;
 use local_kenda\local\preset_schema;
+use local_kenda\local\studio\version_manager;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -96,13 +97,14 @@ class import_form extends \moodleform {
         if (!$old || $old->builtin) {
             return [];
         }
+        $isdraft = (new version_manager())->has_in_draft($shortname);
         if (
-            $manager->get_site_preset()->id === $old->id
+            ($isdraft || $manager->get_site_preset()->id === $old->id)
                 && !has_capability('local/kenda:publish', context_system::instance())
         ) {
             return ['replace' => get_string('errorreplacesite', 'local_kenda')];
         }
-        $places = $manager->get_places($old);
+        $places = [...$manager->get_places($old), ...($isdraft ? [get_string('thedraft', 'local_kenda')] : [])];
         return $places && !$isconfirmed
             ? ['replaceused' => get_string('errorreplaceused', 'local_kenda', implode(', ', $places))] : [];
     }

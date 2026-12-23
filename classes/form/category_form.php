@@ -45,8 +45,8 @@ class category_form extends \moodleform {
 
         $presets = [];
         foreach ($this->_customdata['presets'] as $preset) {
-            // Options of a select are escaped on output.
-            $presets[$preset->id] = html_entity_decode($preset->get_name(), ENT_QUOTES, 'UTF-8');
+            // The name is safe HTML already, and options of a select are not escaped on output.
+            $presets[$preset->id] = $preset->get_name();
         }
         $mform->addElement('select', 'presetid', get_string('preset', 'local_kenda'), $presets);
 

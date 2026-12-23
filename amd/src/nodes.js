@@ -90,6 +90,12 @@ export const init = () => {
         }
         const sortable = new SortableList(list);
         sortable.getElementName = (element) => Promise.resolve(element[0].dataset.name);
+        // The dialogue takes its title as HTML, and Moodle reads it from an attribute, where it is a text.
+        sortable.getMoveDialogueTitle = (element, handler) => {
+            const title = document.createElement('span');
+            title.textContent = handler.attr('title') ?? element[0].dataset.name;
+            return Promise.resolve(title.innerHTML);
+        };
         list.addEventListener(SortableList.EVENTS.elementDragStart, () => {
             before = getOrder();
         });

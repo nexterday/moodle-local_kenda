@@ -91,7 +91,13 @@ final class version_manager_test extends \advanced_testcase {
             'filepath' => '/',
             'filename' => 'logo.png',
         ], $content);
-        return logo_store::save($draftid, '');
+        $logo = logo_store::save($draftid, '');
+        // A logo that was just uploaded is never deleted.
+        logo_store::delete_unused([]);
+        $file = logo_store::get_file($logo);
+        $this->assertNotNull($file);
+        $file->set_timecreated(time() - DAYSECS);
+        return $logo;
     }
 
     /**
@@ -130,6 +136,17 @@ final class version_manager_test extends \advanced_testcase {
             $this->assertStringContainsString('Somebody else', $e->getMessage());
         }
         $this->assertSame('#123456', $manager->get_draft()->data['site']['primary']);
+
+        // Nobody publishes what they have not seen.
+        $seen = $manager->get_draft()->get_hash();
+        $this->change_look(['primary' => '#222222']);
+        try {
+            $manager->publish('', $seen);
+            $this->fail('The draft was published');
+        } catch (studio_exception $e) {
+            $this->assertStringContainsString('Somebody else', $e->getMessage());
+        }
+        $this->assertSame('', (string) get_config('theme_kenda', 'brandcolor'));
         $manager->discard_draft();
         $this->assertNull($manager->get_draft());
         $this->expectException(studio_exception::class);

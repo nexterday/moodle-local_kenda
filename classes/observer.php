@@ -22,6 +22,7 @@ use core\event\user_deleted;
 use local_kenda\local\grading_queue;
 use local_kenda\local\pin_manager;
 use local_kenda\local\preset_manager;
+use local_kenda\local\studio\version_manager;
 
 /**
  * Cleans up when something in Moodle is deleted.
@@ -39,6 +40,8 @@ class observer {
      */
     public static function course_category_deleted(course_category_deleted $event): void {
         (new preset_manager())->unassign((int) $event->objectid);
+        // Its logo is not public any longer.
+        (new version_manager())->clean();
     }
 
     /**

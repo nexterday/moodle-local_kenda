@@ -66,9 +66,16 @@ class studio_page implements renderable, templatable {
      * @param string $action publish, discard, restore, preview or endpreview.
      * @param int $id The version for "restore".
      * @param string $label Name of the version for "publish".
+     * @param string $hash Hash of the draft that the person has seen.
      * @return string Message about the result.
      */
-    public static function run_action(version_manager $manager, string $action, int $id = 0, string $label = ''): string {
+    public static function run_action(
+        version_manager $manager,
+        string $action,
+        int $id = 0,
+        string $label = '',
+        string $hash = '',
+    ): string {
         if ($action === 'preview' || $action === 'endpreview') {
             preview::set_active($action === 'preview');
             return $action === 'preview' ? '' : get_string('previewended', 'local_kenda');
@@ -77,7 +84,7 @@ class studio_page implements renderable, templatable {
         require_capability('local/kenda:publish', context_system::instance());
         switch ($action) {
             case 'publish':
-                $manager->publish(trim($label));
+                $manager->publish(trim($label), $hash);
                 break;
             case 'discard':
                 $manager->discard_draft();
@@ -113,6 +120,7 @@ class studio_page implements renderable, templatable {
             'othertheme' => $CFG->theme !== 'kenda',
             'draft' => $draft ? [
                 'changes' => $this->manager->get_changes($draft),
+                'hash' => $draft->get_hash(),
                 'note' => self::get_note($draft),
                 'warning' => $this->get_warning($draft),
             ] : false,

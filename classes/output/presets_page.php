@@ -16,6 +16,7 @@
 
 namespace local_kenda\output;
 
+use context_coursecat;
 use context_system;
 use core\output\renderable;
 use core\output\renderer_base;
@@ -73,6 +74,9 @@ class presets_page implements renderable, templatable {
      */
     public static function run_action(preset_manager $manager, string $action, int $id): string {
         if ($action === 'remove') {
+            // The context is gone if the category was deleted.
+            $context = context_coursecat::instance($id, IGNORE_MISSING) ?: context_system::instance();
+            require_capability('local/kenda:managepresets', $context);
             $manager->unassign($id);
             return get_string('presetremoved', 'local_kenda', self::get_category_name($id));
         }

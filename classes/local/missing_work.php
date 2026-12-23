@@ -16,13 +16,14 @@
 
 namespace local_kenda\local;
 
+use cm_info;
 use stdClass;
 
 /**
  * Finds the people who did not hand in several assignments that were due in the last weeks.
  *
- * Assignments that are not for everybody, that need no submission or that teams hand in do not count. Extensions, other dates
- * for a person or a group, and grades without a submission are respected.
+ * Assignments that are not for everybody, that need no submission, that are anonymous or that teams hand in do not
+ * count. Extensions, other dates for a person or a group, and grades without a submission are respected.
  *
  * @package    local_kenda
  * @copyright  2026 Nexterday {@link https://github.com/Nexterday}
@@ -108,10 +109,30 @@ class missing_work {
         $ids = $DB->get_fieldset_select(
             'assign',
             'id',
-            'course = :course AND duedate > :from AND duedate < :now AND nosubmissions = 0 AND teamsubmission = 0',
+            'course = :course AND duedate > :from AND duedate < :now AND nosubmissions = 0 AND teamsubmission = 0
+                AND (blindmarking = 0 OR revealidentities = 1)',
             ['course' => $this->course->id, 'from' => $this->now - self::PERIOD, 'now' => $this->now],
         );
         $cms = $ids ? get_fast_modinfo($this->course)->get_instances_of('assign') : [];
-        return array_values(array_filter($ids, fn($id) => isset($cms[$id]) && stopped_steps::is_for_everybody($cms[$id])));
+        $groups = teaching_courses::get_groups($this->course);
+        return array_values(array_filter(
+            $ids,
+            fn($id) => isset($cms[$id]) && stopped_steps::is_for_everybody($cms[$id]) && $this->shows_people($cms[$id], $groups),
+        ));
+    }
+
+    /**
+     * Tells whether the current person may see in an assignment what the people of the course did.
+     *
+     * @param cm_info $cm The assignment.
+     * @param int[]|null $groups The groups that the person sees in the course, null for everybody.
+     * @return bool
+     */
+    private function shows_people(cm_info $cm, ?array $groups): bool {
+        if (!has_capability('mod/assign:grade', $cm->context)) {
+            return false;
+        }
+        $own = teaching_courses::get_groups($this->course, $cm);
+        return $own === null || ($groups !== null && !array_diff($groups, $own));
     }
 }

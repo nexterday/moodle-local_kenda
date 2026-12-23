@@ -140,7 +140,7 @@ class version_manager {
      * @throws studio_exception If somebody else changed the draft in the meantime.
      */
     public function save_draft(string $name, array $data, string $hash): ?version {
-        $draft = $this->with_lock(function () use ($name, $data, $hash): ?version {
+        return $this->with_lock(function () use ($name, $data, $hash): ?version {
             global $DB, $USER;
 
             $draft = $this->get_draft();
@@ -165,30 +165,35 @@ class version_manager {
             $draft = $this->get_draft();
             if (!$this->get_changes($draft)) {
                 $this->delete_draft();
-                return null;
+                $draft = null;
             }
+            $this->clean_up();
             return $draft;
         });
-        $this->clean();
-        return $draft;
     }
 
     /**
      * Throws the draft away.
      */
     public function discard_draft(): void {
-        $this->with_lock($this->delete_draft(...));
-        $this->clean();
+        $this->with_lock(function (): void {
+            $this->delete_draft();
+            $this->clean_up();
+        });
     }
 
     /**
      * Publishes the draft.
      *
      * @param string $label Name of the version, may be empty.
+     * @param string|null $hash Hash of the draft that the person has seen, null if that does not matter.
      */
-    public function publish(string $label = ''): void {
-        $this->change($label, function (): void {
+    public function publish(string $label = '', ?string $hash = null): void {
+        $this->change($label, function () use ($hash): void {
             $draft = $this->get_draft() ?? throw new studio_exception('errornodraft');
+            if ($hash !== null && $draft->get_hash() !== $hash) {
+                throw new studio_exception('errordraftchanged');
+            }
             $this->write($draft->data);
             $this->delete_draft();
         });
@@ -244,7 +249,7 @@ class version_manager {
 
             $this->forget_caches();
             theme_reset_all_caches();
-            $this->clean();
+            $this->clean_up();
             version_published::create([
                 'context' => context_system::instance(),
                 'objectid' => $id,
@@ -254,9 +259,30 @@ class version_manager {
     }
 
     /**
-     * Deletes the oldest versions, and the logos that nothing uses any more.
+     * Tells whether the draft wants to use a preset.
+     *
+     * @param string $shortname The technical name of the preset.
+     * @return bool
+     */
+    public function has_in_draft(string $shortname): bool {
+        return ($this->get_draft()?->data['site']['preset'] ?? null) === $shortname;
+    }
+
+    /**
+     * Deletes what nothing uses any more. If somebody is saving right now, the next one who saves does it.
      */
     public function clean(): void {
+        try {
+            $this->with_lock($this->clean_up(...));
+        } catch (studio_exception) {
+            return;
+        }
+    }
+
+    /**
+     * Deletes the oldest versions, and the logos that nothing uses any more.
+     */
+    private function clean_up(): void {
         global $DB;
 
         $versions = $this->get_versions();

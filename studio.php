@@ -52,7 +52,8 @@ if ($action !== '') {
     $type = \core\output\notification::NOTIFY_SUCCESS;
     try {
         $id = optional_param('id', 0, PARAM_INT);
-        $message = studio_page::run_action($manager, $action, $id, optional_param('label', '', PARAM_TEXT));
+        $label = optional_param('label', '', PARAM_TEXT);
+        $message = studio_page::run_action($manager, $action, $id, $label, optional_param('hash', '', PARAM_ALPHANUM));
     } catch (studio_exception $e) {
         $message = $e->getMessage();
         $type = \core\output\notification::NOTIFY_ERROR;

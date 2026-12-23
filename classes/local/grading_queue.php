@@ -64,7 +64,19 @@ class grading_queue {
         }
         // Roles can have changed since then.
         $items = array_map(grading_item::from_array(...), $data);
-        return array_values(array_filter($items, fn(grading_item $item) => $this->get_cm($item)?->uservisible));
+        return array_values(array_filter($items, $this->is_visible(...)));
+    }
+
+    /**
+     * Tells whether the current person may still see an item.
+     *
+     * @param grading_item $item The item.
+     * @return bool
+     */
+    private function is_visible(grading_item $item): bool {
+        $cm = $this->get_cm($item);
+        $source = $this->sources[$cm?->modname] ?? null;
+        return $cm && ($source ? $source->can_grade($cm) : $cm->uservisible);
     }
 
     /**

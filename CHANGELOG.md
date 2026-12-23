@@ -6,6 +6,13 @@
   and how many people get Simple view. Each says "Note", "Warning" or "Danger" in words.
 - Publishing a draft, using a preset on the site and removing the look of a category ask first.
 - A file that replaces a preset in use says where it is used, and needs a second tick.
+- Security: names of imported presets and links of the navigation could contain a script that ran for others who manage the site. Update
+  if people import presets, or if several people manage Kenda.
+- Publishing asks to look again if somebody changed the draft in the meantime. A preset that a draft uses can only be replaced by
+  people who may publish, and cannot be deleted.
+- **People to check on** respects groups and permissions of single assignments, leaves out anonymous assignments and suspended accounts,
+  and forgets names at once when somebody loses a group or a permission in the course.
+- A logo can have up to 1 MB.
 - **People to check on** says by which rules people are in the list, and that it can be wrong.
 
 ## 0.12.0

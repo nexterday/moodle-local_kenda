@@ -18,7 +18,9 @@ namespace local_kenda;
 
 use local_kenda\form\category_form;
 use local_kenda\form\import_form;
+use local_kenda\local\preset_exception;
 use local_kenda\local\preset_manager;
+use local_kenda\local\studio\version_manager;
 use local_kenda\output\presets_page;
 use moodle_url;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -220,6 +222,51 @@ final class presets_page_test extends \advanced_testcase {
         }
         presets_page::run_action($manager, 'apply', $manager->get_by_shortname('medical')->id);
         $this->assertSame('medical', $manager->get_site_preset()->get_shortname());
+    }
+
+    /**
+     * A category can take the permission away. Its look then stays.
+     */
+    public function test_remove_needs_category(): void {
+        $this->resetAfterTest();
+        $category = $this->getDataGenerator()->create_category();
+        $manager = new preset_manager();
+        $manager->assign($manager->get_by_shortname('medical'), (int) $category->id);
+        $roleid = $this->getDataGenerator()->create_role();
+        assign_capability('local/kenda:managepresets', CAP_ALLOW, $roleid, \context_system::instance());
+        assign_capability('local/kenda:managepresets', CAP_PROHIBIT, $roleid, \context_coursecat::instance($category->id));
+        $user = $this->getDataGenerator()->create_user();
+        role_assign($roleid, $user->id, \context_system::instance());
+        $this->setUser($user);
+
+        $this->expectException(\required_capability_exception::class);
+        presets_page::run_action($manager, 'remove', (int) $category->id);
+    }
+
+    /**
+     * A preset that the draft uses is not deleted, and only those who may publish replace it.
+     */
+    public function test_preset_in_draft(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new preset_manager();
+        $custom = $manager->import(file_get_contents(__DIR__ . '/fixtures/music.json'));
+        $versions = new version_manager();
+        $data = ['preset' => $custom->get_shortname()] + $versions->get_section('site', null);
+        unset($data['config']);
+        $versions->save_draft('site', $data, '');
+        $this->assertTrue($versions->has_in_draft($custom->get_shortname()));
+        $this->assertFalse($versions->has_in_draft('medical'));
+
+        try {
+            $manager->delete($custom);
+            $this->fail('The preset was deleted');
+        } catch (preset_exception $e) {
+            $this->assertStringContainsString('still used', $e->getMessage());
+        }
+        $versions->discard_draft();
+        $manager->delete($custom);
+        $this->assertCount(6, $manager->get_all());
     }
 
     /**
