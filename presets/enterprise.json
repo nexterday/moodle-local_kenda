@@ -8,23 +8,11 @@
         "string": "preset_enterprise_industry"
     },
     "terminology": {
-        "course": {
-            "string": "preset_enterprise_term_course"
-        },
         "courses": {
             "string": "preset_enterprise_term_courses"
         },
-        "category": {
-            "string": "preset_enterprise_term_category"
-        },
         "teacher": {
             "string": "preset_enterprise_term_teacher"
-        },
-        "student": {
-            "string": "preset_enterprise_term_student"
-        },
-        "term": {
-            "string": "preset_enterprise_term_term"
         }
     },
     "tokens": {

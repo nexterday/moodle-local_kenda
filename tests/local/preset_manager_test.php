@@ -42,7 +42,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(preset_deleted::class)]
 final class preset_manager_test extends \advanced_testcase {
     /** @var string A preset file. */
-    private const FILE = '{"schema": 1, "shortname": "music", "name": "Music & arts", "terminology": {"course": "Lesson"}}';
+    private const FILE = '{"schema": 1, "shortname": "music", "name": "Music & arts", "terminology": {"courses": "Lessons"}}';
 
     #[\Override]
     protected function setUp(): void {
@@ -81,7 +81,7 @@ final class preset_manager_test extends \advanced_testcase {
         $this->assertSame('university', $site->get_shortname());
         $this->assertSame('University', $site->get_name());
         $this->assertSame('Higher education', $site->get_industry());
-        $this->assertSame('Faculty', $site->get_term('category'));
+        $this->assertSame('Instructor', $site->get_term('teacher'));
         $this->assertSame('#2563eb', $site->get_tokens()->primary);
         $this->assertFalse($manager->has_category_presets());
     }
@@ -225,7 +225,7 @@ final class preset_manager_test extends \advanced_testcase {
 
         $this->assertFalse($first->builtin);
         $this->assertSame('Music &amp; arts', $first->get_name());
-        $this->assertSame('Lesson', $first->get_term('course'));
+        $this->assertSame('Lessons', $first->get_term('courses'));
         $this->assertNull($first->get_term('teacher'));
 
         $this->assertCount(4, $events);
@@ -240,13 +240,13 @@ final class preset_manager_test extends \advanced_testcase {
         $manager = new preset_manager();
         $preset = $manager->import(self::FILE);
         $manager->assign($preset);
-        $this->assertSame('Lesson', $manager->get_site_preset()->get_term('course'));
+        $this->assertSame('Lessons', $manager->get_site_preset()->get_term('courses'));
         $this->has_new_stylesheet();
 
-        $replaced = $manager->import(str_replace('Lesson', 'Class', self::FILE), true);
+        $replaced = $manager->import(str_replace('Lessons', 'Classes', self::FILE), true);
 
         $this->assertSame($preset->id, $replaced->id);
-        $this->assertSame('Class', $manager->get_site_preset()->get_term('course'));
+        $this->assertSame('Classes', $manager->get_site_preset()->get_term('courses'));
         $this->assertTrue($this->has_new_stylesheet());
     }
 
@@ -260,7 +260,7 @@ final class preset_manager_test extends \advanced_testcase {
         foreach ($manager->get_all() as $preset) {
             $copy = $manager->import($preset->export());
             $this->assertSame($preset->get_name(), $copy->get_name());
-            $this->assertSame($preset->get_term('course'), $copy->get_term('course'));
+            $this->assertSame($preset->get_term('courses'), $copy->get_term('courses'));
             $this->assertEquals($preset->get_tokens(), $copy->get_tokens());
             $this->assertSame($preset->config['decks'], $copy->config['decks']);
             $this->assertSame(

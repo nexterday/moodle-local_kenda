@@ -119,5 +119,11 @@ function xmldb_local_kenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122305, 'local', 'kenda');
     }
 
+    if ($oldversion < 2026122309) {
+        // The presets of the plugin have fewer words now.
+        (new \local_kenda\local\preset_manager())->sync_builtin();
+        upgrade_plugin_savepoint(true, 2026122309, 'local', 'kenda');
+    }
+
     return true;
 }

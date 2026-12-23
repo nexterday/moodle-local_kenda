@@ -88,7 +88,7 @@ final class shell_provider_test extends \advanced_testcase {
 
         $config = $this->build();
         $this->assertSame(shell_config::TOP, $config->variant);
-        $this->assertSame('My learning', $config->terms['courses']);
+        $this->assertSame(['courses' => 'My learning', 'teacher' => 'Facilitator'], $config->terms);
         $this->assertContains('catalogue', $this->get_ids($config->items['learning']));
         $this->assertNotEmpty($config->items['teaching']);
 

@@ -244,7 +244,7 @@ final class studio_page_test extends \advanced_testcase {
         $presets = new preset_manager();
         $sample = new look_sample($presets->get_all(), $presets->get_by_shortname('medical'));
         $looks = json_decode($sample->export_for_template($PAGE->get_renderer('core'))['looks'], true);
-        $this->assertSame(['#0f766e', 'Rotation'], [$looks['']['primary'], $looks['medical']['course']]);
+        $this->assertSame(['#0f766e', 'Rotations and labs'], [$looks['']['primary'], $looks['medical']['courses']]);
         $this->assertCount(7, $looks);
     }
 

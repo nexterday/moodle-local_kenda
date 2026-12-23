@@ -3,6 +3,6 @@
     "shortname": "music",
     "name": "Music school",
     "industry": "Music and arts",
-    "terminology": {"course": "Lesson", "courses": "My lessons"},
+    "terminology": {"courses": "My lessons", "teacher": "Music teacher"},
     "tokens": {"primary": "#9d174d", "accent": "#0284c7", "radius": 4}
 }

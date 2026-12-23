@@ -62,7 +62,7 @@ final class preset_schema_test extends \advanced_testcase {
     public function test_values(): void {
         $config = (new preset_schema())->normalise([
             'name' => ' <b>Music</b> school ',
-            'terminology' => ['course' => 'Lesson'],
+            'terminology' => ['course' => 'Lesson', 'courses' => 'My lessons', 'term' => 'Season'],
             'tokens' => ['primary' => '#0F766E', 'radius' => 0],
             'navigation' => [
                 'items' => [
@@ -77,7 +77,8 @@ final class preset_schema_test extends \advanced_testcase {
         ] + self::MINIMAL);
 
         $this->assertSame('Music school', $config['name']);
-        $this->assertSame(['course' => 'Lesson'], $config['terminology']);
+        // Words of earlier versions are accepted and left out.
+        $this->assertSame(['courses' => 'My lessons'], $config['terminology']);
         $this->assertSame(['primary' => '#0f766e', 'accent' => '#7c3aed', 'radius' => 0], $config['tokens']);
         $this->assertSame(
             ['id' => 'home', 'label' => 'Home', 'icon' => 'i/course', 'url' => '/my/', 'drawer' => false],

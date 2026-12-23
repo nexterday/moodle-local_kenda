@@ -8,23 +8,11 @@
         "string": "preset_school_industry"
     },
     "terminology": {
-        "course": {
-            "string": "preset_school_term_course"
-        },
         "courses": {
             "string": "preset_school_term_courses"
         },
-        "category": {
-            "string": "preset_school_term_category"
-        },
         "teacher": {
             "string": "preset_school_term_teacher"
-        },
-        "student": {
-            "string": "preset_school_term_student"
-        },
-        "term": {
-            "string": "preset_school_term_term"
         }
     },
     "tokens": {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0
+
+- The word of a preset for a teacher now shows: it marks what teachers write in a forum. With the preset **University**, the
+  mark is now "Instructor" instead of "Teacher".
+- Presets no longer have words for a course, a category, a student and a term, because nothing showed them. Files that have them can
+  still be imported. The sample in the Studio shows the name for "My courses", as the site does.
+- Needs `theme_kenda` 0.17.0.
+
 ## 0.13.0
 
 - **Take the colour of the logo** waits until a new logo has loaded.

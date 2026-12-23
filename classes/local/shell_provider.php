@@ -56,7 +56,7 @@ class shell_provider {
         $preset = $look->preset;
         $navigation = $preset->config['navigation'];
         $course = $preset->config['course'];
-        $terms = array_filter(['course' => $preset->get_term('course'), 'courses' => $preset->get_term('courses')]);
+        $terms = array_filter(array_combine(preset_schema::TERMS, array_map($preset->get_term(...), preset_schema::TERMS)));
         $isvisitor = !isloggedin() || isguestuser();
         $facts = new user_facts($this->page);
         $rules = simple_rules::load();

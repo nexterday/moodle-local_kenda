@@ -35,7 +35,10 @@ final class preset_schema {
     public const VERSION = 1;
 
     /** @var string[] Words that a preset can replace. */
-    public const TERMS = ['course', 'courses', 'category', 'teacher', 'student', 'term'];
+    public const TERMS = ['courses', 'teacher'];
+
+    /** @var string[] Words that presets from earlier versions can have. Nothing showed them. */
+    private const OLD_TERMS = ['course', 'category', 'student', 'term'];
 
     /** @var string[] Shapes of the navigation. */
     public const SHELLS = ['app_rail', 'top_mega_bar'];
@@ -135,7 +138,9 @@ final class preset_schema {
             'shortname' => $this->reader->shortname($data, 'shortname', 50),
             'name' => $this->reader->text($data['name'] ?? null, 'name'),
             'industry' => ($data['industry'] ?? '') !== '' ? $this->reader->text($data['industry'], 'industry') : '',
-            'terminology' => $this->terminology($this->reader->section($data, 'terminology', self::TERMS)),
+            'terminology' => $this->terminology(
+                $this->reader->section($data, 'terminology', [...self::TERMS, ...self::OLD_TERMS]),
+            ),
             'tokens' => $this->tokens($this->reader->section($data, 'tokens', ['primary', 'accent', 'radius'])),
             'navigation' => $this->navigation(
                 $this->reader->section($data, 'navigation', ['shell', 'items', 'spaces', 'features']),
@@ -155,7 +160,7 @@ final class preset_schema {
      */
     private function terminology(array $data): array {
         $terms = [];
-        foreach ($data as $term => $text) {
+        foreach (array_intersect_key($data, array_flip(self::TERMS)) as $term => $text) {
             $terms[$term] = $this->reader->text($text, "terminology.{$term}");
         }
         return $terms;

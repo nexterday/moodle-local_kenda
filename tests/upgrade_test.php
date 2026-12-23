@@ -17,6 +17,7 @@
 namespace local_kenda;
 
 use local_kenda\local\preset_manager;
+use local_kenda\local\preset_schema;
 use local_kenda\local\studio\version_manager;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use theme_kenda\local\features;
@@ -80,12 +81,17 @@ final class upgrade_test extends \advanced_testcase {
         });
         [$version] = $versions->get_versions();
 
+        // Presets had more words, which nothing showed.
+        $config = json_encode(['terminology' => ['course' => 'Training']] + $company->config);
+        $DB->set_field('local_kenda_presets', 'configjson', $config, ['id' => $company->id]);
+
         set_config('version', 2026122304, 'local_kenda');
         $this->assertTrue(xmldb_local_kenda_upgrade(2026122304));
 
         $manager = new preset_manager();
         $this->assertSame('enterprise', $manager->get_site_preset()->get_shortname());
         $this->assertSame($company->id, $manager->get_site_preset()->id);
+        $this->assertSame(preset_schema::TERMS, array_keys($manager->get_site_preset()->config['terminology']));
         $this->assertSame('school', $manager->get_category_preset($category->path)->get_shortname());
         $this->assertSame('Our school', $manager->get($custom->id)->get_name());
         $this->assertCount(7, $manager->get_all());

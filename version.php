@@ -26,9 +26,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_kenda';
-$plugin->version = 2026122308;
+$plugin->version = 2026122309;
 $plugin->requires = 2025041400; // Moodle 5.0.
 $plugin->supported = [500, 503];
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.13.0';
-$plugin->dependencies = ['theme_kenda' => 2026122306];
+$plugin->release = '0.14.0';
+$plugin->dependencies = ['theme_kenda' => 2026122309];

@@ -46,7 +46,7 @@ Feature: Change the look of the site in a draft
     And the field "Brand colour" matches value ""
     And I set the field "Brand colour" to "#123456"
     And I set the field "Preset" to "Medicine and labs"
-    And I should see "Rotation" in the ".local-kenda-sample" "css_element"
+    And I should see "Rotations and labs" in the ".local-kenda-sample" "css_element"
     And the "region-main" "region" should meet accessibility standards
     And I press "Save as a draft"
     And I should see "The draft is saved."

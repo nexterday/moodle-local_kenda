@@ -8,23 +8,11 @@
         "string": "preset_medical_industry"
     },
     "terminology": {
-        "course": {
-            "string": "preset_medical_term_course"
-        },
         "courses": {
             "string": "preset_medical_term_courses"
         },
-        "category": {
-            "string": "preset_medical_term_category"
-        },
         "teacher": {
             "string": "preset_medical_term_teacher"
-        },
-        "student": {
-            "string": "preset_medical_term_student"
-        },
-        "term": {
-            "string": "preset_medical_term_term"
         }
     },
     "tokens": {

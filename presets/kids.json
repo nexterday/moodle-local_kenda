@@ -8,23 +8,11 @@
         "string": "preset_kids_industry"
     },
     "terminology": {
-        "course": {
-            "string": "preset_kids_term_course"
-        },
         "courses": {
             "string": "preset_kids_term_courses"
         },
-        "category": {
-            "string": "preset_kids_term_category"
-        },
         "teacher": {
             "string": "preset_kids_term_teacher"
-        },
-        "student": {
-            "string": "preset_kids_term_student"
-        },
-        "term": {
-            "string": "preset_kids_term_term"
         }
     },
     "tokens": {

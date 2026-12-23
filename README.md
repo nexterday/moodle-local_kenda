@@ -37,9 +37,11 @@ inspired by watching a little kid navigate a Moodle LMS.
 
 The pictures show a made-up school with made-up people.
 
-In this version, the theme shows the colours, corners and navigation of a preset and its name for "My courses", and starts
-courses with its layout. The preset also chooses the cards of the dashboard, unless the Studio does.
-The other words are stored, but not used yet.
+The theme shows the colours, corners and navigation of a preset, and starts courses with its layout. The preset also chooses the
+cards of the dashboard, unless the Studio does.
+
+A preset has two words of its own: one for "My courses" in the navigation of Kenda, and one for the mark "Teacher" in discussions of a
+forum. Everything else keeps the words of Moodle. To change those, use **Site administration > Language > Language customisation**.
 
 ## Requirements
 
@@ -140,13 +142,15 @@ Export a preset to get a complete example. Only `schema`, `shortname` and `name`
     "schema": 1,
     "shortname": "music",
     "name": "Music school",
-    "terminology": {"course": "Lesson"},
+    "terminology": {"courses": "My lessons", "teacher": "Music teacher"},
     "tokens": {"primary": "#9d174d", "accent": "#0284c7", "radius": 4}
 }
 ```
 
 Colours need six digits, and the radius is a number of pixels from 0 to 32. Settings that Kenda does not know are refused.
 `"features": {"simpleview": true}` switches a feature of the theme on, and `false` switches it off. A complete file lists all names.
+Files from earlier versions can have more words (`course`, `category`, `student`, `term`). They are accepted and left out, because
+nothing showed them.
 
 ## Capabilities
 

@@ -211,7 +211,7 @@ class LookForm {
         style.setProperty('--local-kenda-text', contrast >= TEXT_CONTRAST ? '#ffffff' : '#000000');
         style.setProperty('--local-kenda-radius', `${values.radius || base.radius}px`);
         style.setProperty('--local-kenda-font', this.fonts[values.font || base.font] || 'inherit');
-        this.sample.querySelector(SELECTORS.course).textContent = base.course;
+        this.sample.querySelector(SELECTORS.course).textContent = base.courses;
         this.sample.querySelector(SELECTORS.undo).disabled = !this.history.length;
 
         COLOURS.forEach((name) => {
