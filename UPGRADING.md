@@ -2,6 +2,11 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.10.1
+
+- Roles and web service accounts that change the preset of the site need `local/kenda:publish` in the system. Managers have it unless you
+  took it away. Categories still only need `local/kenda:managepresets`.
+
 ## 0.10.0
 
 - Needs version 0.13.0 of the Kenda theme. Upgrade both together.

@@ -16,7 +16,9 @@
 
 namespace local_kenda\form;
 
+use context_system;
 use local_kenda\local\preset_exception;
+use local_kenda\local\preset_manager;
 use local_kenda\local\preset_schema;
 
 defined('MOODLE_INTERNAL') || die();
@@ -67,7 +69,15 @@ class import_form extends \moodleform {
         }
 
         try {
-            (new preset_schema())->parse(reset($files)->get_content());
+            $config = (new preset_schema())->parse(reset($files)->get_content());
+            $current = (new preset_manager())->get_site_preset();
+            if (
+                !empty($data['replace']) && !$current->builtin && $current->get_shortname() === $config['shortname']
+                    && !has_capability('local/kenda:publish', context_system::instance())
+            ) {
+                // The site would look different at once.
+                $errors['replace'] = get_string('errorreplacesite', 'local_kenda');
+            }
         } catch (preset_exception $e) {
             $errors['presetfile'] = s($e->getMessage());
         }

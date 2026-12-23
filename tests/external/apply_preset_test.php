@@ -86,6 +86,31 @@ final class apply_preset_test extends \advanced_testcase {
     }
 
     /**
+     * The preset of the site needs the capability to publish as well.
+     */
+    public function test_site_needs_publish(): void {
+        $this->resetAfterTest();
+        $category = $this->getDataGenerator()->create_category();
+        $context = context_system::instance();
+        $roleid = $this->getDataGenerator()->create_role();
+        assign_capability('local/kenda:managepresets', CAP_ALLOW, $roleid, $context);
+        $user = $this->getDataGenerator()->create_user();
+        role_assign($roleid, $user->id, $context);
+        $this->setUser($user);
+
+        $this->assertSame((int) $category->id, $this->call('medical', (int) $category->id)['categoryid']);
+        try {
+            $this->call('medical');
+            $this->fail('No exception');
+        } catch (\required_capability_exception $e) {
+            $this->assertSame('university', (new preset_manager())->get_site_preset()->get_shortname());
+        }
+
+        assign_capability('local/kenda:publish', CAP_ALLOW, $roleid, $context);
+        $this->assertSame(0, $this->call('medical')['categoryid']);
+    }
+
+    /**
      * Teachers cannot change the look of the site.
      */
     public function test_teacher(): void {

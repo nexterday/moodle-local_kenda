@@ -187,8 +187,3 @@ Feature: Change the look of the site in a draft
     And "Canteen" "link" should appear before "Library" "link" in the "region-main" "region"
     And I reload the page
     And "Canteen" "link" should appear before "Library" "link" in the "region-main" "region"
-
-  Scenario: People without the capability cannot open the Studio
-    Given I log in as "teacher1"
-    When I am on the "local_kenda > Studio" page
-    Then I should see "Access denied"

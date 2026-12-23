@@ -62,6 +62,10 @@ class apply_preset extends external_api {
         $context = $params['categoryid'] ? context_coursecat::instance($params['categoryid']) : context_system::instance();
         self::validate_context($context);
         require_capability('local/kenda:managepresets', $context);
+        if (!$params['categoryid']) {
+            // The change shows at once for everybody.
+            require_capability('local/kenda:publish', $context);
+        }
 
         $manager = new preset_manager();
         $preset = $manager->get_by_shortname($params['shortname']);

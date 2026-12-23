@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- Only people with `local/kenda:publish` can change the preset of the site on the page for presets or with the web service, and replace
+  the preset that the site uses with a file. Until now, `local/kenda:managepresets` was enough for that.
+
 ## 0.10.0
 
 - **Kenda Studio**: look, start pages and additions of Kenda in one place, with a draft, a preview on the whole site that only you see,

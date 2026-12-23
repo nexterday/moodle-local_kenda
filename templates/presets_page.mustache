@@ -21,6 +21,7 @@
 
     Context variables required for this template:
     * url - Address of the page.
+    * canpublish - Whether the person may change the preset of the site.
     * sesskey - Session key.
     * presets - The presets: id, name, industry, primary, accent, radius, builtin, current, candelete, exporturl.
     * hascategories - Whether any category has its own preset.
@@ -33,6 +34,7 @@
     Example context (json):
     {
         "url": "https://example.com/local/kenda/presets.php",
+        "canpublish": true,
         "sesskey": "abc",
         "presets": [
             {
@@ -70,6 +72,9 @@
 }}
 <div class="local-kenda-presets">
     <p>{{#str}}presets_intro, local_kenda{{/str}}</p>
+    {{^canpublish}}
+        <div class="alert alert-info">{{#str}}presetneedspublish, local_kenda{{/str}}</div>
+    {{/canpublish}}
     {{#settingswin}}
         <div class="alert alert-info">
             {{#str}}presetsettingswin, local_kenda{{/str}}
@@ -94,15 +99,17 @@
                                 <span class="badge text-bg-primary">{{#str}}inuse, local_kenda{{/str}}</span>
                             {{/current}}
                             {{^current}}
-                                <form method="post" action="{{url}}">
-                                    <input type="hidden" name="sesskey" value="{{sesskey}}">
-                                    <input type="hidden" name="presetaction" value="apply">
-                                    <input type="hidden" name="id" value="{{id}}">
-                                    <button type="submit" class="btn btn-primary">
-                                        <span aria-hidden="true">{{#str}}useonsite, local_kenda{{/str}}</span>
-                                        <span class="visually-hidden">{{#str}}usepreset, local_kenda, {{{name}}}{{/str}}</span>
-                                    </button>
-                                </form>
+                                {{#canpublish}}
+                                    <form method="post" action="{{url}}">
+                                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                        <input type="hidden" name="presetaction" value="apply">
+                                        <input type="hidden" name="id" value="{{id}}">
+                                        <button type="submit" class="btn btn-primary">
+                                            <span aria-hidden="true">{{#str}}useonsite, local_kenda{{/str}}</span>
+                                            <span class="visually-hidden">{{#str}}usepreset, local_kenda, {{{name}}}{{/str}}</span>
+                                        </button>
+                                    </form>
+                                {{/canpublish}}
                             {{/current}}
                             <a class="btn btn-outline-secondary" href="{{exporturl}}">
                                 <span aria-hidden="true">{{#str}}exportpreset, local_kenda{{/str}}</span>

@@ -112,7 +112,8 @@ Feature: Add links to the navigation and pin pages
 
   Scenario: The page is part of the site administration
     Given I log in as "admin"
-    When I navigate to "Appearance > Kenda navigation" in site administration
+    And I am on the "local_kenda > Administration" page
+    When I follow "Kenda navigation"
     Then I should see "Add a link"
 
   @javascript

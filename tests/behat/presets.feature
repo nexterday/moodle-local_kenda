@@ -9,19 +9,25 @@ Feature: Choose a preset for the site and for categories
       | username | firstname | lastname |
       | manager1 | Mia       | Manager  |
       | custom1  | Cat       | Custom   |
+      | drafter1 | Dee       | Drafter  |
       | teacher1 | Terry     | Teacher  |
       | both1    | Bo        | Both     |
     And the following "roles" exist:
       | shortname | name     | archetype |
       | designer  | Designer |           |
+      | drafter   | Drafter  |           |
     And the following "permission overrides" exist:
       | capability                 | permission | role     | contextlevel | reference |
       | local/kenda:managepresets  | Allow      | designer | System       |           |
+      | local/kenda:publish        | Allow      | designer | System       |           |
+      | local/kenda:managepresets  | Allow      | drafter  | System       |           |
       | moodle/site:configview     | Allow      | designer | System       |           |
+      | moodle/site:configview     | Allow      | drafter  | System       |           |
     And the following "system role assigns" exist:
       | user     | role     |
       | manager1 | manager  |
       | custom1  | designer |
+      | drafter1 | drafter  |
     And the following "categories" exist:
       | name     | category | idnumber |
       | Medicine | 0        | MED      |
@@ -54,9 +60,16 @@ Feature: Choose a preset for the site and for categories
       | manager1 |
       | custom1  |
 
+  Scenario: People who may not publish cannot change the preset of the site
+    Given I log in as "drafter1"
+    When I am on the "local_kenda > Presets" page
+    Then I should see "Only people who may publish can change the preset of the site."
+    And "Use School and bootcamp on this site" "button" should not exist
+
   Scenario: The page is part of the site administration
     Given I log in as "admin"
-    When I navigate to "Appearance > Kenda presets" in site administration
+    And I am on the "local_kenda > Administration" page
+    When I follow "Kenda presets"
     Then I should see "Categories with their own look"
 
   @javascript

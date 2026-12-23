@@ -160,4 +160,65 @@ final class presets_page_test extends \advanced_testcase {
         presets_page::run_action($manager, 'delete', $custom->id);
         $this->assertCount(4, $manager->get_all());
     }
+
+    /**
+     * Without the capability to publish, nothing on the page changes the look of the site.
+     *
+     * @param bool $canpublish Whether the person may publish.
+     */
+    #[DataProvider('publish_provider')]
+    public function test_publish(bool $canpublish): void {
+        global $OUTPUT, $USER;
+
+        $this->resetAfterTest();
+        $manager = new preset_manager();
+        $file = __DIR__ . '/fixtures/music.json';
+        $custom = $manager->import(file_get_contents($file));
+        $context = \context_system::instance();
+        $roleid = $this->getDataGenerator()->create_role();
+        assign_capability('local/kenda:managepresets', CAP_ALLOW, $roleid, $context);
+        assign_capability('local/kenda:publish', $canpublish ? CAP_ALLOW : CAP_PREVENT, $roleid, $context);
+        $user = $this->getDataGenerator()->create_user();
+        role_assign($roleid, $user->id, $context);
+        $this->setUser($user);
+
+        $forms = [new category_form(null, ['presets' => $manager->get_all()]), new import_form()];
+        $page = new presets_page($manager, new moodle_url('/local/kenda/presets.php'), ...$forms);
+        $html = $OUTPUT->render_from_template('local_kenda/presets_page', $page->export_for_template($OUTPUT));
+        $this->assertSame($canpublish, str_contains($html, 'value="apply"'));
+        $this->assertSame(!$canpublish, str_contains($html, 'Only people who may publish'));
+
+        // A file may replace a preset that the site does not use.
+        $draftid = file_get_unused_draft_itemid();
+        get_file_storage()->create_file_from_pathname([
+            'contextid' => \context_user::instance($USER->id)->id,
+            'component' => 'user',
+            'filearea' => 'draft',
+            'itemid' => $draftid,
+            'filepath' => '/',
+            'filename' => 'music.json',
+        ], $file);
+        import_form::mock_submit(['presetfile' => $draftid, 'replace' => 1]);
+        $this->assertTrue((new import_form())->is_validated());
+
+        $manager->assign($custom);
+        $this->assertSame($canpublish, (new import_form())->is_validated());
+        import_form::mock_submit(['presetfile' => $draftid, 'replace' => 0]);
+        $this->assertTrue((new import_form())->is_validated());
+
+        if (!$canpublish) {
+            $this->expectException(\required_capability_exception::class);
+        }
+        presets_page::run_action($manager, 'apply', $manager->get_by_shortname('medical')->id);
+        $this->assertSame('medical', $manager->get_site_preset()->get_shortname());
+    }
+
+    /**
+     * Data for test_publish().
+     *
+     * @return array
+     */
+    public static function publish_provider(): array {
+        return ['may publish' => [true], 'may not publish' => [false]];
+    }
 }

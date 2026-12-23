@@ -16,6 +16,7 @@
 
 namespace local_kenda\output;
 
+use context_system;
 use core\output\renderable;
 use core\output\renderer_base;
 use core\output\templatable;
@@ -72,6 +73,7 @@ class presets_page implements renderable, templatable {
 
         $preset = $manager->get($id);
         if ($action === 'apply') {
+            require_capability('local/kenda:publish', context_system::instance());
             (new version_manager())->change(
                 html_entity_decode($preset->get_name(), ENT_QUOTES, 'UTF-8'),
                 fn() => $manager->assign($preset),
@@ -110,6 +112,7 @@ class presets_page implements renderable, templatable {
 
         return [
             'url' => $this->url->out(false),
+            'canpublish' => has_capability('local/kenda:publish', context_system::instance()),
             'sesskey' => sesskey(),
             'presets' => array_values(array_map(
                 fn(preset $preset) => $this->export_preset($preset, $siteid, $assignments),

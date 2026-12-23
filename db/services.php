@@ -31,7 +31,7 @@ $functions = [
         'description' => 'Uses a preset for the whole site or for a course category.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/kenda:managepresets',
+        'capabilities' => 'local/kenda:managepresets, local/kenda:publish',
     ],
     'local_kenda_move_node' => [
         'classname' => \local_kenda\external\move_node::class,

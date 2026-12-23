@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.10.0, not ready for production.
+**Status:** development version 0.10.1, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -65,7 +65,7 @@ The other words are stored, but not used yet.
 
 **Site administration > Appearance > Kenda presets**
 
-- **Use on this site** changes the look of the whole site.
+- **Use on this site** changes the look of the whole site at once. It needs `local/kenda:publish`.
 - **Apply to category** gives a category its own preset. Kenda's own elements use its colours; buttons and links in the
   content keep the colours of the site.
 - Colours, corners and letters from the Studio win over the preset. They are settings of the theme.
@@ -128,9 +128,9 @@ Colours need six digits, and the radius is a number of pixels from 0 to 32. Sett
 
 | Capability | Allows to | Default roles |
 | --- | --- | --- |
-| `local/kenda:managepresets` | Use the Studio, save a draft and look at it; choose, import and delete presets; in a category: change its look | Manager |
+| `local/kenda:managepresets` | Use the Studio, save a draft and look at it; import and delete presets; choose the one of a category and change its look, at once | Manager |
 | `local/kenda:managenavigation` | Add, change and delete links in the navigation; choose who gets Simple view | Manager |
-| `local/kenda:publish` | Publish or discard the draft, and go back to a version | Manager |
+| `local/kenda:publish` | Change the preset of the site, publish or discard the draft, and go back to a version | Manager |
 | `local/kenda:viewtelemetry` | See how people are doing in a course on the overview for teaching | Manager, teacher, non-editing teacher |
 | `local/kenda:managepins` | Pin pages and put off things in the inbox | Authenticated user |
 
@@ -143,7 +143,7 @@ Plugins with other work that people grade can add it to **To grade**. Listen to 
 
 | Function | Purpose |
 | --- | --- |
-| `local_kenda_apply_preset` | Uses a preset for the site or for a category |
+| `local_kenda_apply_preset` | Uses a preset for a category or, with `local/kenda:publish`, for the site |
 | `local_kenda_move_node` | Moves a link of the navigation |
 | `local_kenda_toggle_pin` | Pins a page for the current person, or removes the pin |
 
