@@ -18,10 +18,13 @@ namespace local_kenda;
 
 use core\hook\output\before_standard_head_html_generation;
 use html_writer;
+use local_kenda\local\decks;
 use local_kenda\local\preset_manager;
 use local_kenda\local\shell_provider;
 use moodle_page;
+use moodle_url;
 use theme_kenda\hook\build_exam;
+use theme_kenda\hook\build_home;
 use theme_kenda\hook\build_shell;
 use theme_kenda\hook\site_tokens;
 use theme_kenda\local\exam_config;
@@ -92,6 +95,25 @@ class hook_callbacks {
             $preset = (new preset_manager())->get_page_preset($hook->page);
             $hook->set_config(new exam_config($preset->config['exam']['calmtimer']));
         }
+    }
+
+    /**
+     * Adds the overview to the dashboard of people who teach or manage. Its content is loaded after the page.
+     *
+     * @param build_home $hook The hook.
+     */
+    public static function build_home(build_home $hook): void {
+        if (!self::is_ready() || !decks::has_overview($hook->space)) {
+            return;
+        }
+        $link = $hook->space === 'admin'
+            ? ['name' => get_string('administrationsite'), 'url' => new moodle_url('/admin/search.php')]
+            : ['name' => get_string('grading', 'local_kenda'), 'url' => new moodle_url('/local/kenda/grading.php')];
+        $hook->add_html($hook->page->get_renderer('core')->render_from_template('local_kenda/overview', [
+            'args' => json_encode(['space' => $hook->space]),
+            'contextid' => \context_system::instance()->id,
+            'links' => [['name' => $link['name'], 'url' => $link['url']->out(false)]],
+        ]));
     }
 
     /**

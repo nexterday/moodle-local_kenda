@@ -57,4 +57,25 @@ $definitions = [
         'simpledata' => true,
         'ttl' => 300,
     ],
+    // What waits for a grade, by person. Forgotten when the person grades something.
+    'grading' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 300,
+    ],
+    // How courses are doing, by person and course.
+    'pulse' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 1800,
+    ],
+    // What administrators should look at, by language.
+    'sitehealth' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 600,
+    ],
 ];

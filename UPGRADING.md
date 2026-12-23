@@ -2,6 +2,18 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.9.0
+
+- Needs version 0.12.0 of the Kenda theme. Upgrade both together.
+- The spaces for teaching and administration start on the dashboard. The setting **Next step on the dashboard** of the theme switches the
+  overviews off.
+- Check who has `local/kenda:viewtelemetry` before you upgrade. It shows people who were not in a course for ten days, or who did not hand
+  in several assignments. The last access also follows `hiddenuserfields`.
+- Names of cards under `decks` have changed: `streak` is `goal`, `compliance` is `deadlines`, `signoff` is `grading`, and
+  `teamcompletion` is `coursehealth`. `competencies`, `certificates` and `cohortsync` are left out.
+- Plugins with their own kind of work to grade can add it with `local_kenda\hook\collect_grading`. They check capabilities and groups
+  themselves.
+
 ## 0.8.0
 
 - Needs version 0.11.0 of the Kenda theme. Upgrade both together.

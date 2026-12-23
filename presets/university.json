@@ -95,7 +95,8 @@
             "resume",
             "deadlines",
             "grades",
-            "courses"
+            "courses",
+            "goal"
         ],
         "teaching": [
             "grading",

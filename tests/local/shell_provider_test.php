@@ -99,6 +99,22 @@ final class shell_provider_test extends \advanced_testcase {
     }
 
     /**
+     * Spaces with an overview start on the dashboard, and people who teach find what waits for a grade.
+     */
+    public function test_overviews(): void {
+        $config = $this->build();
+        $ids = $this->get_ids($config->items['teaching']);
+        $this->assertSame(['dashboard', 'grading'], [reset($ids), end($ids)]);
+        $this->assertSame(['deadlines', 'grades', 'courses', 'goal'], $config->cards);
+        $this->assertSame([], $config->items['admin']);
+
+        $this->setAdminUser();
+        $this->assertSame('dashboard', $this->get_ids($this->build()->items['admin'])[0]);
+        set_config('home', 0, 'theme_kenda');
+        $this->assertNotContains('dashboard', $this->get_ids($this->build()->items['admin']));
+    }
+
+    /**
      * The preset also says how courses start, and which help there is in them.
      */
     public function test_courses(): void {

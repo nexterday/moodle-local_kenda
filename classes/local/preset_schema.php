@@ -47,11 +47,16 @@ final class preset_schema {
 
     /** @var string[][] Cards that can be on the start page of each space. */
     public const DECKS = [
-        'learning' => [
-            'resume', 'deadlines', 'grades', 'courses', 'competencies', 'compliance', 'certificates', 'streak',
-        ],
-        'teaching' => ['grading', 'signoff', 'atrisk', 'stuck', 'coursehealth', 'teamcompletion'],
-        'admin' => ['adminhub', 'plugins', 'drafts', 'cohortsync'],
+        'learning' => ['resume', 'deadlines', 'grades', 'courses', 'goal'],
+        'teaching' => ['grading', 'atrisk', 'stuck', 'coursehealth'],
+        'admin' => ['adminhub', 'plugins', 'drafts'],
+    ];
+
+    /** @var string[][] Cards that presets from earlier versions can have, and what they are now, if anything. */
+    private const OLD_CARDS = [
+        'learning' => ['streak' => 'goal', 'compliance' => 'deadlines', 'competencies' => '', 'certificates' => ''],
+        'teaching' => ['signoff' => 'grading', 'teamcompletion' => 'coursehealth'],
+        'admin' => ['cohortsync' => ''],
     ];
 
     /** @var bool[] Parts of the navigation that can be switched off, with their defaults. */
@@ -257,8 +262,21 @@ final class preset_schema {
     private function decks(array $data): array {
         $decks = [];
         foreach (self::DECKS as $space => $cards) {
-            $decks[$space] = $this->reader->choices($data, $space, 'decks', $cards, array_slice($cards, 0, 4));
+            $known = [...$cards, ...array_keys(self::OLD_CARDS[$space])];
+            $decks[$space] = self::clean_cards($space, $this->reader->choices($data, $space, 'decks', $known, $cards));
         }
         return $decks;
+    }
+
+    /**
+     * Replaces the cards that presets from earlier versions can have.
+     *
+     * @param string $space The space.
+     * @param string[] $cards The cards.
+     * @return string[] Cards that are known, each of them once.
+     */
+    public static function clean_cards(string $space, array $cards): array {
+        $cards = array_map(fn(string $card) => self::OLD_CARDS[$space][$card] ?? $card, $cards);
+        return array_values(array_unique(array_intersect($cards, self::DECKS[$space])));
     }
 }

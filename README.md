@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.8.0, not ready for production.
+**Status:** development version 0.9.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -15,6 +15,11 @@ inspired by watching a little kid navigate a Moodle LMS.
   nearest category that has one.
 - **Links of your own.** Add pages to the navigation of the theme or to the bar at the top, for everybody or only for some roles,
   cohorts or values of a profile field.
+- **Overview for teaching.** The dashboard starts with the work to grade, then the people to check on, the steps where several people
+  stopped, and how many were here this week.
+- **One list of work to grade.** **To grade** has the assignments and quizzes of all your courses, the oldest first. One button opens
+  the grading page of Moodle at the person who has waited longest.
+- **Overview for administration.** The status checks of Moodle that need attention, and the additional plugins.
 - **Inbox.** One list of what is overdue, what is due in the next 30 days and which notifications are new. Put something off, and
   it comes back in time: a day before it is due at the latest.
 - **Pinned pages.** Everybody can keep up to ten pages at hand in the navigation, and sort them on the page of the inbox.
@@ -23,7 +28,7 @@ inspired by watching a little kid navigate a Moodle LMS.
 - **Nothing from outside.** No external fonts, scripts or services.
 
 In this version, the theme shows the colours, corners and navigation of a preset and its name for "My courses", and starts
-courses with its layout. The other words are stored, but not used yet.
+courses with its layout. The preset also chooses the cards of the dashboard. The other words are stored, but not used yet.
 
 ## Requirements
 
@@ -70,6 +75,16 @@ courses with its layout. The other words are stored, but not used yet.
 - It is only for people who learn. Those who teach a course keep the full navigation there.
 - To use it on the whole site, turn it on in the settings of the theme.
 
+## The overviews
+
+- They appear on the dashboard in the spaces for teaching and administration, if **Next step on the dashboard** is on in the theme.
+- **People to check on** are people who were not in the course for ten days, or who did not hand in at least two assignments that were
+  due in the last four weeks. Extensions, overrides and grades count. It is a hint to ask how somebody is, not a judgement.
+- **Where people stopped** lists steps that at least three people have not gone on to for a week. It needs completion tracking.
+- With separate groups, people only see their own groups. If the site hides the last access, it stays hidden here.
+- The numbers are kept for a while: work to grade for five minutes, or until you grade something, the state of courses for 30 minutes,
+  and the status checks for ten.
+
 ## Preset files
 
 Export a preset to get a complete example. Only `schema`, `shortname` and `name` are required:
@@ -93,8 +108,13 @@ Colours need six digits, and the radius is a number of pixels from 0 to 32. Sett
 | `local/kenda:managepresets` | Choose, import and delete presets; also in a single category through the web service | Manager |
 | `local/kenda:managenavigation` | Add, change and delete links in the navigation; choose who gets Simple view | Manager |
 | `local/kenda:publish` | Reserved for publishing drafts | Manager |
-| `local/kenda:viewtelemetry` | Reserved for the teaching overview | Manager, teacher, non-editing teacher |
+| `local/kenda:viewtelemetry` | See how people are doing in a course on the overview for teaching | Manager, teacher, non-editing teacher |
 | `local/kenda:managepins` | Pin pages and put off things in the inbox | Authenticated user |
+
+## For developers
+
+Plugins with other work that people grade can add it to **To grade**. Listen to the hook `local_kenda\hook\collect_grading` and add a
+`local_kenda\local\grading_item` for each activity. The plugin has to check that the person may grade it, and to respect groups.
 
 ## Web services
 
@@ -109,9 +129,17 @@ The plugin stores the pages that a person pinned and the things in the inbox tha
 exported and deleted with the data of the person. There is also a table for saved versions of the configuration, which later
 versions will use; they stay without the name when a person is deleted.
 
+The overviews store nothing about people. What they show is calculated from the data of Moodle and kept in the cache for a short time.
+
+## Limitations
+
+- **To grade** knows assignments and quizzes. Other activities appear if their plugin adds them.
+- Marker allocation in assignments is not considered: everybody who may grade an assignment sees all the work in it.
+- For anonymous submissions and for teams, the grading page opens without choosing a person.
+- The overview for teaching looks at ten running courses at most.
+
 ## Roadmap
 
-- Overviews for students, teachers and administrators
 - A studio to edit presets and navigation, with drafts and rollback
 
 ## Contributing and support

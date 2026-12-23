@@ -93,13 +93,13 @@
     "decks": {
         "learning": [
             "resume",
-            "competencies",
             "deadlines",
-            "courses"
+            "grades",
+            "courses",
+            "goal"
         ],
         "teaching": [
             "grading",
-            "signoff",
             "atrisk",
             "coursehealth"
         ],

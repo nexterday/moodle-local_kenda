@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0
+
+- The dashboard of people who teach starts with an overview: work to grade, people to check on, steps where people stopped, and how many
+  were here in the last seven days.
+- New page **To grade** with everything that waits for a grade in all courses, the oldest first. **Start grading** opens the grading page
+  of Moodle at the person who has waited longest.
+- The dashboard of administrators starts with the status checks of Moodle that need attention, and the additional plugins.
+- The cards under `decks` in a preset count now. Files with the names of earlier versions still load.
+- The hook `local_kenda\hook\collect_grading` lets plugins add work that waits for a grade.
+- The capability `local/kenda:viewtelemetry` decides who sees how people are doing in a course.
+
 ## 0.8.0
 
 - Links of the site can also go into the bar at the top, after the custom menu of Moodle. A link there can have a list with links of

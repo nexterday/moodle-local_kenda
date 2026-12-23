@@ -93,12 +93,19 @@ final class preset_schema_test extends \advanced_testcase {
      */
     public function test_old_presets(): void {
         $config = (new preset_schema())->normalise([
+            'decks' => [
+                'learning' => ['resume', 'streak', 'compliance', 'deadlines', 'certificates'],
+                'teaching' => ['signoff', 'teamcompletion'],
+            ],
             'stage' => ['modules' => ['mod_lti']],
             'exam' => ['calmtimer' => false, 'expandcanvas' => true],
         ] + self::MINIMAL);
 
         $this->assertArrayNotHasKey('stage', $config);
         $this->assertSame(['calmtimer' => false], $config['exam']);
+        $this->assertSame(['resume', 'goal', 'deadlines'], $config['decks']['learning']);
+        $this->assertSame(['grading', 'coursehealth'], $config['decks']['teaching']);
+        $this->assertSame(['adminhub', 'plugins', 'drafts'], $config['decks']['admin']);
     }
 
     /**

@@ -48,5 +48,12 @@ function xmldb_local_kenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122300, 'local', 'kenda');
     }
 
+    if ($oldversion < 2026122301) {
+        // The cards of the dashboard have changed.
+        (new \local_kenda\local\preset_manager())->sync_builtin();
+
+        upgrade_plugin_savepoint(true, 2026122301, 'local', 'kenda');
+    }
+
     return true;
 }

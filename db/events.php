@@ -34,4 +34,16 @@ $observers = [
         'eventname' => '\core\event\user_deleted',
         'callback' => '\local_kenda\observer::user_deleted',
     ],
+    [
+        'eventname' => '\core\event\user_graded',
+        'callback' => '\local_kenda\observer::work_graded',
+    ],
+    [
+        'eventname' => '\mod_assign\event\submission_graded',
+        'callback' => '\local_kenda\observer::work_graded',
+    ],
+    [
+        'eventname' => '\mod_quiz\event\question_manually_graded',
+        'callback' => '\local_kenda\observer::work_graded',
+    ],
 ];

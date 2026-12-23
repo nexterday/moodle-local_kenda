@@ -36,6 +36,7 @@ class behat_local_kenda extends behat_base {
      * | Presets     | Choose, import and export |
      * | Navigation  | Links of the site         |
      * | Inbox       | Inbox of the person       |
+     * | Grading     | What waits for a grade    |
      * | Simple view | Who gets Simple view      |
      *
      * @param string $page Name of the page.
@@ -46,6 +47,7 @@ class behat_local_kenda extends behat_base {
             'presets' => new moodle_url('/local/kenda/presets.php'),
             'navigation' => new moodle_url('/local/kenda/navigation.php'),
             'simple view' => new moodle_url('/local/kenda/simpleview.php'),
+            'grading' => new moodle_url('/local/kenda/grading.php'),
             'inbox' => new moodle_url('/local/kenda/inbox.php'),
             default => throw new Exception("Unrecognised page '{$page}'."),
         };

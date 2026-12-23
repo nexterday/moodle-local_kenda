@@ -80,6 +80,7 @@ class shell_provider {
             simple: $base->simple || (!$isvisitor && $rules->apply_to($this->page, $facts)),
             simplepreview: $base->simplepreview || $rules->has_any(),
             courselayout: $course['layout'],
+            cards: decks::get_cards('learning'),
         );
     }
 
@@ -119,6 +120,17 @@ class shell_provider {
                 $item['icon'],
                 $item['drawer'],
             ), $presetitems);
+        }
+        // The overviews are on the dashboard, so these spaces start there.
+        foreach (['teaching', 'admin'] as $space) {
+            if (!empty($items[$space]) && decks::has_overview($space)) {
+                $url = new moodle_url('/my/');
+                array_unshift($items[$space], new shell_item('dashboard', get_string('myhome'), $url, 'i/dashboard'));
+            }
+        }
+        if (in_array('grading', decks::get_cards('teaching'), true)) {
+            $url = new moodle_url('/local/kenda/grading.php');
+            $items['teaching'][] = new shell_item('grading', get_string('grading', 'local_kenda'), $url, 'i/edit');
         }
 
         $visible = (new node_manager())->get_visible($facts);

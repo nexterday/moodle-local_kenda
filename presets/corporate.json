@@ -93,18 +93,19 @@
     "decks": {
         "learning": [
             "resume",
-            "compliance",
-            "certificates",
-            "courses"
+            "deadlines",
+            "grades",
+            "courses",
+            "goal"
         ],
         "teaching": [
             "grading",
-            "teamcompletion",
+            "coursehealth",
             "atrisk"
         ],
         "admin": [
             "adminhub",
-            "cohortsync",
+            "plugins",
             "drafts"
         ]
     },

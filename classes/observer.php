@@ -16,8 +16,10 @@
 
 namespace local_kenda;
 
+use core\event\base;
 use core\event\course_category_deleted;
 use core\event\user_deleted;
+use local_kenda\local\grading_queue;
 use local_kenda\local\pin_manager;
 use local_kenda\local\preset_manager;
 
@@ -46,5 +48,16 @@ class observer {
      */
     public static function user_deleted(user_deleted $event): void {
         (new pin_manager())->delete_all((int) $event->objectid);
+    }
+
+    /**
+     * Counts again what waits for a grade, after the person who sees the number has graded something.
+     *
+     * @param base $event The event.
+     */
+    public static function work_graded(base $event): void {
+        if ($event->userid > 0) {
+            grading_queue::forget((int) $event->userid);
+        }
     }
 }

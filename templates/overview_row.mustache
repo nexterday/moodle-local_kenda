@@ -1,0 +1,49 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_kenda/overview_row
+
+    A row in a card of the overview.
+
+    Context variables required for this template:
+    * hasnumber, number - A number in front, optional.
+    * name, note - Name and a line below it, as HTML.
+    * detail - Text at the end.
+    * url - Where the row leads to.
+    * hasmeter, percent - A line that shows a share, optional.
+
+    Example context (json):
+    {
+        "hasnumber": true,
+        "number": 7,
+        "name": "Lab report",
+        "note": "Biology",
+        "detail": "3 days",
+        "url": "https://example.com/local/kenda/grading.php?cmid=4",
+        "hasmeter": false,
+        "percent": 0
+    }
+}}
+<a class="kenda-row kenda-row-tall" href="{{url}}">
+    {{#hasnumber}}<span class="kenda-row-number">{{number}}</span>{{/hasnumber}}
+    <span class="kenda-row-name">{{{name}}}<span class="kenda-row-note">{{{note}}}</span>
+        {{#hasmeter}}
+            <span class="kenda-meter" aria-hidden="true"><span class="kenda-meter-value" style="width: {{percent}}%"></span></span>
+        {{/hasmeter}}
+    </span>
+    {{#detail}}<span class="kenda-row-detail">{{detail}}</span>{{/detail}}
+</a>
