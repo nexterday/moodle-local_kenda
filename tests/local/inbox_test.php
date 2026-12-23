@@ -48,6 +48,8 @@ final class inbox_test extends \advanced_testcase {
     protected function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();
+        // On PostgreSQL, a test runs in a transaction, and Moodle holds messages back until it ends.
+        $this->preventResetByRollback();
         $this->clock = $this->mock_clock_with_frozen(self::NOW);
         $this->course = $this->getDataGenerator()->create_course(['fullname' => 'Cells & more']);
     }
