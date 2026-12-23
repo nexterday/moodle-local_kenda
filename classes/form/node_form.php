@@ -18,6 +18,7 @@ namespace local_kenda\form;
 
 use context_system;
 use local_kenda\local\node;
+use local_kenda\local\node_manager;
 use local_kenda\local\preset_exception;
 use local_kenda\local\preset_reader;
 use local_kenda\local\preset_schema;
@@ -60,8 +61,18 @@ class node_form extends \moodleform {
         foreach (preset_schema::SPACES as $space) {
             $spaces[$space] = get_string("space_{$space}", 'theme_kenda');
         }
+        $spaces[node::HEADER] = get_string('nodeheader', 'local_kenda');
         $mform->addElement('select', 'space', get_string('nodespace', 'local_kenda'), $spaces);
         $mform->addHelpButton('space', 'nodespace', 'local_kenda');
+
+        $parents = array_map(fn(node $node) => $node->get_label(), (new node_manager())->get_parents());
+        unset($parents[$this->_customdata['id'] ?? 0]);
+        $parents = [0 => get_string('nodenoparent', 'local_kenda')] + $parents;
+        $mform->addElement('select', 'parentid', get_string('nodeparent', 'local_kenda'), $parents);
+        $mform->addHelpButton('parentid', 'nodeparent', 'local_kenda');
+        $mform->hideIf('parentid', 'space', 'neq', node::HEADER);
+
+        $mform->addElement('advcheckbox', 'newtab', '', get_string('nodenewtab', 'local_kenda'));
 
         $icons = array_map(fn(string $string) => get_string($string, 'local_kenda'), node::ICONS);
         $mform->addElement('select', 'icon', get_string('nodeicon', 'local_kenda'), $icons);
@@ -123,6 +134,8 @@ class node_form extends \moodleform {
             'url' => $node->url,
             'space' => $node->space,
             'icon' => $node->icon,
+            'parentid' => $node->parentid,
+            'newtab' => (int) $node->newtab,
             'roles' => $node->visibility?->roles ?? [],
             'cohorts' => $node->visibility?->cohorts ?? [],
             'field' => $node->visibility?->field ?? '',
@@ -145,12 +158,22 @@ class node_form extends \moodleform {
         $cohorts = array_map('intval', $data->cohorts ?? []);
         // The form cannot show cohorts that the person may not see. Without them, more people would see the link.
         array_push($cohorts, ...$this->get_hidden_cohorts($old));
-        return new node((int) $data->id, $data->space, trim($data->label), $data->url, $data->icon, new visibility(
+        $visibility = new visibility(
             array_map('intval', $data->roles ?? []),
             array_values(array_unique($cohorts)),
             $data->field,
             $data->field === '' ? '' : trim($data->value),
-        ));
+        );
+        return new node(
+            (int) $data->id,
+            $data->space,
+            trim($data->label),
+            $data->url,
+            $data->icon,
+            $visibility,
+            parentid: (int) ($data->parentid ?? 0),
+            newtab: !empty($data->newtab),
+        );
     }
 
     /**

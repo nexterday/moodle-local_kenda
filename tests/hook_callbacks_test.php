@@ -141,7 +141,6 @@ final class hook_callbacks_test extends \advanced_testcase {
             $hook = new build_exam($page);
             hook_callbacks::build_exam($hook);
             $this->assertSame($calm, $hook->get_config()->calmtimer);
-            $this->assertTrue($hook->get_config()->expandcanvas);
         }
     }
 }

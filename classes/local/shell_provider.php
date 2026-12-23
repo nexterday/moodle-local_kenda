@@ -21,7 +21,6 @@ use moodle_page;
 use moodle_url;
 use theme_kenda\local\shell_config;
 use theme_kenda\local\shell_item;
-use theme_kenda\local\stage_modes;
 
 /**
  * Fills the navigation of the theme with the preset, the links of the site and the pins of the person.
@@ -77,7 +76,7 @@ class shell_provider {
                 ...$this->get_inbox($navigation['features']['inbox']),
                 ...$this->get_tools(),
             ],
-            stagemodes: $this->get_stage_modes($preset->config['stage']['modules']),
+            menu: [...$base->menu, ...$this->get_menu($isvisitor ? null : $facts)],
             simple: $base->simple || (!$isvisitor && $rules->apply_to($this->page, $facts)),
             simplepreview: $base->simplepreview || $rules->has_any(),
             courselayout: $course['layout'],
@@ -85,14 +84,22 @@ class shell_provider {
     }
 
     /**
-     * Returns how activities open in the focus view.
+     * Returns the links for the bar at the top.
      *
-     * @param string[] $components The activity modules of the preset that open in it by themselves.
-     * @return string[] Modes by module name.
+     * @param user_facts|null $facts What is known about the person, null for visitors.
+     * @return shell_item[]
      */
-    private function get_stage_modes(array $components): array {
-        $names = array_map(fn(string $component) => substr($component, strlen('mod_')), $components);
-        return array_fill_keys($names, stage_modes::AUTO);
+    private function get_menu(?user_facts $facts): array {
+        $manager = new node_manager();
+        $nodes = ($facts ? $manager->get_visible($facts) : $manager->get_public())[node::HEADER] ?? [];
+        $children = [];
+        foreach ($nodes as $node) {
+            if ($node->parentid) {
+                $children[$node->parentid][] = self::create_item($node);
+            }
+        }
+        $top = array_filter($nodes, fn(node $node) => !$node->parentid);
+        return array_values(array_map(fn(node $node) => self::create_item($node, $children[$node->id] ?? []), $top));
     }
 
     /**
@@ -114,12 +121,32 @@ class shell_provider {
             ), $presetitems);
         }
 
-        foreach ((new node_manager())->get_visible($facts) as $space => $nodes) {
+        $visible = (new node_manager())->get_visible($facts);
+        unset($visible[node::HEADER]);
+        foreach ($visible as $space => $nodes) {
             foreach ($nodes as $node) {
-                $items[$space][] = new shell_item("node{$node->id}", $node->get_label(), $node->get_url(), $node->icon);
+                $items[$space][] = self::create_item($node);
             }
         }
         return $items;
+    }
+
+    /**
+     * Returns the entry of a link.
+     *
+     * @param node $node The link.
+     * @param shell_item[] $children The entries in its list.
+     * @return shell_item
+     */
+    private static function create_item(node $node, array $children = []): shell_item {
+        return new shell_item(
+            "node{$node->id}",
+            $node->get_label(),
+            $node->get_url(),
+            $node->icon,
+            children: $children,
+            newtab: $node->newtab,
+        );
     }
 
     /**

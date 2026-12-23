@@ -2,6 +2,11 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.8.0
+
+- Needs version 0.11.0 of the Kenda theme. Upgrade both together.
+- `stage` and `exam.expandcanvas` in presets have no effect any more. Files that have them can still be imported.
+
 ## 0.7.0
 
 - Needs version 0.10.0 of the Kenda theme. Upgrade both together.

@@ -89,8 +89,8 @@ class hook_callbacks {
      */
     public static function build_exam(build_exam $hook): void {
         if (self::is_ready()) {
-            $options = (new preset_manager())->get_page_preset($hook->page)->config['exam'];
-            $hook->set_config(new exam_config($options['calmtimer'], $options['expandcanvas']));
+            $preset = (new preset_manager())->get_page_preset($hook->page);
+            $hook->set_config(new exam_config($preset->config['exam']['calmtimer']));
         }
     }
 

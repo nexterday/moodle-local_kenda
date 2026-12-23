@@ -86,17 +86,48 @@ class node_manager {
      * @return node[][] By space.
      */
     public function get_visible(user_facts $facts): array {
-        $nodes = [];
-        foreach ($this->get_all() as $node) {
-            if ($node->visibility?->is_met($facts)) {
-                $nodes[$node->space][] = $node;
-            }
-        }
-        return $nodes;
+        $visible = array_filter($this->get_all(), fn(node $node) => (bool) $node->visibility?->is_met($facts));
+        return $this->group($visible);
     }
 
     /**
-     * Saves a link. A new one, and one that moves to another space, goes to the end.
+     * Returns the links that visitors see: only those that have no conditions.
+     *
+     * @return node[][] By space.
+     */
+    public function get_public(): array {
+        return $this->group(array_filter($this->get_all(), fn(node $node) => (bool) $node->visibility?->is_for_everybody()));
+    }
+
+    /**
+     * Returns the links that can have others in their list.
+     *
+     * @return node[] By id.
+     */
+    public function get_parents(): array {
+        return array_filter($this->get_all(), fn(node $node) => $node->space === node::HEADER && !$node->parentid);
+    }
+
+    /**
+     * Groups links by their space. Nobody sees a link if the one above it is hidden.
+     *
+     * @param node[] $nodes The links by id.
+     * @return node[][]
+     */
+    private function group(array $nodes): array {
+        $groups = [];
+        foreach ($nodes as $node) {
+            if (!$node->parentid || isset($nodes[$node->parentid])) {
+                $groups[$node->space][] = $node;
+            }
+        }
+        return $groups;
+    }
+
+    /**
+     * Saves a link. A new one, and one that moves to another space or list, goes to the end.
+     *
+     * There is one level of lists. If a link with a list goes into another one, its own links stay at the top.
      *
      * @param node $node The link.
      * @return int Its id.
@@ -110,22 +141,26 @@ class node_manager {
             'url' => $node->url,
             'icon' => $node->icon,
             'visibilityjson' => $node->visibility?->to_json(),
+            'parentid' => $this->get_parent_id($node),
+            'newtab' => (int) $node->newtab,
         ];
 
         $transaction = $DB->start_delegated_transaction();
         $old = $node->id ? $this->get($node->id) : null;
-        if ($old?->space !== $node->space) {
+        if ($old?->space !== $node->space || $old->parentid !== $record->parentid) {
             $last = $DB->get_field(self::TABLE, 'MAX(sortorder)', ['space' => $node->space]);
             $record->sortorder = (int) $last + 1;
         }
         if ($old) {
             $record->id = $node->id;
             $DB->update_record(self::TABLE, $record);
+            if ($node->space !== node::HEADER || $record->parentid) {
+                $this->release_children($node->id);
+            }
         } else {
             if ($DB->count_records(self::TABLE) >= self::LIMIT) {
                 throw new \moodle_exception('errornodelimit', 'local_kenda', '', self::LIMIT);
             }
-            $record->parentid = 0;
             $record->id = $DB->insert_record(self::TABLE, $record);
         }
         $transaction->allow_commit();
@@ -136,7 +171,29 @@ class node_manager {
     }
 
     /**
-     * Moves a link in its space.
+     * Returns the link above a link, if it can have a list.
+     *
+     * @param node $node The link.
+     * @return int Its id, 0 if there is none.
+     */
+    private function get_parent_id(node $node): int {
+        $canhave = $node->space === node::HEADER && $node->parentid !== $node->id;
+        return $canhave && isset($this->get_parents()[$node->parentid]) ? $node->parentid : 0;
+    }
+
+    /**
+     * Moves the links in the list of a link to the top level.
+     *
+     * @param int $id The link with the list.
+     */
+    private function release_children(int $id): void {
+        global $DB;
+
+        $DB->set_field(self::TABLE, 'parentid', 0, ['parentid' => $id]);
+    }
+
+    /**
+     * Moves a link in its space, or in the list it belongs to.
      *
      * @param node $node The link.
      * @param int $direction -1 for up, 1 for down.
@@ -144,7 +201,9 @@ class node_manager {
     public function move(node $node, int $direction): void {
         global $DB;
 
-        $ids = $DB->get_fieldset_select(self::TABLE, 'id', 'space = :space ORDER BY sortorder, id', ['space' => $node->space]);
+        $select = 'space = :space AND parentid = :parentid ORDER BY sortorder, id';
+        $params = ['space' => $node->space, 'parentid' => $node->parentid];
+        $ids = $DB->get_fieldset_select(self::TABLE, 'id', $select, $params);
         $ids = array_map('intval', $ids);
         $from = array_search($node->id, $ids, true);
         $to = $from + ($direction < 0 ? -1 : 1);
@@ -163,14 +222,17 @@ class node_manager {
     }
 
     /**
-     * Deletes a link.
+     * Deletes a link. The links in its list stay, at the top level.
      *
      * @param node $node The link.
      */
     public function delete(node $node): void {
         global $DB;
 
+        $transaction = $DB->start_delegated_transaction();
+        $this->release_children($node->id);
         $DB->delete_records(self::TABLE, ['id' => $node->id]);
+        $transaction->allow_commit();
         $this->cache->purge();
         $this->trigger(node_deleted::class, $node->id, $node);
     }

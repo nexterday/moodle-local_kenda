@@ -32,5 +32,21 @@
  * @return bool
  */
 function xmldb_local_kenda_upgrade($oldversion) {
+    global $DB;
+
+    if ($oldversion < 2026122300) {
+        // Links can open in a new tab.
+        $table = new xmldb_table('local_kenda_nav_nodes');
+        $field = new xmldb_field('newtab', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'url');
+        if (!$DB->get_manager()->field_exists($table, $field)) {
+            $DB->get_manager()->add_field($table, $field);
+        }
+
+        // Presets do not open activities in the focus view any more.
+        (new \local_kenda\local\preset_manager())->sync_builtin();
+
+        upgrade_plugin_savepoint(true, 2026122300, 'local', 'kenda');
+    }
+
     return true;
 }

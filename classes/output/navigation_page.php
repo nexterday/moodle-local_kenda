@@ -21,7 +21,6 @@ use core\output\renderer_base;
 use core\output\templatable;
 use local_kenda\local\node;
 use local_kenda\local\node_manager;
-use local_kenda\local\preset_schema;
 use moodle_url;
 
 /**
@@ -73,23 +72,13 @@ class navigation_page implements renderable, templatable {
      */
     public function export_for_template(renderer_base $output): array {
         $spaces = [];
-        foreach (preset_schema::SPACES as $space) {
-            $nodes = array_values(array_filter($this->manager->get_all(), fn(node $node) => $node->space === $space));
-            $last = count($nodes) - 1;
+        foreach (node::PLACES as $place) {
+            $nodes = $this->get_rows($place, $output);
             $spaces[] = [
-                'label' => get_string("space_{$space}", 'theme_kenda'),
+                'label' => $place === node::HEADER
+                    ? get_string('nodeheader', 'local_kenda') : get_string("space_{$place}", 'theme_kenda'),
                 'hasnodes' => (bool) $nodes,
-                'nodes' => array_map(fn(node $node, int $index) => [
-                    'id' => $node->id,
-                    'label' => $node->get_label(),
-                    'icon' => $output->pix_icon($node->icon, ''),
-                    'url' => $node->get_url()->out(false),
-                    'address' => $node->url,
-                    'everybody' => (bool) $node->visibility?->is_for_everybody(),
-                    'editurl' => (new moodle_url('/local/kenda/editnode.php', ['id' => $node->id]))->out(false),
-                    'canup' => $index > 0,
-                    'candown' => $index < $last,
-                ], $nodes, array_keys($nodes)),
+                'nodes' => $nodes,
             ];
         }
 
@@ -98,5 +87,40 @@ class navigation_page implements renderable, templatable {
             'addurl' => (new moodle_url('/local/kenda/editnode.php'))->out(false),
             'spaces' => $spaces,
         ];
+    }
+
+    /**
+     * Returns the links of a place. Those in a list follow the link they belong to.
+     *
+     * @param string $place One of the places.
+     * @param renderer_base $output The renderer.
+     * @param int $parentid The link with the list, 0 for the top level.
+     * @return array[]
+     */
+    private function get_rows(string $place, renderer_base $output, int $parentid = 0): array {
+        $nodes = array_values(array_filter(
+            $this->manager->get_all(),
+            fn(node $node) => $node->space === $place && $node->parentid === $parentid,
+        ));
+        $rows = [];
+        foreach ($nodes as $index => $node) {
+            $rows[] = [
+                'id' => $node->id,
+                'label' => $node->get_label(),
+                'icon' => $output->pix_icon($node->icon, ''),
+                'url' => $node->get_url()->out(false),
+                'address' => $node->url,
+                'child' => (bool) $parentid,
+                'newtab' => $node->newtab,
+                'everybody' => (bool) $node->visibility?->is_for_everybody(),
+                'editurl' => (new moodle_url('/local/kenda/editnode.php', ['id' => $node->id]))->out(false),
+                'canup' => $index > 0,
+                'candown' => $index < count($nodes) - 1,
+            ];
+            if (!$parentid) {
+                array_push($rows, ...$this->get_rows($place, $output, $node->id));
+            }
+        }
+        return $rows;
     }
 }

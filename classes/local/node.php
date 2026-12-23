@@ -30,6 +30,12 @@ use stdClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class node {
+    /** @var string The menu in the bar at the top, after the custom menu of the site. */
+    public const HEADER = 'header';
+
+    /** @var string[] Where a link can be: in a space, or in the bar at the top. */
+    public const PLACES = [...preset_schema::SPACES, self::HEADER];
+
     /** @var string[] Icons to choose from, with the names of their language strings. */
     public const ICONS = [
         'i/folder' => 'icon_folder',
@@ -52,12 +58,14 @@ final class node {
      * Creates a link.
      *
      * @param int $id Id in the database, 0 for a new link.
-     * @param string $space One of preset_schema::SPACES.
+     * @param string $space One of the PLACES.
      * @param string $label The text.
      * @param string $url A page of this site from its root, or a complete web address.
      * @param string $icon One of the ICONS.
      * @param visibility|null $visibility Who sees it. Null if that cannot be read, then nobody does.
      * @param int $sortorder Position in the space.
+     * @param int $parentid The link in the bar at the top that has this one in its list, 0 for none.
+     * @param bool $newtab Whether it opens in a new tab.
      */
     public function __construct(
         /** @var int Id in the database. */
@@ -74,8 +82,12 @@ final class node {
         public readonly ?visibility $visibility = new visibility(),
         /** @var int Position in the space. */
         public readonly int $sortorder = 0,
+        /** @var int The link that has this one in its list, 0 for none. */
+        public readonly int $parentid = 0,
+        /** @var bool Whether it opens in a new tab. */
+        public readonly bool $newtab = false,
     ) {
-        if (!in_array($space, preset_schema::SPACES, true)) {
+        if (!in_array($space, self::PLACES, true)) {
             throw new coding_exception("Unknown space '{$space}'");
         }
     }
@@ -95,6 +107,8 @@ final class node {
             isset(self::ICONS[$record->icon]) ? $record->icon : 'i/folder',
             visibility::from_json($record->visibilityjson),
             (int) $record->sortorder,
+            (int) $record->parentid,
+            (bool) $record->newtab,
         );
     }
 

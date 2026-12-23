@@ -49,8 +49,7 @@ final class preset_schema_test extends \advanced_testcase {
         $this->assertSame([], $config['navigation']['items']);
         $this->assertSame(preset_schema::SPACES, $config['navigation']['spaces']);
         $this->assertSame('syllabus_hub', $config['course']['layout']);
-        $this->assertSame(['mod_h5pactivity', 'mod_lti', 'mod_scorm'], $config['stage']['modules']);
-        $this->assertSame(['calmtimer' => true, 'expandcanvas' => true], $config['exam']);
+        $this->assertSame(['calmtimer' => true], $config['exam']);
 
         // The result is a valid preset itself.
         $this->assertSame($config, (new preset_schema())->normalise($config));
@@ -73,7 +72,6 @@ final class preset_schema_test extends \advanced_testcase {
                 'features' => ['peek' => false],
             ],
             'decks' => ['learning' => []],
-            'stage' => ['modules' => ['mod_notinstalled', 'mod_notinstalled']],
         ] + self::MINIMAL);
 
         $this->assertSame('Music school', $config['name']);
@@ -88,7 +86,19 @@ final class preset_schema_test extends \advanced_testcase {
         $this->assertFalse($config['navigation']['features']['peek']);
         $this->assertTrue($config['navigation']['features']['inbox']);
         $this->assertSame([], $config['decks']['learning']);
-        $this->assertSame(['mod_notinstalled'], $config['stage']['modules']);
+    }
+
+    /**
+     * Presets from earlier versions still load. What has no effect any more is left out.
+     */
+    public function test_old_presets(): void {
+        $config = (new preset_schema())->normalise([
+            'stage' => ['modules' => ['mod_lti']],
+            'exam' => ['calmtimer' => false, 'expandcanvas' => true],
+        ] + self::MINIMAL);
+
+        $this->assertArrayNotHasKey('stage', $config);
+        $this->assertSame(['calmtimer' => false], $config['exam']);
     }
 
     /**
@@ -145,7 +155,6 @@ final class preset_schema_test extends \advanced_testcase {
             'unknown switch' => [['course' => ['features' => ['a' => true]]], 'errorpresetkey', 'course.features.a'],
             'layout' => [['course' => ['layout' => 'tiles']], 'errorpresetchoice', 'course.layout'],
             'card' => [['decks' => ['learning' => ['grading']]], 'errorpresetchoice', 'decks.learning'],
-            'module' => [['stage' => ['modules' => ['quiz']]], 'errorpresetchoice', 'stage.modules'],
             'items with keys' => [['navigation' => ['items' => ['a' => []]]], 'errorpresettype', 'navigation.items'],
             'many items' => [['navigation' => ['items' => array_fill(0, 51, [])]], 'errorpresetlong', 'navigation.items'],
             'item' => [['navigation' => ['items' => ['a']]], 'errorpresettype', $path],

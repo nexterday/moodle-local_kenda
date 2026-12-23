@@ -70,6 +70,46 @@ Feature: Add links to the navigation and pin pages
     And I should see "Staff room was deleted."
     And I should see "No links yet."
 
+  @javascript @accessibility
+  Scenario: A link goes into a list in the bar at the top
+    Given I log in as "admin"
+    And I am on the "local_kenda > Navigation" page
+    And I follow "Add a link"
+    And I set the following fields to these values:
+      | Text    | Campus            |
+      | Address | /course/index.php |
+      | Place   | Bar at the top    |
+    And I press "Save changes"
+    And I follow "Add a link"
+    And I set the following fields to these values:
+      | Text              | Catalogue            |
+      | Address           | /course/search.php   |
+      | Place             | Bar at the top       |
+      | In the list of    | Campus               |
+    And I press "Save changes"
+    And I follow "Add a link"
+    And I set the following fields to these values:
+      | Text              | Timetable          |
+      | Address           | /calendar/view.php |
+      | Place             | Bar at the top     |
+      | Open in a new tab | 1                  |
+    And I press "Save changes"
+    And I should see "New tab"
+    And the "region-main" "region" should meet accessibility standards
+    And I log out
+    When I am on the "reading" "Activity" page logged in as "student1"
+    Then I should not see "Catalogue" in the ".primary-navigation" "css_element"
+    And I click on "Campus" "text" in the ".primary-navigation" "css_element"
+    And I should see "Catalogue" in the ".primary-navigation" "css_element"
+    And I click on "Timetable" "text" in the ".primary-navigation" "css_element"
+    And I switch to a second window
+    And I should see "Calendar"
+    And I close all opened windows
+    And I change window size to "mobile"
+    And I am on the "reading" "Activity" page
+    And I click on "[data-kenda-panel=more]" "css_element" in the ".navbar" "css_element"
+    And I should see "Campus: Catalogue" in the "#kenda-panel-more" "css_element"
+
   Scenario: The page is part of the site administration
     Given I log in as "admin"
     When I navigate to "Appearance > Kenda navigation" in site administration

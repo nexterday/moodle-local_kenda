@@ -37,7 +37,7 @@ admin_externalpage_setup('local_kenda_navigation', '', null, $url);
 
 $manager = new node_manager();
 $node = $id ? $manager->get($id) : null;
-$form = new node_form($url->out(false));
+$form = new node_form($url->out(false), ['id' => $id]);
 
 if ($form->is_cancelled()) {
     redirect($listurl);

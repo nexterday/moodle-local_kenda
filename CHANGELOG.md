@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+
+- Links of the site can also go into the bar at the top, after the custom menu of Moodle. A link there can have a list with links of
+  its own, and visitors see the ones without conditions.
+- Links can open in a new tab. They have a hint that says so.
+- Presets no longer open activities in the focus view by themselves, and no longer have larger work areas in exams. Preset files with
+  `stage` or `expandcanvas` still load; these two settings are left out.
+
 ## 0.7.0
 
 - The course defaults of a preset count now: `layout` is how courses start, and `minimap`, `nextdock` and `slashinserter` are the line

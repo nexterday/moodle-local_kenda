@@ -109,15 +109,7 @@
             "drafts"
         ]
     },
-    "stage": {
-        "modules": [
-            "mod_h5pactivity",
-            "mod_lti",
-            "mod_scorm"
-        ]
-    },
     "exam": {
-        "calmtimer": true,
-        "expandcanvas": true
+        "calmtimer": true
     }
 }

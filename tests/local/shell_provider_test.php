@@ -117,14 +117,25 @@ final class shell_provider_test extends \advanced_testcase {
     }
 
     /**
-     * The activities that a preset names open in the focus view by themselves.
+     * The bar at the top has its own links with lists. Visitors see those without conditions.
      */
-    public function test_stage_modes(): void {
-        $this->assertSame(['h5pactivity' => 'auto', 'lti' => 'auto', 'scorm' => 'auto'], $this->build()->stagemodes);
+    public function test_menu(): void {
+        $manager = new node_manager();
+        $campus = $manager->save(new node(0, node::HEADER, 'Campus', 'https://example.com/', newtab: true));
+        $manager->save(new node(0, node::HEADER, 'Map', '/map.php', parentid: $campus));
+        $manager->save(new node(0, node::HEADER, 'Staff', '/staff.php', visibility: new visibility([], [], 'department', 'Law')));
 
-        $presets = new preset_manager();
-        $presets->assign($presets->get_by_shortname('medical'));
-        $this->assertSame('auto', $this->build()->stagemodes['quiz']);
+        $config = $this->build();
+        $this->assertSame(["node{$campus}"], $this->get_ids($config->menu));
+        $this->assertTrue($config->menu[0]->newtab);
+        $this->assertSame('Map', $config->menu[0]->children[0]->label);
+        $this->assertNotContains("node{$campus}", $this->get_ids($config->items['learning']));
+        $this->assertArrayNotHasKey(node::HEADER, $config->items);
+
+        $this->setUser($this->getDataGenerator()->create_user(['department' => 'Law']));
+        $this->assertCount(2, $this->build()->menu);
+        $this->setGuestUser();
+        $this->assertSame(["node{$campus}"], $this->get_ids($this->build()->menu));
     }
 
     /**

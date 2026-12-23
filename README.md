@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.7.0, not ready for production.
+**Status:** development version 0.8.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -13,8 +13,8 @@ inspired by watching a little kid navigate a Moodle LMS.
   labs, company, or school and bootcamp.
 - **Categories with their own look.** A faculty or department can use its own preset. Courses in subcategories follow the
   nearest category that has one.
-- **Links of your own.** Add pages to the navigation of the theme, for everybody or only for some roles, cohorts or values of a
-  profile field.
+- **Links of your own.** Add pages to the navigation of the theme or to the bar at the top, for everybody or only for some roles,
+  cohorts or values of a profile field.
 - **Inbox.** One list of what is overdue, what is due in the next 30 days and which notifications are new. Put something off, and
   it comes back in time: a day before it is due at the latest.
 - **Pinned pages.** Everybody can keep up to ten pages at hand in the navigation, and sort them on the page of the inbox.
@@ -22,8 +22,8 @@ inspired by watching a little kid navigate a Moodle LMS.
 - **Import and export.** Move a preset to another site as a JSON file. Files are checked before anything is saved.
 - **Nothing from outside.** No external fonts, scripts or services.
 
-In this version, the theme shows the colours, corners and navigation of a preset, its name for "My courses", and opens the
-activities it names in the focus view, and starts courses with its layout. The other words are stored, but not used yet.
+In this version, the theme shows the colours, corners and navigation of a preset and its name for "My courses", and starts
+courses with its layout. The other words are stored, but not used yet.
 
 ## Requirements
 
@@ -44,13 +44,17 @@ activities it names in the focus view, and starts courses with its layout. The o
 - **Use on this site** changes the look of the whole site.
 - **Apply to category** gives a category its own preset. Kenda's own elements use its colours; buttons and links in the
   content keep the colours of the site.
-- Colours, corners and the focus view in the settings of the theme win over the preset.
+- Colours and corners in the settings of the theme win over the preset.
 
 ## Changing the navigation
 
 **Site administration > Appearance > Kenda navigation**
 
 - Links appear after the entries of the preset, in the space you choose: learning, teaching or administration.
+- **Bar at the top** puts a link after the custom menu of Moodle. There, a link can go into the list of another one. The link above a
+  list only opens the list, so put everything that people need into it. On small screens, the menu button has all of them.
+- Visitors only see links in the bar at the top, and only those without conditions. Exams do not show any links.
+- **Open in a new tab** adds a hint for everybody, also for people who use a screen reader.
 - Everything you fill in under **Who sees the link** has to be true for a person. With several roles or cohorts, one of them is
   enough. A role counts if the person has it anywhere on the site.
 - A hidden link is not a locked door. The page it leads to decides who may open it.

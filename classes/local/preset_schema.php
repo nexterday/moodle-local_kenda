@@ -71,10 +71,7 @@ final class preset_schema {
     ];
 
     /** @var bool[] Options of the exam page, with their defaults. */
-    private const EXAM_FEATURES = ['calmtimer' => true, 'expandcanvas' => true];
-
-    /** @var string[] Activities that open in stage mode if a preset does not say anything else. */
-    private const STAGE_MODULES = ['mod_h5pactivity', 'mod_lti', 'mod_scorm'];
+    private const EXAM_FEATURES = ['calmtimer' => true];
 
     /** @var preset_reader Checks single values. */
     private readonly preset_reader $reader;
@@ -118,6 +115,11 @@ final class preset_schema {
         $this->reader->check_keys($data, [
             'schema', 'shortname', 'name', 'industry', 'terminology', 'tokens', 'navigation', 'course', 'decks', 'stage', 'exam',
         ]);
+        // Presets from earlier versions can have these. They have no effect any more.
+        unset($data['stage']);
+        if (is_array($data['exam'] ?? null)) {
+            unset($data['exam']['expandcanvas']);
+        }
 
         return [
             'schema' => self::VERSION,
@@ -131,7 +133,6 @@ final class preset_schema {
             ),
             'course' => $this->course($this->reader->section($data, 'course', ['layout', 'features'])),
             'decks' => $this->decks($this->reader->section($data, 'decks', self::SPACES)),
-            'stage' => ['modules' => $this->modules($this->reader->section($data, 'stage', ['modules']))],
             'exam' => $this->reader->flags($data, 'exam', '', self::EXAM_FEATURES),
         ];
     }
@@ -259,25 +260,5 @@ final class preset_schema {
             $decks[$space] = $this->reader->choices($data, $space, 'decks', $cards, array_slice($cards, 0, 4));
         }
         return $decks;
-    }
-
-    /**
-     * Checks the activities that open in stage mode. They do not have to be installed.
-     *
-     * @param array $data The section.
-     * @return string[]
-     */
-    private function modules(array $data): array {
-        if (!isset($data['modules'])) {
-            return self::STAGE_MODULES;
-        }
-
-        $modules = $this->reader->entries($data, 'modules', 'stage');
-        foreach ($modules as $module) {
-            if (!is_string($module) || !preg_match('/^mod_[a-z][a-z0-9]*$/D', $module)) {
-                throw new preset_exception('errorpresetchoice', 'stage.modules', is_string($module) ? $module : '');
-            }
-        }
-        return array_values(array_unique($modules));
     }
 }

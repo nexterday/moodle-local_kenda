@@ -98,6 +98,44 @@ final class node_manager_test extends \advanced_testcase {
     }
 
     /**
+     * Links in the bar at the top can have a list with one level.
+     */
+    public function test_lists(): void {
+        $manager = new node_manager();
+        $header = node::HEADER;
+        $parents = fn() => array_column(array_map(fn(node $node) => [$node->label, $node->parentid], $manager->get_all()), 1, 0);
+        $campus = $manager->save(new node(0, $header, 'Campus', '/campus.php'));
+        $map = $manager->save(new node(0, $header, 'Map', '/map.php', parentid: $campus, newtab: true));
+        $manager->save(new node(0, $header, 'Rooms', '/rooms.php', parentid: $campus));
+        $help = $manager->save(new node(0, $header, 'Help', '/help.php'));
+        $this->assertSame(['Campus' => 0, 'Map' => $campus, 'Rooms' => $campus, 'Help' => 0], $parents());
+        $this->assertTrue($manager->get($map)->newtab);
+        $this->assertSame([$campus, $help], array_keys($manager->get_parents()));
+
+        // Links move among those of the same list.
+        $manager->move($manager->get($map), 1);
+        $this->assertSame(['Rooms', 'Map'], array_values(array_intersect($this->get_labels(space: $header), ['Map', 'Rooms'])));
+
+        // Lists in lists, in spaces and below nothing do not exist.
+        $manager->save(new node(0, $header, 'Deep', '/deep.php', parentid: $map));
+        $manager->save(new node(0, 'learning', 'Space', '/space.php', parentid: $campus));
+        $manager->save(new node($help, $header, 'Help', '/help.php', parentid: $help));
+        $this->assertSame([0, 0, 0], [$parents()['Deep'], $parents()['Space'], $parents()['Help']]);
+
+        // A hidden link hides its list.
+        $nobody = new visibility([], [], 'department', 'Nobody');
+        $manager->save(new node($campus, $header, 'Campus', '/campus.php', visibility: $nobody));
+        $this->assertNotContains('Map', $this->get_labels(space: $header));
+        $this->assertContains('Help', $this->get_labels(space: $header));
+
+        // If the link goes away or into another list, its own links stay at the top.
+        $manager->save(new node($campus, $header, 'Campus', '/campus.php', parentid: $help));
+        $this->assertSame([$help, 0], [$parents()['Campus'], $parents()['Map']]);
+        $manager->delete($manager->get($help));
+        $this->assertSame(0, $parents()['Campus']);
+    }
+
+    /**
      * A link for a role is shown to everybody who has it somewhere, and follows a switched role.
      */
     public function test_roles(): void {

@@ -80,6 +80,36 @@ final class navigation_page_test extends \advanced_testcase {
     }
 
     /**
+     * The page shows the lists of the bar at the top, and the form keeps the place and the tab.
+     */
+    public function test_header(): void {
+        global $PAGE;
+
+        $manager = new node_manager();
+        $campus = $manager->save(new node(0, node::HEADER, 'Campus', '/campus.php'));
+        $manager->save(new node(0, node::HEADER, 'Help', '/help.php'));
+        node_form::mock_submit([
+            'id' => 0,
+            'label' => 'Map',
+            'url' => 'https://example.com/map',
+            'space' => node::HEADER,
+            'parentid' => $campus,
+            'newtab' => 1,
+            'icon' => 'i/star',
+            'field' => '',
+        ]);
+        $manager->save((new node_form())->get_node());
+
+        $spaces = (new navigation_page($manager))->export_for_template($PAGE->get_renderer('core'))['spaces'];
+        $header = end($spaces);
+        $this->assertSame('Bar at the top', $header['label']);
+        $this->assertSame(['Campus', 'Map', 'Help'], array_column($header['nodes'], 'label'));
+        $this->assertSame([false, true, false], array_column($header['nodes'], 'child'));
+        $this->assertSame([false, true, false], array_column($header['nodes'], 'newtab'));
+        $this->assertSame([true, false, false], array_column($header['nodes'], 'candown'));
+    }
+
+    /**
      * The form refuses addresses that are not safe, and incomplete conditions.
      */
     public function test_validation(): void {
