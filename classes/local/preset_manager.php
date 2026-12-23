@@ -19,6 +19,7 @@ namespace local_kenda\local;
 use cache;
 use context_coursecat;
 use context_system;
+use core_course_category;
 use core_text;
 use local_kenda\event\preset_assigned;
 use local_kenda\event\preset_deleted;
@@ -212,6 +213,21 @@ class preset_manager {
             $this->cache->set(self::CACHE_ASSIGNMENTS, $assignments);
         }
         return $assignments;
+    }
+
+    /**
+     * Says where a preset is used, in words.
+     *
+     * @param preset $preset The preset.
+     * @return string[] As HTML.
+     */
+    public function get_places(preset $preset): array {
+        $places = $this->get_site_preset()->id === $preset->id ? [get_string('wholesite', 'local_kenda')] : [];
+        foreach (array_keys(array_diff_key($this->get_assignments(), [0 => true]), $preset->id, true) as $categoryid) {
+            $category = core_course_category::get($categoryid, IGNORE_MISSING, true);
+            $places[] = $category ? $category->get_nested_name(false) : (string) $categoryid;
+        }
+        return $places;
     }
 
     /**

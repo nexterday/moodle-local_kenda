@@ -207,6 +207,10 @@ final class presets_page_test extends \advanced_testcase {
         $this->assertTrue((new import_form())->is_validated());
 
         $manager->assign($custom);
+        $form = new import_form();
+        $this->assertFalse($form->is_validated());
+        $this->assertSame($canpublish, str_contains($form->render(), 'would change at once here: the whole site'));
+        import_form::mock_submit(['presetfile' => $draftid, 'replace' => 1, 'replaceused' => 1]);
         $this->assertSame($canpublish, (new import_form())->is_validated());
         import_form::mock_submit(['presetfile' => $draftid, 'replace' => 0]);
         $this->assertTrue((new import_form())->is_validated());
@@ -216,6 +220,35 @@ final class presets_page_test extends \advanced_testcase {
         }
         presets_page::run_action($manager, 'apply', $manager->get_by_shortname('medical')->id);
         $this->assertSame('medical', $manager->get_site_preset()->get_shortname());
+    }
+
+    /**
+     * Only a preset that switches Simple view on has a warning, with the number of people.
+     */
+    public function test_simple_view_warning(): void {
+        global $OUTPUT;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        foreach ([[], [], ['suspended' => 1]] as $record) {
+            $generator->enrol_user($generator->create_user($record)->id, $course->id);
+        }
+        $manager = new preset_manager();
+        $get = function () use ($manager, $OUTPUT): array {
+            $forms = [new category_form(null, ['presets' => $manager->get_all()]), new import_form()];
+            $page = new presets_page($manager, new moodle_url('/local/kenda/presets.php'), ...$forms);
+            return array_filter(array_column($page->export_for_template($OUTPUT)['presets'], 'warning', 'name'));
+        };
+        $warnings = $get();
+        $this->assertSame(['Kids'], array_keys($warnings));
+        $this->assertStringContainsString('Warning:', $warnings['Kids']);
+        $this->assertStringContainsString('up to 2 people', $warnings['Kids']);
+
+        // The decision of the site counts more than the preset.
+        set_config('simpleview', '0', 'theme_kenda');
+        $this->assertSame([], $get());
     }
 
     /**

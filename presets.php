@@ -29,6 +29,7 @@ use local_kenda\local\preset_exception;
 use local_kenda\local\preset_manager;
 use local_kenda\output\presets_page;
 use local_kenda\output\studio_tabs;
+use theme_kenda\output\warning;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
@@ -87,5 +88,6 @@ $page = new presets_page($manager, $PAGE->url, $categoryform, $importform);
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('presets', 'local_kenda'));
 echo $OUTPUT->render_from_template('local_kenda/studio_tabs', (new studio_tabs('presets'))->export_for_template($OUTPUT));
+echo warning::render(warning::WARNING, get_string('livepresets', 'local_kenda'), 'live');
 echo $OUTPUT->render_from_template('local_kenda/presets_page', $page->export_for_template($OUTPUT));
 echo $OUTPUT->footer();

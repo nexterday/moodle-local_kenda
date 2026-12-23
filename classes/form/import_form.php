@@ -17,6 +17,7 @@
 namespace local_kenda\form;
 
 use context_system;
+use local_kenda\local\preset;
 use local_kenda\local\preset_exception;
 use local_kenda\local\preset_manager;
 use local_kenda\local\preset_schema;
@@ -49,6 +50,8 @@ class import_form extends \moodleform {
         ]);
         $mform->addRule('presetfile', null, 'required', null, 'client');
         $mform->addElement('advcheckbox', 'replace', '', get_string('importreplace', 'local_kenda'));
+        $mform->addElement('advcheckbox', 'replaceused', '', get_string('importreplaceused', 'local_kenda'));
+        $mform->hideIf('replaceused', 'replace', 'notchecked');
 
         $this->add_action_buttons(false, get_string('importpreset', 'local_kenda'));
     }
@@ -70,17 +73,37 @@ class import_form extends \moodleform {
 
         try {
             $config = (new preset_schema())->parse(reset($files)->get_content());
-            $current = (new preset_manager())->get_site_preset();
-            if (
-                !empty($data['replace']) && !$current->builtin && $current->get_shortname() === $config['shortname']
-                    && !has_capability('local/kenda:publish', context_system::instance())
-            ) {
-                // The site would look different at once.
-                $errors['replace'] = get_string('errorreplacesite', 'local_kenda');
+            if (!empty($data['replace'])) {
+                $errors += $this->check_replacement($config['shortname'], !empty($data['replaceused']));
             }
         } catch (preset_exception $e) {
             $errors['presetfile'] = s($e->getMessage());
         }
         return $errors;
+    }
+
+    /**
+     * Checks whether the preset with this name can be replaced. Where it is used, everything looks different at once.
+     *
+     * @param string $shortname The technical name.
+     * @param bool $isconfirmed Whether the person knows that it is used.
+     * @return string[] Messages by the name of the field.
+     */
+    private function check_replacement(string $shortname, bool $isconfirmed): array {
+        $manager = new preset_manager();
+        $old = array_filter($manager->get_all(), fn(preset $preset) => $preset->get_shortname() === $shortname);
+        $old = reset($old);
+        if (!$old || $old->builtin) {
+            return [];
+        }
+        if (
+            $manager->get_site_preset()->id === $old->id
+                && !has_capability('local/kenda:publish', context_system::instance())
+        ) {
+            return ['replace' => get_string('errorreplacesite', 'local_kenda')];
+        }
+        $places = $manager->get_places($old);
+        return $places && !$isconfirmed
+            ? ['replaceused' => get_string('errorreplaceused', 'local_kenda', implode(', ', $places))] : [];
     }
 }

@@ -89,6 +89,7 @@ Feature: Choose a preset for the site and for categories
     And I log in as "admin"
     And I am on the "local_kenda > Presets" page
     And I press "Use the preset of the site for Medicine"
+    And I click on "Use the preset of the site" "button" in the "Use the preset of the site" "dialogue"
     And I should see "Medicine uses the preset of the site again."
     And I am on "First aid" course homepage
     And the Kenda page colour should be ""

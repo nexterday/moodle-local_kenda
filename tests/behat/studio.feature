@@ -58,6 +58,7 @@ Feature: Change the look of the site in a draft
     And I follow "Open the Studio"
     And I set the field "Name of the version (optional)" to "Spring"
     And I press "Publish"
+    And I click on "Publish" "button" in the "Publish" "dialogue"
     And I should see "The draft is published for everybody."
     And I should not see "You are looking at the draft."
     And I follow "Versions"
@@ -99,6 +100,7 @@ Feature: Change the look of the site in a draft
     Then the field "Brand colour" matches value "#c81e4a"
     And I press "Save as a draft"
     And I press "Publish"
+    And I click on "Publish" "button" in the "Publish" "dialogue"
     And I am on the "local_kenda > Versions" page
     And I log out
     And I log in as "student1"
@@ -117,11 +119,13 @@ Feature: Change the look of the site in a draft
     And I press "Save as a draft"
     And I should see "Teaching" in the "[data-region=local-kenda-draft]" "css_element"
     And I press "Publish"
+    And I click on "Publish" "button" in the "Publish" "dialogue"
     And I am on the "local_kenda > Additions" page
     And I set the field "Help in the site administration" to "0"
     And I set the field "See it as a student" to "0"
     And I press "Save as a draft"
     And I press "Publish"
+    And I click on "Publish" "button" in the "Publish" "dialogue"
     And I am on the "local_kenda > Administration" page
     And I should see "Site administration"
     Then "[data-region=local-kenda-hub]" "css_element" should not exist

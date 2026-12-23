@@ -41,7 +41,8 @@
                 "Brand colour",
                 "Logo"
             ],
-            "note": "1/12/26, 10:15, Mia Manager"
+            "note": "1/12/26, 10:15, Mia Manager",
+            "warning": ""
         },
         "form": "<form></form>",
         "sample": {
@@ -69,6 +70,7 @@
                 <h3 class="h5" id="local-kenda-draft-title">{{#str}}draftopen, local_kenda{{/str}}</h3>
                 <p class="mb-1">{{#changes}}<span class="badge text-bg-info me-1">{{.}}</span>{{/changes}}</p>
                 <p class="small text-body-secondary">{{note}}</p>
+                {{{warning}}}
                 <div class="d-flex flex-wrap align-items-end gap-2">
                     <form method="post" action="{{url}}">
                         <input type="hidden" name="sesskey" value="{{sesskey}}">
@@ -83,7 +85,12 @@
                                 <label class="small" for="local-kenda-label">{{#str}}publishlabel, local_kenda{{/str}}</label>
                                 <input type="text" class="form-control" id="local-kenda-label" name="label" maxlength="100">
                             </div>
-                            <button type="submit" class="btn btn-primary">{{#str}}publish, local_kenda{{/str}}</button>
+                            <button type="submit" class="btn btn-primary"
+                                    data-modal="confirmation"
+                                    data-modal-title-str='["publish", "local_kenda"]'
+                                    data-modal-content-str='["publishconfirm", "local_kenda"]'
+                                    data-modal-yes-button-str='["publish", "local_kenda"]'>{{!
+                                }}{{#str}}publish, local_kenda{{/str}}</button>
                         </form>
                         <form method="post" action="{{url}}">
                             <input type="hidden" name="sesskey" value="{{sesskey}}">

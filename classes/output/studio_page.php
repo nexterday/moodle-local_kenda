@@ -22,10 +22,13 @@ use core\output\renderer_base;
 use core\output\templatable;
 use core_user;
 use local_kenda\local\preset_manager;
+use local_kenda\local\simple_reach;
+use local_kenda\local\studio\additions_section;
 use local_kenda\local\studio\preview;
 use local_kenda\local\studio\version;
 use local_kenda\local\studio\version_manager;
 use moodle_url;
+use theme_kenda\output\warning;
 
 /**
  * The Studio: a form for a part of the configuration, the draft, and the versions.
@@ -111,6 +114,7 @@ class studio_page implements renderable, templatable {
             'draft' => $draft ? [
                 'changes' => $this->manager->get_changes($draft),
                 'note' => self::get_note($draft),
+                'warning' => $this->get_warning($draft),
             ] : false,
             'form' => $this->form,
             'sample' => $this->section === 'look'
@@ -120,6 +124,26 @@ class studio_page implements renderable, templatable {
                 ? array_map(fn(version $version) => $this->export_version($version, $canpublish), $this->manager->get_versions())
                 : [],
         ];
+    }
+
+    /**
+     * Warns about a draft that switches Simple view on.
+     *
+     * @param version $draft The draft.
+     * @return string HTML, empty if there is nothing to say.
+     */
+    private function get_warning(version $draft): string {
+        $has = function (?version $draft): bool {
+            $choice = $this->manager->get_section('additions', $draft)['simpleview'];
+            return $choice === ''
+                ? additions_section::get_defaults($this->manager->get_section('site', $draft))['simpleview'] : $choice === '1';
+        };
+        return $has($draft) && !$has(null)
+            ? warning::render(
+                warning::WARNING,
+                get_string('simpleviewpreset', 'local_kenda', simple_reach::count_all()),
+                'simpleview',
+            ) : '';
     }
 
     /**

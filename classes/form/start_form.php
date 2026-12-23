@@ -18,6 +18,7 @@ namespace local_kenda\form;
 
 use local_kenda\local\decks;
 use local_kenda\local\start_rules;
+use theme_kenda\output\warning;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -45,6 +46,10 @@ class start_form extends \moodleform {
                 get_string('cardspreset', 'local_kenda'),
                 get_string('cardsown', 'local_kenda'),
             ]);
+            if ($space === 'teaching') {
+                $text = get_string('telemetryroles', 'local_kenda', self::get_roles());
+                $mform->addElement('static', 'telemetry', '', warning::render(warning::WARNING, $text, 'telemetry'));
+            }
             $choices = ['' => get_string('none')];
             foreach ($cards as $card) {
                 $choices[$card] = get_string("card_{$card}", 'local_kenda');
@@ -67,6 +72,18 @@ class start_form extends \moodleform {
         $mform->addElement('hidden', 'hash', '');
         $mform->setType('hash', PARAM_ALPHANUM);
         $this->add_action_buttons(false, get_string('savedraft', 'local_kenda'));
+    }
+
+    /**
+     * Returns the names of the roles that may see how others are doing.
+     *
+     * @return string As HTML.
+     */
+    private static function get_roles(): string {
+        $context = \context_system::instance();
+        $roles = get_roles_with_capability('local/kenda:viewtelemetry', CAP_ALLOW, $context);
+        $names = array_intersect_key(role_get_names($context, ROLENAME_ALIAS, true), $roles);
+        return $names ? implode(', ', $names) : get_string('none');
     }
 
     /**

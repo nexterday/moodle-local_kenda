@@ -24,8 +24,10 @@
  */
 
 use local_kenda\form\simple_form;
+use local_kenda\local\simple_reach;
 use local_kenda\local\simple_rules;
 use local_kenda\output\studio_tabs;
+use theme_kenda\output\warning;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
@@ -45,5 +47,13 @@ echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('simpleview', 'local_kenda'));
 echo $OUTPUT->render_from_template('local_kenda/studio_tabs', (new studio_tabs('simple'))->export_for_template($OUTPUT));
 echo html_writer::tag('p', get_string('simpleview_desc', 'local_kenda'));
+echo warning::render(warning::WARNING, get_string('livesimple', 'local_kenda'), 'live');
+if ($old->has_any()) {
+    echo warning::render(
+        warning::WARNING,
+        get_string('simplereach', 'local_kenda', simple_reach::count($old)),
+        'reach',
+    );
+}
 $form->display();
 echo $OUTPUT->footer();

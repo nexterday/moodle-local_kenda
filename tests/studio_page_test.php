@@ -126,6 +126,36 @@ final class studio_page_test extends \advanced_testcase {
     }
 
     /**
+     * A draft that switches Simple view on has a warning, others have none.
+     */
+    public function test_simple_view_warning(): void {
+        global $PAGE;
+
+        $output = $PAGE->get_renderer('core');
+        $manager = new version_manager();
+        $save = function (string $section, array $data) use ($manager, $output): string {
+            $draft = $manager->get_draft();
+            $manager->save_draft($section, $data + $manager->get_section($section, $draft), $draft?->get_hash() ?? '');
+            return (new studio_page($manager, 'look'))->export_for_template($output)['draft']['warning'];
+        };
+        $this->assertSame('', $save('site', ['preset' => 'medical']));
+        $this->assertStringContainsString('Simple view', $save('site', ['preset' => 'kids']));
+        $this->assertSame('', $save('additions', ['simpleview' => '0']));
+        $this->assertStringContainsString('Simple view', $save('additions', ['simpleview' => '1']));
+    }
+
+    /**
+     * The form for the start pages names the roles that see how others are doing.
+     */
+    public function test_telemetry_roles(): void {
+        start_form::mock_submit([]);
+        $html = (new start_form())->render();
+        $this->assertStringContainsString('Roles that see this in their courses', $html);
+        $this->assertStringContainsString('Non-editing teacher', $html);
+        $this->assertStringNotContainsString('Student', $html);
+    }
+
+    /**
      * An action that does not exist is refused.
      */
     public function test_unknown_action(): void {
@@ -166,7 +196,7 @@ final class studio_page_test extends \advanced_testcase {
         $sample = new look_sample($presets->get_all(), $presets->get_by_shortname('medical'));
         $looks = json_decode($sample->export_for_template($PAGE->get_renderer('core'))['looks'], true);
         $this->assertSame(['#0f766e', 'Rotation'], [$looks['']['primary'], $looks['medical']['course']]);
-        $this->assertCount(5, $looks);
+        $this->assertCount(7, $looks);
     }
 
     /**

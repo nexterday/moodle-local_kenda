@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.0
+
+- **Warnings beside choices**: what changes at once without a draft, that a hidden link is not locked, who sees the overview for teaching,
+  and how many people get Simple view. Each says "Note", "Warning" or "Danger" in words.
+- Publishing a draft, using a preset on the site and removing the look of a category ask first.
+- A file that replaces a preset in use says where it is used, and needs a second tick.
+- **People to check on** says by which rules people are in the list, and that it can be wrong.
+
 ## 0.12.0
 
 - Six presets: **Kids**, **School**, **University**, **Training**, **Enterprise** and **Medicine and labs**. **Kids** switches on Simple

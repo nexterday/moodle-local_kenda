@@ -45,6 +45,7 @@
                 "accent": "#7c3aed",
                 "radius": 16,
                 "switches": ["Switches on: Simple view"],
+                "warning": "<div class=\"alert alert-warning\"><strong>Warning:</strong> Simple view.</div>",
                 "builtin": true,
                 "current": true,
                 "candelete": false,
@@ -96,6 +97,7 @@
                         {{#industry}}<p class="mb-1">{{{industry}}}</p>{{/industry}}
                         <p class="text-body-secondary">{{#str}}cornerspixels, local_kenda, {{radius}}{{/str}}</p>
                         {{#switches}}<p class="small">{{.}}</p>{{/switches}}
+                        {{{warning}}}
                         <div class="d-flex flex-wrap align-items-center gap-2 mt-auto">
                             {{#current}}
                                 <span class="badge text-bg-primary">{{#str}}inuse, local_kenda{{/str}}</span>
@@ -106,7 +108,11 @@
                                         <input type="hidden" name="sesskey" value="{{sesskey}}">
                                         <input type="hidden" name="presetaction" value="apply">
                                         <input type="hidden" name="id" value="{{id}}">
-                                        <button type="submit" class="btn btn-primary">
+                                        <button type="submit" class="btn btn-primary"
+                                                data-modal="confirmation"
+                                                data-modal-title-str='["useonsite", "local_kenda"]'
+                                                data-modal-content-str='["presetapplyconfirm", "local_kenda"]'
+                                                data-modal-yes-button-str='["useonsite", "local_kenda"]'>
                                             <span aria-hidden="true">{{#str}}useonsite, local_kenda{{/str}}</span>
                                             <span class="visually-hidden">{{#str}}usepreset, local_kenda, {{{name}}}{{/str}}</span>
                                         </button>
@@ -165,7 +171,11 @@
                                     <input type="hidden" name="sesskey" value="{{sesskey}}">
                                     <input type="hidden" name="presetaction" value="remove">
                                     <input type="hidden" name="id" value="{{id}}">
-                                    <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm"
+                                            data-modal="confirmation"
+                                            data-modal-title-str='["removecategory", "local_kenda"]'
+                                            data-modal-content-str='["removecategoryconfirm", "local_kenda"]'
+                                            data-modal-yes-button-str='["removecategory", "local_kenda"]'>
                                         <span aria-hidden="true">{{#str}}removecategory, local_kenda{{/str}}</span>
                                         <span class="visually-hidden">{{#str}}removecategoryname, local_kenda, {{{name}}}{{/str}}</span>
                                     </button>

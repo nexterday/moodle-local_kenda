@@ -28,6 +28,7 @@ use local_kenda\local\look;
 use local_kenda\local\preset_manager;
 use local_kenda\local\studio\version_manager;
 use local_kenda\output\look_sample;
+use theme_kenda\output\warning;
 
 require_once(__DIR__ . '/../../config.php');
 
@@ -67,6 +68,7 @@ $sample = new look_sample($manager->get_all(), $default);
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('categorylook', 'local_kenda'));
+echo warning::render(warning::WARNING, get_string('livecategory', 'local_kenda'), 'live');
 echo $OUTPUT->render_from_template('local_kenda/category_page', [
     'form' => $form->render(),
     'sample' => $sample->export_for_template($OUTPUT),

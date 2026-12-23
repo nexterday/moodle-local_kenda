@@ -26,6 +26,7 @@
 use local_kenda\local\node_manager;
 use local_kenda\output\navigation_page;
 use local_kenda\output\studio_tabs;
+use theme_kenda\output\warning;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
@@ -47,5 +48,7 @@ $page = new navigation_page($manager);
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('navigation', 'local_kenda'));
 echo $OUTPUT->render_from_template('local_kenda/studio_tabs', (new studio_tabs('navigation'))->export_for_template($OUTPUT));
+echo warning::render(warning::WARNING, get_string('livenavigation', 'local_kenda'), 'live');
+echo warning::render(warning::WARNING, get_string('nodenotlocked', 'local_kenda'), 'hidden');
 echo $OUTPUT->render_from_template('local_kenda/navigation_page', $page->export_for_template($OUTPUT));
 echo $OUTPUT->footer();

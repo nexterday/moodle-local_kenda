@@ -148,6 +148,7 @@ class teaching_overview implements renderable, templatable {
         return [
             'name' => 'atrisk',
             'title' => get_string('people', 'local_kenda'),
+            'intro' => get_string('people_desc', 'local_kenda'),
             'rows' => array_map(fn(array $person) => [
                 'name' => s($person['name']),
                 'note' => $this->get_course_name($person['courseid']),

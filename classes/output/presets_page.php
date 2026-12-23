@@ -25,9 +25,11 @@ use local_kenda\form\category_form;
 use local_kenda\form\import_form;
 use local_kenda\local\preset;
 use local_kenda\local\preset_manager;
+use local_kenda\local\simple_reach;
 use local_kenda\local\studio\version_manager;
 use moodle_url;
 use theme_kenda\local\features;
+use theme_kenda\output\warning;
 
 /**
  * Page to choose, import and export presets.
@@ -38,6 +40,9 @@ use theme_kenda\local\features;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class presets_page implements renderable, templatable {
+    /** @var int|null Number of people who can get Simple view, if it was counted. */
+    private ?int $people = null;
+
     /**
      * Creates the page.
      *
@@ -147,6 +152,7 @@ class presets_page implements renderable, templatable {
             'radius' => $tokens->radius,
             'builtin' => $preset->builtin,
             'switches' => self::get_switches($preset),
+            'warning' => $this->get_warning($preset),
             'current' => $preset->id === $siteid,
             'candelete' => !$preset->builtin && !in_array($preset->id, $assignments, true),
             'exporturl' => (new moodle_url($this->url, ['presetaction' => 'export', 'id' => $preset->id]))->out(false),
@@ -173,6 +179,21 @@ class presets_page implements renderable, templatable {
             array_keys($names),
             $names,
         ));
+    }
+
+    /**
+     * Warns about a preset that switches Simple view on.
+     *
+     * @param preset $preset The preset.
+     * @return string HTML, empty if there is nothing to say.
+     */
+    private function get_warning(preset $preset): string {
+        // What the site decided itself counts more than the preset.
+        if (empty($preset->config['features']['simpleview']) || features::get_choice('simpleview') !== '') {
+            return '';
+        }
+        $this->people ??= simple_reach::count_all();
+        return warning::render(warning::WARNING, get_string('simpleviewpreset', 'local_kenda', $this->people), 'simpleview');
     }
 
     /**

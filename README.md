@@ -66,7 +66,7 @@ The other words are stored, but not used yet.
 
 **Site administration > Appearance > Kenda presets**
 
-- **Use on this site** changes the look of the whole site at once. It needs `local/kenda:publish`.
+- **Use on this site** changes the look of the whole site at once, after a question. It needs `local/kenda:publish`.
 - **Apply to category** gives a category its own preset. Kenda's own elements use its colours; buttons and links in the
   content keep the colours of the site.
 - **Kids** switches on Simple view and drawings beside the next step. This counts for a preset of the whole site. In a category, a preset only
@@ -105,7 +105,8 @@ The other words are stored, but not used yet.
 - They appear on the dashboard in the spaces for teaching and administration, if **Next step on the dashboard** is on in the theme.
 - The Studio changes the cards and the numbers. These are the numbers without a choice:
 - **People to check on** are people who were not in the course for ten days, or who did not hand in at least two assignments that were
-  due in the last four weeks. Extensions, overrides and grades count. It is a hint to ask how somebody is, not a judgement.
+  due in the last four weeks. Extensions, overrides and grades count. It is a hint to ask how somebody is, not a judgement, and it can
+  be wrong, for example for work that was handed in on paper.
 - **Where people stopped** lists steps that at least three people have not gone on to for a week. It needs completion tracking.
 - With separate groups, people only see their own groups. If the site hides the last access, it stays hidden here.
 - The numbers are kept for a while: work to grade for five minutes, or until you grade something, the state of courses for 30 minutes,

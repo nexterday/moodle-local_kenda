@@ -135,7 +135,8 @@ Feature: Add links to the navigation and pin pages
   Scenario: The preset for companies has its entries in the bar at the top
     Given I log in as "admin"
     And I am on the "local_kenda > Presets" page
-    And I press "Use Company on this site"
+    And I press "Use Enterprise on this site"
+    And I click on "Use on this site" "button" in the "Use on this site" "dialogue"
     And I log out
     When I am on the "reading" "Activity" page logged in as "student1"
     Then I should see "My workspace" in the ".kenda-top-item" "css_element"

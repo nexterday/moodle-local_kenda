@@ -23,6 +23,7 @@ use local_kenda\local\preset_exception;
 use local_kenda\local\preset_reader;
 use local_kenda\local\preset_schema;
 use local_kenda\local\visibility;
+use theme_kenda\output\warning;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -79,6 +80,8 @@ class node_form extends \moodleform {
 
         $mform->addElement('header', 'visibilityheader', get_string('nodevisibility', 'local_kenda'));
         $mform->addElement('static', 'visibilityinfo', '', get_string('nodevisibility_desc', 'local_kenda'));
+        $warning = warning::render(warning::WARNING, get_string('nodenotlocked', 'local_kenda'), 'hidden');
+        $mform->addElement('static', 'visibilitywarning', '', $warning);
 
         $roles = role_get_names(context_system::instance(), ROLENAME_ALIAS, true);
         $mform->addElement('autocomplete', 'roles', get_string('noderoles', 'local_kenda'), $roles, [

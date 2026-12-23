@@ -169,7 +169,7 @@ final class overview_test extends \advanced_testcase {
         $this->assertStringNotContainsString('Missing from disk', $html);
         $cache->set('en', ['checks' => [], 'plugins' => ['total' => 7, 'updates' => 0, 'missing' => 0]]);
         $html = local_kenda_output_fragment_overview(['space' => 'admin']);
-        $this->assertStringContainsString('The site is healthy', $html);
+        $this->assertStringContainsString('No status check reports a problem', $html);
 
         $manager = $this->getDataGenerator()->create_user();
         role_assign(array_key_first(get_archetype_roles('manager')), $manager->id, \context_system::instance());

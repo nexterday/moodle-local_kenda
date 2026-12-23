@@ -2,6 +2,11 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.13.0
+
+- Needs version 0.16.0 of the Kenda theme. Upgrade both together.
+- Behat tests that press **Publish** or **Use on this site** with JavaScript have to confirm it.
+
 ## 0.12.0
 
 - Needs version 0.15.0 of the Kenda theme. Upgrade both together.
