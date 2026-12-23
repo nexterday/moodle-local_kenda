@@ -263,10 +263,9 @@ final class version_manager_test extends \advanced_testcase {
     public function test_additions(): void {
         $manager = new version_manager();
         $old = $manager->get_section('additions', null);
-        $this->assertSame(['1', '0', '1'], [$old['home'], $old['simpleview'], $old['admintools']]);
-        $this->assertSame('quiz,assign,forum,reader,course,form', $old['studios']);
+        $this->assertSame(['', '', '1'], [$old['home'], $old['studio_forum'], $old['admintools']]);
 
-        $data = ['home' => '0', 'studios' => 'quiz', 'stagemodes' => '{"page":"off"}', 'admintools' => '0'] + $old;
+        $data = ['home' => '0', 'studio_forum' => '0', 'stagemodes' => '{"page":"off"}', 'admintools' => '0'] + $old;
         $manager->save_draft('additions', $data, '');
         $manager->publish();
         $this->assertSame('0', get_config('theme_kenda', 'home'));

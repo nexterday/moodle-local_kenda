@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.10.1, not ready for production.
+**Status:** development version 0.11.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -55,6 +55,7 @@ The other words are stored, but not used yet.
   take the colour of the logo. Whatever is empty follows the preset.
 - **Start pages**: the cards of the dashboard for learning, teaching and administration, and from when on something is worth a look.
 - **Additions**: a switch for everything that Kenda adds to Moodle. These are the same settings as in the theme.
+  A feature follows the preset until you decide something else.
 - What you save is a draft, one for the whole site. Only the Studio and the preview show it. The preview is only for you, shows look,
   words, navigation and start pages, and ends with a button. It comes close: some shades only change when the draft is published.
 - **Versions** keep the whole configuration: also categories, links of the navigation and Simple view, which are changed at once on their
@@ -123,6 +124,7 @@ Export a preset to get a complete example. Only `schema`, `shortname` and `name`
 ```
 
 Colours need six digits, and the radius is a number of pixels from 0 to 32. Settings that Kenda does not know are refused.
+`"features": {"simpleview": true}` switches a feature of the theme on, and `false` switches it off. A complete file lists all names.
 
 ## Capabilities
 

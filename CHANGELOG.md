@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+
+- Presets decide which features of the Kenda theme are on, with the section `features`. What the site decides itself counts more.
+- The Studio has a switch for every feature, in the same groups as the theme. Features that are as in the preset follow it.
+
 ## 0.10.1
 
 - Only people with `local/kenda:publish` can change the preset of the site on the page for presets or with the web service, and replace

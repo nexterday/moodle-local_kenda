@@ -27,6 +27,7 @@ use local_kenda\form\additions_form;
 use local_kenda\form\look_form;
 use local_kenda\form\start_form;
 use local_kenda\local\preset_manager;
+use local_kenda\local\studio\additions_section;
 use local_kenda\local\studio\start_section;
 use local_kenda\local\studio\studio_exception;
 use local_kenda\local\studio\version_manager;
@@ -75,7 +76,8 @@ if ($section === 'look') {
     $data = $rules ? start_section::export_rules($rules) : null;
     $form->set_rules(start_section::create_rules($manager->get_section($name, $draft)), $hash);
 } else if ($section === 'additions') {
-    $form = new additions_form($PAGE->url->out(false));
+    $defaults = additions_section::get_defaults($manager->get_section('site', $draft));
+    $form = new additions_form($PAGE->url->out(false), ['defaults' => $defaults]);
     $old = $manager->get_section($name, $draft);
     $data = $form->get_additions($old);
     $form->set_additions($old, $hash);

@@ -17,8 +17,9 @@
 namespace local_kenda\local\studio;
 
 use local_kenda\local\config_log;
+use local_kenda\local\preset_manager;
+use theme_kenda\local\features;
 use theme_kenda\local\stage_modes;
-use theme_kenda\local\studios;
 
 /**
  * What Kenda adds to Moodle, with a switch for each. Most of these are settings of the theme.
@@ -29,9 +30,6 @@ use theme_kenda\local\studios;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class additions_section implements draft_section {
-    /** @var string[] Settings that are on or off, with their defaults. */
-    public const SWITCHES = ['home' => '1', 'weeklygoal' => '1', 'celebrate' => '1', 'simpleview' => '0'];
-
     /** @var string The setting of this plugin for its additions to the site administration. */
     public const ADMINTOOLS = 'admintools';
 
@@ -43,7 +41,7 @@ class additions_section implements draft_section {
     #[\Override]
     public function get_labels(): array {
         $labels = [];
-        foreach ([...array_keys(self::SWITCHES), 'courselayout', 'studios'] as $name) {
+        foreach ([...array_keys(features::DEFAULTS), 'courselayout'] as $name) {
             $labels[$name] = get_string($name, 'theme_kenda');
         }
         return $labels + [
@@ -54,15 +52,12 @@ class additions_section implements draft_section {
 
     #[\Override]
     public function read(): array {
-        $config = (array) get_config('theme_kenda');
         $data = [];
-        foreach (self::SWITCHES as $name => $default) {
-            $data[$name] = $config[$name] ?? $default;
+        foreach (array_keys(features::DEFAULTS) as $name) {
+            $data[$name] = features::get_choice($name);
         }
-        $enabled = array_filter(studios::ALL, studios::is_enabled(...));
         return $data + [
-            'courselayout' => $config['courselayout'] ?? '',
-            'studios' => implode(',', $enabled),
+            'courselayout' => (string) get_config('theme_kenda', 'courselayout'),
             'stagemodes' => self::encode_modes(array_keys(stage_modes::get_settings())),
             self::ADMINTOOLS => self::has_admin_tools() ? '1' : '0',
         ];
@@ -82,6 +77,21 @@ class additions_section implements draft_section {
      */
     public static function has_admin_tools(): bool {
         return get_config('local_kenda', self::ADMINTOOLS) !== '0';
+    }
+
+    /**
+     * Returns which features are on if the site has not decided it.
+     *
+     * @param array $site The section with the look of the site, which says what the preset is.
+     * @return bool[] By name.
+     */
+    public static function get_defaults(array $site): array {
+        try {
+            $config = $site['config'] ?? (new preset_manager())->get_by_shortname($site['preset'])->config;
+        } catch (\dml_missing_record_exception) {
+            $config = [];
+        }
+        return array_merge(features::DEFAULTS, array_intersect_key($config['features'] ?? [], features::DEFAULTS));
     }
 
     /**

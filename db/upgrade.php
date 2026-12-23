@@ -66,5 +66,35 @@ function xmldb_local_kenda_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122302, 'local', 'kenda');
     }
 
+    if ($oldversion < 2026122304) {
+        // Presets say which features of the theme are on.
+        (new \local_kenda\local\preset_manager())->sync_builtin();
+
+        // The draft and the versions have a switch for every feature, as the theme does now.
+        $names = ['quiz', 'assign', 'forum', 'reader', 'course', 'form'];
+        $first = ['home' => '1', 'weeklygoal' => '1', 'celebrate' => '1', 'simpleview' => '0'];
+        foreach ($DB->get_records('local_kenda_drafts', null, '', 'id, snapshotjson') as $record) {
+            $data = json_decode($record->snapshotjson, true);
+            if (!isset($data['additions']['studios'])) {
+                continue;
+            }
+            $additions = $data['additions'];
+            $studios = explode(',', $additions['studios']);
+            unset($additions['studios']);
+            foreach ($names as $name) {
+                $additions["studio_{$name}"] = in_array($name, $studios, true) ? '' : '0';
+            }
+            foreach ($first as $name => $default) {
+                if (($additions[$name] ?? null) === $default) {
+                    $additions[$name] = '';
+                }
+            }
+            $data['additions'] = $additions;
+            $DB->set_field('local_kenda_drafts', 'snapshotjson', json_encode($data), ['id' => $record->id]);
+        }
+
+        upgrade_plugin_savepoint(true, 2026122304, 'local', 'kenda');
+    }
+
     return true;
 }

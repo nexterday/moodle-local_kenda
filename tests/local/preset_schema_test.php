@@ -50,6 +50,7 @@ final class preset_schema_test extends \advanced_testcase {
         $this->assertSame(preset_schema::SPACES, $config['navigation']['spaces']);
         $this->assertSame('syllabus_hub', $config['course']['layout']);
         $this->assertSame(['calmtimer' => true], $config['exam']);
+        $this->assertSame(\theme_kenda\local\features::DEFAULTS, $config['features']);
 
         // The result is a valid preset itself.
         $this->assertSame($config, (new preset_schema())->normalise($config));
@@ -72,6 +73,7 @@ final class preset_schema_test extends \advanced_testcase {
                 'features' => ['peek' => false],
             ],
             'decks' => ['learning' => []],
+            'features' => ['simpleview' => true],
         ] + self::MINIMAL);
 
         $this->assertSame('Music school', $config['name']);
@@ -86,6 +88,8 @@ final class preset_schema_test extends \advanced_testcase {
         $this->assertFalse($config['navigation']['features']['peek']);
         $this->assertTrue($config['navigation']['features']['inbox']);
         $this->assertSame([], $config['decks']['learning']);
+        $this->assertTrue($config['features']['simpleview']);
+        $this->assertTrue($config['features']['home']);
     }
 
     /**
@@ -158,6 +162,7 @@ final class preset_schema_test extends \advanced_testcase {
             'space twice' => [
                 ['navigation' => ['spaces' => ['admin', 'admin']]], 'errorpresetduplicate', 'navigation.spaces',
             ],
+            'feature' => [['features' => ['notices' => 1]], 'errorpresettype', 'features.notices'],
             'switch' => [['exam' => ['calmtimer' => 'yes']], 'errorpresettype', 'exam.calmtimer'],
             'unknown switch' => [['course' => ['features' => ['a' => true]]], 'errorpresetkey', 'course.features.a'],
             'layout' => [['course' => ['layout' => 'tiles']], 'errorpresetchoice', 'course.layout'],

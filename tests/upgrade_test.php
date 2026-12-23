@@ -17,7 +17,9 @@
 namespace local_kenda;
 
 use local_kenda\local\preset_manager;
+use local_kenda\local\studio\version_manager;
 use PHPUnit\Framework\Attributes\CoversFunction;
+use theme_kenda\local\features;
 
 /**
  * Tests for the upgrade steps.
@@ -53,5 +55,37 @@ final class upgrade_test extends \advanced_testcase {
         );
         $this->assertSame([], $errors['local_kenda_nav_nodes'] ?? []);
         $this->assertSame([], $errors['local_kenda_assignments'] ?? []);
+    }
+
+    /**
+     * Versions from before every feature had a switch can still be published.
+     */
+    public function test_versions(): void {
+        global $CFG, $DB;
+
+        require_once("{$CFG->libdir}/upgradelib.php");
+        require_once("{$CFG->dirroot}/local/kenda/db/upgrade.php");
+        $this->resetAfterTest();
+        $manager = new version_manager();
+        $manager->change('Old', fn() => null);
+        [$version] = $manager->get_versions();
+        $data = $version->data;
+        $names = array_keys(features::DEFAULTS);
+        $data['additions'] = array_diff_key($data['additions'], array_flip($names)) + [
+            'home' => '1', 'weeklygoal' => '0', 'celebrate' => '1', 'simpleview' => '1',
+            'studios' => 'quiz,assign,reader,course,form',
+        ];
+        $DB->set_field('local_kenda_drafts', 'snapshotjson', json_encode($data), ['id' => $version->id]);
+        set_config('version', 2026122303, 'local_kenda');
+
+        $this->assertTrue(xmldb_local_kenda_upgrade(2026122303));
+        $manager->restore($version->id);
+        $enabled = array_combine($names, array_map(features::is_enabled(...), $names));
+        $this->assertSame(
+            ['weeklygoal' => false, 'simpleview' => true, 'studio_forum' => false],
+            array_diff_assoc($enabled, features::DEFAULTS),
+        );
+        $this->assertSame('', features::get_choice('home'));
+        $this->assertArrayNotHasKey('studios', $manager->get_versions()[0]->data['additions']);
     }
 }

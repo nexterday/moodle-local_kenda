@@ -18,6 +18,7 @@ namespace local_kenda\local;
 
 use context_system;
 use local_kenda\local\studio\preview;
+use theme_kenda\local\features;
 
 /**
  * What the dashboard shows in each space, as the Studio or the preset of the site says.
@@ -71,6 +72,6 @@ class decks {
      * @return bool
      */
     public static function has_overview(string $space, ?preset $preset = null): bool {
-        return get_config('theme_kenda', 'home') !== '0' && self::get_cards($space, $preset);
+        return features::is_enabled('home') && self::get_cards($space, $preset);
     }
 }

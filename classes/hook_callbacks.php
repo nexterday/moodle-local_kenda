@@ -29,6 +29,7 @@ use theme_kenda\hook\build_exam;
 use theme_kenda\hook\build_home;
 use theme_kenda\hook\build_logo;
 use theme_kenda\hook\build_shell;
+use theme_kenda\hook\feature_defaults;
 use theme_kenda\hook\site_tokens;
 use theme_kenda\local\exam_config;
 
@@ -49,6 +50,18 @@ class hook_callbacks {
     public static function site_tokens(site_tokens $hook): void {
         if (self::is_ready()) {
             $hook->set_tokens((new preset_manager())->get_site_preset()->get_tokens());
+        }
+    }
+
+    /**
+     * Tells the theme which of its features the preset of the site has. What the site decided itself counts more.
+     *
+     * @param feature_defaults $hook The hook.
+     */
+    public static function feature_defaults(feature_defaults $hook): void {
+        if (self::is_ready()) {
+            // Presets that were saved with an earlier version do not have any.
+            $hook->set_defaults((new preset_manager())->get_site_preset()->config['features'] ?? []);
         }
     }
 

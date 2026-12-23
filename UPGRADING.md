@@ -2,6 +2,12 @@
 
 Notes for administrators and developers. Changes for users are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.11.0
+
+- Needs version 0.14.0 of the Kenda theme. Upgrade both together.
+- The draft and the versions of the Studio are changed to the new switches, so that you can still publish them and go back.
+- Files of presets without `features` still load, with the features as in the theme.
+
 ## 0.10.1
 
 - Roles and web service accounts that change the preset of the site need `local/kenda:publish` in the system. Managers have it unless you

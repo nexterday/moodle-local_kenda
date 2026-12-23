@@ -18,7 +18,7 @@ namespace local_kenda\form;
 
 use local_kenda\local\studio\additions_section;
 use theme_kenda\local\course_layout;
-use theme_kenda\local\studios;
+use theme_kenda\local\features;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -34,15 +34,22 @@ require_once($CFG->libdir . '/formslib.php');
  */
 class additions_form extends \moodleform {
     /**
-     * Adds the fields.
+     * Adds the fields. The custom data has "defaults", which features the preset has, see additions_section::get_defaults().
      */
     protected function definition() {
         global $DB;
 
         $mform = $this->_form;
-        foreach (array_keys(additions_section::SWITCHES) as $name) {
-            $this->add_switch($name, get_string($name, 'theme_kenda'), get_string("{$name}_desc", 'theme_kenda'));
+        foreach (features::GROUPS as $group => $names) {
+            $mform->addElement('header', "header_{$group}", get_string("features_{$group}", 'theme_kenda'));
+            $mform->setExpanded("header_{$group}");
+            foreach ($names as $name) {
+                $this->add_switch($name, get_string($name, 'theme_kenda'), get_string("{$name}_desc", 'theme_kenda'));
+            }
         }
+
+        $mform->addElement('header', 'header_more', get_string('more'));
+        $mform->setExpanded('header_more');
         $this->add_switch(
             additions_section::ADMINTOOLS,
             get_string('admintools', 'local_kenda'),
@@ -50,13 +57,6 @@ class additions_form extends \moodleform {
         );
         $layouts = ['' => get_string('courselayoutdefault', 'theme_kenda')] + course_layout::get_names();
         $mform->addElement('select', 'courselayout', get_string('courselayout', 'theme_kenda'), $layouts);
-
-        $mform->addElement('header', 'header_studios', get_string('studios', 'theme_kenda'));
-        $mform->setExpanded('header_studios');
-        foreach (studios::ALL as $studio) {
-            [$name, $description] = array_pad(explode(':', get_string("studio_{$studio}", 'theme_kenda'), 2), 2, '');
-            $this->add_switch("studio_{$studio}", $name, ucfirst(trim($description)));
-        }
 
         $mform->addElement('header', 'header_stage', get_string('stage', 'theme_kenda'));
         $mform->setExpanded('header_stage');
@@ -82,9 +82,8 @@ class additions_form extends \moodleform {
      * @param string $hash Hash of the draft.
      */
     public function set_additions(array $data, string $hash): void {
-        $enabled = explode(',', $data['studios']);
-        foreach (studios::ALL as $studio) {
-            $data["studio_{$studio}"] = (int) in_array($studio, $enabled, true);
+        foreach ($this->_customdata['defaults'] as $name => $default) {
+            $data[$name] = $data[$name] === '' ? (int) $default : $data[$name];
         }
         $data['modules'] = array_keys((array) json_decode($data['stagemodes'], true));
         $this->set_data(['hash' => $hash] + $data);
@@ -104,10 +103,14 @@ class additions_form extends \moodleform {
             return null;
         }
         $values = ['courselayout' => $data->courselayout];
-        foreach ([...array_keys(additions_section::SWITCHES), additions_section::ADMINTOOLS] as $name) {
-            $values[$name] = $data->$name ? '1' : '0';
+        $values[additions_section::ADMINTOOLS] = $data->{additions_section::ADMINTOOLS} ? '1' : '0';
+        foreach ($this->_customdata['defaults'] as $name => $default) {
+            $before = $old[$name] === '' ? $default : $old[$name] === '1';
+            // Without a change, it stays a decision of the site, or keeps following the preset.
+            $enabled = (bool) $data->$name;
+            $values[$name] = $enabled === $before
+                ? $old[$name] : features::encode($name, $enabled, $this->_customdata['defaults']);
         }
-        $values['studios'] = implode(',', array_filter(studios::ALL, fn(string $studio) => $data->{"studio_{$studio}"}));
 
         // Activities that are switched off on the site are not in the form, so they stay as they are.
         $visible = $DB->get_fieldset_select('modules', 'name', 'visible = 1');

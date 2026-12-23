@@ -119,6 +119,7 @@ Feature: Change the look of the site in a draft
     And I press "Publish"
     And I am on the "local_kenda > Additions" page
     And I set the field "Help in the site administration" to "0"
+    And I set the field "See it as a student" to "0"
     And I press "Save as a draft"
     And I press "Publish"
     And I am on the "local_kenda > Administration" page
@@ -129,6 +130,9 @@ Feature: Change the look of the site in a draft
     And I click on "Teaching" "button" in the ".kenda-rail" "css_element"
     And I should see "Your courses" in the "[data-card=coursehealth]" "css_element"
     And I should not see "People to check on"
+    And I am on "First aid" course homepage
+    And "Check this course" "link" should exist
+    And "See it as a student" "button" should not exist
 
   @javascript @accessibility
   Scenario: A category has its own colours and layout

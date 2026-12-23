@@ -16,6 +16,7 @@
 
 namespace local_kenda\local;
 
+use theme_kenda\local\features;
 use theme_kenda\local\tokens;
 
 /**
@@ -118,7 +119,8 @@ final class preset_schema {
             throw new preset_exception('errorpresetschema');
         }
         $this->reader->check_keys($data, [
-            'schema', 'shortname', 'name', 'industry', 'terminology', 'tokens', 'navigation', 'course', 'decks', 'stage', 'exam',
+            'schema', 'shortname', 'name', 'industry', 'terminology', 'tokens', 'navigation', 'course', 'decks',
+            'features', 'stage', 'exam',
         ]);
         // Presets from earlier versions can have these. They have no effect any more.
         unset($data['stage']);
@@ -138,6 +140,7 @@ final class preset_schema {
             ),
             'course' => $this->course($this->reader->section($data, 'course', ['layout', 'features'])),
             'decks' => $this->decks($this->reader->section($data, 'decks', self::SPACES)),
+            'features' => $this->reader->flags($data, 'features', '', features::DEFAULTS),
             'exam' => $this->reader->flags($data, 'exam', '', self::EXAM_FEATURES),
         ];
     }

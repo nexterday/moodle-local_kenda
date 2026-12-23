@@ -21,12 +21,14 @@ use local_kenda\form\look_form;
 use local_kenda\form\start_form;
 use local_kenda\local\preset_manager;
 use local_kenda\local\start_rules;
+use local_kenda\local\studio\additions_section;
 use local_kenda\local\studio\version_manager;
 use local_kenda\output\look_sample;
 use local_kenda\output\studio_page;
 use local_kenda\output\studio_tabs;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use theme_kenda\local\features;
 
 /**
  * Tests for the pages of the Studio.
@@ -42,6 +44,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(look_form::class)]
 #[CoversClass(start_form::class)]
 #[CoversClass(additions_form::class)]
+#[CoversClass(additions_section::class)]
 #[CoversClass(start_rules::class)]
 final class studio_page_test extends \advanced_testcase {
     #[\Override]
@@ -199,20 +202,49 @@ final class studio_page_test extends \advanced_testcase {
         global $DB;
 
         $DB->set_field('modules', 'visible', 0, ['name' => 'wiki']);
+        // This preset has Simple view for everybody, and no weekly goal.
+        $defaults = ['simpleview' => true, 'weeklygoal' => false] + features::DEFAULTS;
+        $names = array_keys($defaults);
+        $old = ['home' => '1', 'notices' => '0', 'stagemodes' => '{"wiki":"off","book":"off"}'] + array_fill_keys($names, '');
         additions_form::mock_submit([
-            'home' => 1, 'weeklygoal' => 0, 'celebrate' => 1, 'simpleview' => 0, 'admintools' => 1, 'courselayout' => 'plain',
-            'studio_quiz' => 1, 'studio_assign' => 0, 'studio_forum' => 1, 'studio_reader' => 0, 'studio_course' => 0,
-            'studio_form' => 0, 'modules' => ['page'], 'hash' => '',
-        ]);
-        $data = (new additions_form())->get_additions(['stagemodes' => '{"wiki":"off","book":"off"}']);
-        $this->assertEquals([
-            'home' => '1', 'weeklygoal' => '0', 'celebrate' => '1', 'simpleview' => '0', 'admintools' => '1',
-            'courselayout' => 'plain', 'studios' => 'quiz,forum', 'stagemodes' => '{"page":"off","wiki":"off"}',
-        ], $data);
+            'weeklygoal' => 0, 'simpleview' => 0, 'studio_assign' => 0, 'notices' => 1, 'admintools' => 1,
+            'courselayout' => 'plain', 'modules' => ['page'], 'hash' => '',
+        ] + array_fill_keys($names, 1));
+        $data = (new additions_form(null, ['defaults' => $defaults]))->get_additions($old);
+        // What nobody touched stays as it was, and what is as in the preset again follows it.
+        $changed = ['home' => '1', 'simpleview' => '0', 'studio_assign' => '0'];
+        $this->assertEquals($changed + [
+            'admintools' => '1', 'courselayout' => 'plain', 'stagemodes' => '{"page":"off","wiki":"off"}',
+        ] + array_fill_keys($names, ''), $data);
 
         additions_form::mock_submit([]);
-        $form = new additions_form();
+        $form = new additions_form(null, ['defaults' => $defaults]);
         $form->set_additions($data, 'abc');
-        $this->assertStringContainsString('value="abc"', $form->render());
+        $html = $form->render();
+        $this->assertStringContainsString('value="abc"', $html);
+        $this->assertMatchesRegularExpression('/<input[^>]*name="celebrate"[^>]*\bchecked/', $html);
+        $this->assertDoesNotMatchRegularExpression('/<input[^>]*name="weeklygoal"[^>]*\bchecked/', $html);
+    }
+
+    /**
+     * The features follow the preset of the site, or the one in the draft, until the site decides something else.
+     */
+    public function test_features_of_preset(): void {
+        $manager = new preset_manager();
+        $config = json_encode([
+            'schema' => 1, 'shortname' => 'quiet', 'name' => 'Quiet', 'features' => ['celebrate' => false, 'simpleview' => true],
+        ]);
+        $preset = $manager->import($config);
+        $this->assertTrue(features::is_enabled('celebrate'));
+        $this->assertFalse(additions_section::get_defaults(['preset' => 'quiet', 'config' => null])['celebrate']);
+        $this->assertSame(features::DEFAULTS, additions_section::get_defaults(['preset' => 'gone', 'config' => null]));
+
+        $manager->assign($preset);
+        $this->assertFalse(features::is_enabled('celebrate'));
+        $this->assertTrue(features::is_enabled('simpleview'));
+        $this->assertTrue(features::is_enabled('home'));
+
+        set_config('celebrate', '1', 'theme_kenda');
+        $this->assertTrue(features::is_enabled('celebrate'));
     }
 }
