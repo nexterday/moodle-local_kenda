@@ -22,6 +22,7 @@ use local_kenda\local\decks;
 use local_kenda\local\preset_manager;
 use local_kenda\local\studio\version_manager;
 use local_kenda\local\site_health;
+use local_kenda\local\teaching_courses;
 use local_kenda\output\admin_overview;
 use local_kenda\output\grading_page;
 use local_kenda\output\teaching_overview;
@@ -42,6 +43,7 @@ use theme_kenda\hook\build_home;
 #[CoversClass(admin_overview::class)]
 #[CoversClass(grading_page::class)]
 #[CoversClass(site_health::class)]
+#[CoversClass(teaching_courses::class)]
 #[CoversClass(decks::class)]
 #[CoversClass(hook_callbacks::class)]
 #[CoversFunction('local_kenda_output_fragment_overview')]
@@ -53,6 +55,25 @@ final class overview_test extends \advanced_testcase {
         parent::setUp();
         require_once("{$CFG->dirroot}/local/kenda/lib.php");
         $this->resetAfterTest();
+    }
+
+    /**
+     * Without the permission in a course, nothing of this course is in the overview.
+     */
+    public function test_permission(): void {
+        global $DB;
+
+        $generator = $this->getDataGenerator();
+        [$first, $second] = [$generator->create_course(), $generator->create_course()];
+        $teacher = $generator->create_and_enrol($first, 'editingteacher');
+        $generator->enrol_user($teacher->id, $second->id, 'editingteacher');
+        $this->setUser($teacher);
+        $this->assertEqualsCanonicalizing([$first->id, $second->id], array_keys(teaching_courses::get()));
+
+        $roleid = $DB->get_field('role', 'id', ['shortname' => 'editingteacher']);
+        $context = \context_course::instance($second->id);
+        assign_capability('local/kenda:viewtelemetry', CAP_PROHIBIT, $roleid, $context->id, true);
+        $this->assertEquals([$first->id], array_keys(teaching_courses::get()));
     }
 
     /**

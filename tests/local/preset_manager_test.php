@@ -219,7 +219,7 @@ final class preset_manager_test extends \advanced_testcase {
         $this->assertSame('music_2', $second->get_shortname());
         $this->assertSame('music_3', $third->get_shortname());
         $this->assertSame('medical_2', $builtin->get_shortname());
-        $this->assertCount(8, $manager->get_all());
+        $this->assertCount(10, $manager->get_all());
         $this->assertSame('university', $manager->get_site_preset()->get_shortname());
         $this->assertSame('Medicine and labs', $manager->get_by_shortname('medical')->get_name());
 
@@ -289,7 +289,7 @@ final class preset_manager_test extends \advanced_testcase {
         $sink = $this->redirectEvents();
         $manager->delete($preset);
         $events = $sink->get_events();
-        $this->assertCount(4, $manager->get_all());
+        $this->assertCount(6, $manager->get_all());
         $this->assertCount(1, $events);
         $this->assertInstanceOf(preset_deleted::class, $events[0]);
         $this->assertStringContainsString((string) $preset->id, $events[0]->get_description());
@@ -320,6 +320,6 @@ final class preset_manager_test extends \advanced_testcase {
         $this->assertEquals($custom, $manager->get_by_shortname('music'));
         $this->assertSame($enterprise->id, $manager->get_by_shortname('enterprise_2')->id);
         $this->assertTrue($manager->get_by_shortname('enterprise')->builtin);
-        $this->assertCount(6, $manager->get_all());
+        $this->assertCount(8, $manager->get_all());
     }
 }

@@ -34,11 +34,13 @@ const SELECTORS = {
     fromLogo: '[data-action="local-kenda-logo-colour"]',
     undo: '[data-action="local-kenda-undo"]',
     image: '.filemanager img.realpreview',
+    hasFiles: '.filemanager:not(.fm-nofiles), .filemanager.fm-updating',
 };
 
 const FIELDS = ['preset', 'primary', 'accent', 'radius', 'font', 'layout'];
 const COLOURS = ['primary', 'accent'];
 const TEXT_CONTRAST = 4.5;
+const LOGO_WAIT = 3000;
 
 /**
  * Returns the parts of a colour.
@@ -254,10 +256,29 @@ class LookForm {
     }
 
     /**
+     * Returns the logo that is in the form. Moodle shows an icon first, and the picture of a new file a moment later.
+     *
+     * @returns {Promise<HTMLImageElement|null>}
+     */
+    async getLogo() {
+        const end = Date.now() + LOGO_WAIT;
+        while (this.form.querySelector(SELECTORS.hasFiles) && !this.form.querySelector(SELECTORS.image) && Date.now() < end) {
+            await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        return this.form.querySelector(SELECTORS.image);
+    }
+
+    /**
      * Uses the strongest colour of the logo as the brand colour.
      */
-    useLogoColour() {
-        const image = this.form.querySelector(SELECTORS.image);
+    async useLogoColour() {
+        const pending = new Pending('local_kenda/studio:logo');
+        const image = await this.getLogo();
+        try {
+            await image?.decode();
+        } catch {
+            // A broken picture has no colour, which is said below.
+        }
         const colour = image ? findColour(image) : null;
         if (colour) {
             this.getField('primary').value = colour;
@@ -265,6 +286,7 @@ class LookForm {
         } else {
             this.say('colournone');
         }
+        pending.resolve();
     }
 
     /**

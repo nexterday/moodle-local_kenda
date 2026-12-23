@@ -291,7 +291,7 @@ final class studio_page_test extends \advanced_testcase {
         ] + array_fill_keys($names, 1));
         $data = (new additions_form(null, ['defaults' => $defaults]))->get_additions($old);
         // What nobody touched stays as it was, and what is as in the preset again follows it.
-        $changed = ['home' => '1', 'simpleview' => '0', 'studio_assign' => '0'];
+        $changed = ['home' => '1', 'simpleview' => '0', 'studio_assign' => '0', 'pictures' => '1'];
         $this->assertEquals($changed + [
             'admintools' => '1', 'courselayout' => 'plain', 'stagemodes' => '{"page":"off","wiki":"off"}',
         ] + array_fill_keys($names, ''), $data);

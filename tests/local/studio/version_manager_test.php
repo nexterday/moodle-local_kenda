@@ -74,12 +74,13 @@ final class version_manager_test extends \advanced_testcase {
     }
 
     /**
-     * Creates a logo.
+     * Creates a logo that is a day old.
      *
      * @param string $content Content of the file.
+     * @param string[] $used Logos that are in use.
      * @return string The logo.
      */
-    private function create_logo(string $content): string {
+    private function create_logo(string $content, array $used = []): string {
         global $USER;
 
         $draftid = file_get_unused_draft_itemid();
@@ -93,10 +94,10 @@ final class version_manager_test extends \advanced_testcase {
         ], $content);
         $logo = logo_store::save($draftid, '');
         // A logo that was just uploaded is never deleted.
-        logo_store::delete_unused([]);
+        logo_store::delete_unused($used);
         $file = logo_store::get_file($logo);
         $this->assertNotNull($file);
-        $file->set_timecreated(time() - DAYSECS);
+        $file->set_timemodified(time() - DAYSECS);
         return $logo;
     }
 
@@ -255,7 +256,7 @@ final class version_manager_test extends \advanced_testcase {
         $manager->publish();
         $this->assertStringContainsString('/local_kenda/logo/', logo_store::get_url($old)->out(false));
 
-        $new = $this->create_logo('new');
+        $new = $this->create_logo('new', [$old]);
         $this->change_look(['logo' => $new]);
         $manager->publish();
         $this->assertNotNull(logo_store::get_file($old));
@@ -267,7 +268,7 @@ final class version_manager_test extends \advanced_testcase {
         $this->assertNull(logo_store::get_file($old));
         $this->assertNotNull(logo_store::get_file($new));
 
-        $unused = $this->create_logo('unused');
+        $unused = $this->create_logo('unused', [$new]);
         $this->change_look(['logo' => $unused]);
         $manager->discard_draft();
         $this->assertNull(logo_store::get_file($unused));

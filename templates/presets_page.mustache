@@ -84,16 +84,16 @@
         </div>
     {{/settingswin}}
 
-    <ul class="list-unstyled row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+    <ul class="list-unstyled row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
         {{#presets}}
             <li class="col">
-                <div class="card h-100{{#current}} border-primary{{/current}}" data-preset="{{id}}">
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex gap-2 mb-3" aria-hidden="true">
-                            <span class="border rounded p-3" style="background-color: {{primary}}"></span>
-                            <span class="border rounded p-3" style="background-color: {{accent}}"></span>
+                <div class="h-100 d-flex flex-column local-kenda-preset{{#current}} local-kenda-preset-current{{/current}}" data-preset="{{id}}">
+                    <div class="d-flex flex-column flex-grow-1">
+                        <div class="local-kenda-preset-colours" aria-hidden="true">
+                            <span style="background-color: {{primary}}"></span>
+                            <span style="background-color: {{accent}}"></span>
                         </div>
-                        <h3 class="h5 card-title">{{{name}}}</h3>
+                        <h3 class="h5">{{{name}}}</h3>
                         {{#industry}}<p class="mb-1">{{{industry}}}</p>{{/industry}}
                         <p class="text-body-secondary">{{#str}}cornerspixels, local_kenda, {{radius}}{{/str}}</p>
                         {{#switches}}<p class="small">{{.}}</p>{{/switches}}

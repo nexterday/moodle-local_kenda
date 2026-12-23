@@ -83,7 +83,7 @@ class logo_store {
         file_save_draft_area_files($draftid, self::get_context_id(), 'local_kenda', self::AREA, $itemid, self::OPTIONS);
         $logo = "{$itemid}/{$file->get_filename()}";
         // The copy would have the time of the upload.
-        self::get_file($logo)?->set_timecreated(di::get(clock::class)->time());
+        self::get_file($logo)?->set_timemodified(di::get(clock::class)->time());
         return $logo;
     }
 
@@ -144,7 +144,7 @@ class logo_store {
         $before = di::get(clock::class)->time() - self::GRACE;
         $keep = array_flip(array_map('intval', array_filter($used)));
         foreach (get_file_storage()->get_area_files(self::get_context_id(), 'local_kenda', self::AREA) as $file) {
-            if (!isset($keep[(int) $file->get_itemid()]) && $file->get_timecreated() < $before) {
+            if (!isset($keep[(int) $file->get_itemid()]) && $file->get_timemodified() < $before) {
                 $file->delete();
             }
         }

@@ -273,7 +273,7 @@ final class presets_page_test extends \advanced_testcase {
      * Only a preset that switches Simple view on has a warning, with the number of people.
      */
     public function test_simple_view_warning(): void {
-        global $OUTPUT;
+        global $PAGE;
 
         $this->resetAfterTest();
         $this->setAdminUser();
@@ -283,10 +283,11 @@ final class presets_page_test extends \advanced_testcase {
             $generator->enrol_user($generator->create_user($record)->id, $course->id);
         }
         $manager = new preset_manager();
-        $get = function () use ($manager, $OUTPUT): array {
+        $output = $PAGE->get_renderer('core');
+        $get = function () use ($manager, $output): array {
             $forms = [new category_form(null, ['presets' => $manager->get_all()]), new import_form()];
             $page = new presets_page($manager, new moodle_url('/local/kenda/presets.php'), ...$forms);
-            return array_filter(array_column($page->export_for_template($OUTPUT)['presets'], 'warning', 'name'));
+            return array_filter(array_column($page->export_for_template($output)['presets'], 'warning', 'name'));
         };
         $warnings = $get();
         $this->assertSame(['Kids'], array_keys($warnings));

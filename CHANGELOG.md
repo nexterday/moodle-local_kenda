@@ -2,6 +2,8 @@
 
 ## 0.13.0
 
+- **Take the colour of the logo** waits until a new logo has loaded.
+- Presets show their two colours as a strip, without a box around them.
 - **Warnings beside choices**: what changes at once without a draft, that a hidden link is not locked, who sees the overview for teaching,
   and how many people get Simple view. Each says "Note", "Warning" or "Danger" in words.
 - Publishing a draft, using a preset on the site and removing the look of a category ask first.

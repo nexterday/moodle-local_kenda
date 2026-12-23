@@ -3,7 +3,7 @@
 The companion plugin of the [Kenda theme](https://github.com/Nexterday/moodle-theme_kenda) for Moodle. A hobby project,
 inspired by watching a little kid navigate a Moodle LMS.
 
-**Status:** development version 0.12.0, not ready for production.
+**Status:** development version 0.13.0, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
@@ -31,6 +31,12 @@ inspired by watching a little kid navigate a Moodle LMS.
 - **Import and export.** Move a preset to another site as a JSON file. Files are checked before anything is saved.
 - **Nothing from outside.** No external fonts, scripts or services.
 
+![Overview for teaching, with work to grade and people to check on](docs/screenshots/overview.png)
+
+![Studio with a draft and a sample of the look](docs/screenshots/studio.png)
+
+The pictures show a made-up school with made-up people.
+
 In this version, the theme shows the colours, corners and navigation of a preset and its name for "My courses", and starts
 courses with its layout. The preset also chooses the cards of the dashboard, unless the Studio does.
 The other words are stored, but not used yet.
@@ -40,6 +46,19 @@ The other words are stored, but not used yet.
 - Moodle 5.0 to 5.3
 - PHP 8.2 or later, as required by your Moodle version
 - The Kenda theme (`theme_kenda`)
+
+## Tested with
+
+On 23 December 2026, with automatic tests. "Not tested" does not mean that it fails, only that nobody has tried.
+
+| | Tested | Not tested |
+| --- | --- | --- |
+| Moodle | 5.0.12 and 5.3.2 | 5.1, 5.2 |
+| PHP | 8.3 | 8.2, 8.4 |
+| Database | MariaDB 11.4 | MySQL, PostgreSQL |
+| Browser | Firefox 162 with Moodle 5.3, Chromium 156 with Moodle 5.0, both on Linux | Safari, Edge, Chrome on Windows and macOS |
+| Device | Windows of the size of a computer and of a phone | Real phones and tablets, the Moodle app |
+| Size | Small test courses | Sites with thousands of courses or people |
 
 ## Installation
 
