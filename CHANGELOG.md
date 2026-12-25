@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1 (2026-12-25)
+
+- In the list of work to grade, the time that something has waited stays on one line beside long names.
+
 ## 0.14.0
 
 - The word of a preset for a teacher now shows: it marks what teachers write in a forum. With the preset **University**, the
