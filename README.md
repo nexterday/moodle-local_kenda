@@ -11,7 +11,7 @@ inspired by watching a little kid navigate a Moodle LMS.
 > - **[Your teachers](https://github.com/nexterday/moodle-block_kenda_instructor)** (`block_kenda_instructor`): a block with the teachers, their office hours and a button to write to them
 > - **[Quick links](https://github.com/nexterday/moodle-block_kenda_vault)** (`block_kenda_vault`): a block with links and icons
 
-**Status:** development version 0.14.0, not ready for production.
+**Status:** development version 0.14.1, not ready for production.
 
 ![Page with the presets](docs/screenshots/presets.png)
 
