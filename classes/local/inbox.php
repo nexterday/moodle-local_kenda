@@ -221,10 +221,20 @@ class inbox {
         return array_map(fn(stdClass $record) => new inbox_item(
             inbox_item::NEWS,
             (int) $record->id,
-            s(trim(strip_tags((string) $record->subject))) ?: get_string('notification', 'message'),
+            $this->get_subject($record) ?: get_string('notification', 'message'),
             userdate($record->timecreated, get_string('strftimedatetimeshort', 'langconfig')),
             new moodle_url('/message/output/popup/mark_notification_read.php', ['notificationid' => $record->id]),
             (int) $record->timecreated,
         ), array_values($unread));
+    }
+
+    /**
+     * Returns the subject of a notification. Moodle stores some of them with entities, such as "A &amp; B".
+     *
+     * @param stdClass $record
+     * @return string Escaped once.
+     */
+    private function get_subject(stdClass $record): string {
+        return s(trim(html_entity_decode(strip_tags((string) $record->subject), ENT_QUOTES | ENT_HTML5)));
     }
 }
