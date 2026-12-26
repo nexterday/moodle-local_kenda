@@ -119,6 +119,7 @@ final class inbox_test extends \advanced_testcase {
         $this->create_assignment('Far away', 60 * DAYSECS);
         $this->setAdminUser();
         $this->notify($student, 'News <b>& more</b>');
+        $this->notify($student, 'Site A &amp; B, x &lt; 5');
 
         $this->setUser($student);
         $data = $this->export();
@@ -129,7 +130,11 @@ final class inbox_test extends \advanced_testcase {
         $this->assertStringContainsString('Soon', $data['sections']['soon'][0]['title']);
         $this->assertStringContainsString('Cells &amp; more', $data['sections']['soon'][0]['detail']);
         $this->assertStringContainsString('Later', $data['sections']['later'][0]['title']);
-        $this->assertSame('News &amp; more', $data['sections']['news'][0]['title']);
+        // Moodle stores some subjects with entities.
+        $this->assertEqualsCanonicalizing(
+            ['News &amp; more', 'Site A &amp; B, x &lt; 5'],
+            array_column($data['sections']['news'], 'title'),
+        );
         $this->assertSame([false, true], [$data['sections']['soon'][0]['candone'], $data['sections']['news'][0]['candone']]);
 
         $this->setUser($this->getDataGenerator()->create_user());

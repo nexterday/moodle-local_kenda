@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.2
+
+- The inbox shows notifications with an ampersand in the subject as they are, for example the one about a new sign-in on a site called
+  "A & B". It showed "A &amp;amp; B".
+
 ## 0.14.1 (2026-12-25)
 
 - In the list of work to grade, the time that something has waited stays on one line beside long names.
