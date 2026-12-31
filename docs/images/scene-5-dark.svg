@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps on a line from Monday to Friday. On Monday, a task that is due on Friday is in the inbox. Lena puts it off for a week, which is after the due date. It comes back on Thursday, a day before it is due.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="98" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 Monday</text>
+<rect x="20" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="42" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Mon</text>
+<rect x="31" y="123" width="22" height="20" fill="#5eead4"/>
+<rect x="70" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="92" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Tue</text>
+<rect x="120" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="142" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Wed</text>
+<rect x="170" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="192" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Thu</text>
+<rect x="220" y="112" width="44" height="42" rx="3" fill="none" stroke="#ff9b8f" stroke-width="2.2"/>
+<text x="242" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Fri</text>
+<text x="242" y="138" font-size="14" font-weight="700" fill="#ff9b8f" text-anchor="middle" xml:space="preserve">due</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">A task is in the inbox.</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">It is due on Friday.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="140" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 put it off</text>
+<rect x="326" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="348" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Mon</text>
+<rect x="337" y="123" width="22" height="20" fill="none" stroke="#6e7681" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="376" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="398" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Tue</text>
+<rect x="426" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="448" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Wed</text>
+<rect x="476" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="498" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Thu</text>
+<rect x="526" y="112" width="44" height="42" rx="3" fill="none" stroke="#ff9b8f" stroke-width="2.2"/>
+<text x="548" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Fri</text>
+<text x="548" y="138" font-size="14" font-weight="700" fill="#ff9b8f" text-anchor="middle" xml:space="preserve">due</text>
+<path d="M348 104V84H562" fill="none" stroke="#9198a1" stroke-width="2.4" stroke-dasharray="7 5"/>
+<path d="M572 84l-12-7v14z" fill="#9198a1"/>
+<text x="360" y="74" font-size="14" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">in a week</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Lena chooses &quot;In a week&quot;.</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">That would be too late.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="119" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 Thursday</text>
+<rect x="632" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="654" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Mon</text>
+<rect x="643" y="123" width="22" height="20" fill="none" stroke="#6e7681" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="682" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="704" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Tue</text>
+<rect x="732" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="754" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Wed</text>
+<rect x="782" y="112" width="44" height="42" rx="3" fill="none" stroke="#6e7681" stroke-width="2.2"/>
+<text x="804" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Thu</text>
+<rect x="793" y="123" width="22" height="20" fill="#5eead4"/>
+<rect x="832" y="112" width="44" height="42" rx="3" fill="none" stroke="#ff9b8f" stroke-width="2.2"/>
+<text x="854" y="175" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">Fri</text>
+<text x="854" y="138" font-size="14" font-weight="700" fill="#ff9b8f" text-anchor="middle" xml:space="preserve">due</text>
+<path d="M654 104V84H804V97" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-dasharray="7 5"/>
+<path d="M804 108l-7-12h14z" fill="#5eead4"/>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">It comes back a day</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">before it is due.</text>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 254" role="img" aria-labelledby="t">
+<title id="t">The faculties Medicine, Law and Arts. With the theme alone, all three have the same look. With the engine, Medicine has a look of its own, and the site gets three new pages: Studio, To grade and Inbox.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="436" height="232" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="129" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">theme alone</text>
+<rect x="20" y="50" width="124" height="74" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/><rect x="27" y="57" width="110" height="12" rx="0" fill="#6e7681"/>
+<text x="82.0" y="97" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">same look</text>
+<text x="82.0" y="146" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Medicine</text>
+<rect x="158" y="50" width="124" height="74" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/><rect x="165" y="57" width="110" height="12" rx="0" fill="#6e7681"/>
+<text x="220.0" y="97" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">same look</text>
+<text x="220.0" y="146" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Law</text>
+<rect x="296" y="50" width="124" height="74" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/><rect x="303" y="57" width="110" height="12" rx="0" fill="#6e7681"/>
+<text x="358.0" y="97" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">same look</text>
+<text x="358.0" y="146" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Arts</text>
+<text x="24" y="224" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The whole site has one look.</text>
+<rect x="462" y="16" width="436" height="232" fill="none" stroke="#5eead4" stroke-width="1.6"/>
+<rect x="476" y="4" width="170" height="24" fill="#0d1117"/>
+<text x="484" y="22" font-size="17" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">with the engine</text>
+<rect x="480" y="50" width="124" height="74" rx="9" fill="none" stroke="#5eead4" stroke-width="2.4"/><rect x="487" y="57" width="110" height="12" rx="5" fill="#5eead4"/>
+<text x="542.0" y="97" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">own look</text>
+<text x="542.0" y="146" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Medicine</text>
+<rect x="618" y="50" width="124" height="74" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/><rect x="625" y="57" width="110" height="12" rx="0" fill="#6e7681"/>
+<text x="680.0" y="97" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">same look</text>
+<text x="680.0" y="146" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Law</text>
+<rect x="756" y="50" width="124" height="74" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/><rect x="763" y="57" width="110" height="12" rx="0" fill="#6e7681"/>
+<text x="818.0" y="97" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">same look</text>
+<text x="818.0" y="146" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Arts</text>
+<text x="542" y="180" font-size="15" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">+ Studio</text>
+<text x="680" y="180" font-size="15" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">+ To grade</text>
+<text x="818" y="180" font-size="15" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">+ Inbox</text>
+<text x="484" y="224" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">A faculty can differ. New pages help.</text>
+</g>
+</svg>

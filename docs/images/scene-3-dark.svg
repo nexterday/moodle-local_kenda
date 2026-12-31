@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps with a tree of categories: the site, Medicine with Nursing below it, and Law. At first all have the same look. The manager of Medicine picks colours and a logo. Nursing below it follows, and Law stays as it was.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="201" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 one look for all</text>
+<path d="M36 82V166M36 104H58M36 166H58M68 114V135H90" fill="none" stroke="#6e7681" stroke-width="2"/>
+<rect x="26" y="62" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="58" y="77" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Site</text>
+<rect x="58" y="94" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="90" y="109" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Medicine</text>
+<rect x="90" y="125" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="122" y="140" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Nursing</text>
+<rect x="58" y="156" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="90" y="171" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Law</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Every category follows</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">the site.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="201" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 Medicine decides</text>
+<path d="M342 82V166M342 104H364M342 166H364M374 114V135H396" fill="none" stroke="#6e7681" stroke-width="2"/>
+<rect x="332" y="62" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="364" y="77" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Site</text>
+<rect x="364" y="94" width="20" height="20" rx="7" fill="#5eead4" stroke="#5eead4" stroke-width="2.4"/>
+<text x="396" y="109" font-size="15" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">Medicine</text>
+<rect x="396" y="125" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="428" y="140" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Nursing</text>
+<rect x="364" y="156" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="396" y="171" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Law</text>
+<text x="572" y="109" font-size="14" font-weight="400" fill="#5eead4" text-anchor="end" xml:space="preserve">own look</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Its manager picks colours,</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">a logo and a layout.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="191" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 it counts below</text>
+<path d="M648 82V166M648 104H670M648 166H670M680 114V135H702" fill="none" stroke="#6e7681" stroke-width="2"/>
+<rect x="638" y="62" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="670" y="77" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Site</text>
+<rect x="670" y="94" width="20" height="20" rx="7" fill="#5eead4" stroke="#5eead4" stroke-width="2.4"/>
+<text x="702" y="109" font-size="15" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">Medicine</text>
+<rect x="702" y="125" width="20" height="20" rx="7" fill="#5eead4" stroke="#5eead4" stroke-width="2.4"/>
+<text x="734" y="140" font-size="15" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">Nursing</text>
+<rect x="670" y="156" width="20" height="20" rx="2" fill="#0d1117" stroke="#6e7681" stroke-width="2.4"/>
+<text x="702" y="171" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Law</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Nursing follows. Law</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">stays as it was.</text>
+</g>
+</svg>

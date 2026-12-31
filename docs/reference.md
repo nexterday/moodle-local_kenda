@@ -174,3 +174,11 @@ The overviews store nothing about people. What they show is calculated from the 
 - There is one draft for the whole site. If two people change it at the same time, the second one is asked to look again.
 - Choosing a preset on its page, and everything about links, categories and Simple view, changes the site without a draft.
 - The list of changed settings compares values with the defaults that plugins declare. Some plugins declare none.
+
+## Design decisions
+
+| Decision | Reason | Cost |
+| --- | --- | --- |
+| Changes in the Studio start as a draft | Nobody sees unfinished work | One draft for the whole site |
+| Keep the last ten versions | A mistake can be undone | Older versions are not kept |
+| Calculate the overviews, never store them | No new records about people | Numbers can be some minutes old |
