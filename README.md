@@ -8,7 +8,7 @@ It also gives teachers one list of all work to grade, and everybody an inbox wit
 Kenda is a hobby project, inspired by watching a little kid navigate a Moodle LMS. Version 0.14.2 is a development version and
 **not ready for production**.
 
-![Figure 1. The parts of Kenda stacked in order: Moodle at the bottom, then the theme, the engine and three blocks.](docs/images/figure-1.svg)
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/figure-1-dark.svg"><img src="docs/images/figure-1-light.svg" width="100%" alt="Figure 1. The parts of Kenda as a stack, installed from the bottom upwards. Moodle is at the bottom, then the theme, which all other parts need, then the engine, then three optional blocks: Next step, Your teachers and Quick links."></picture>
 
 *Figure 1. The parts are installed from the bottom up. Each one needs those below it.*
 
@@ -32,11 +32,7 @@ Kenda is a hobby project, inspired by watching a little kid navigate a Moodle LM
 
 ## Design
 
-| Decision | Reason | Cost |
-|:--|:--|:--|
-| Changes in the Studio start as a draft | Nobody sees unfinished work | One draft for the whole site |
-| Keep the last ten versions | A mistake can be undone | Older versions are not kept |
-| Calculate the overviews, never store them | No new records about people | Numbers can be some minutes old |
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/table-design-dark.svg"><img src="docs/images/table-design-light.svg" width="100%" alt="Changes in the Studio start as a draft. Reason: Nobody sees unfinished work. Cost: One draft for the whole site. Keep the last ten versions. Reason: A mistake can be undone. Cost: Older versions are not kept. Calculate the overviews, never store them. Reason: No new records about people. Cost: Numbers can be some minutes old."></picture>
 
 ## Scope
 
