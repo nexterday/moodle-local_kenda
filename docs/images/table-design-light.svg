@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 274" role="img" aria-labelledby="t">
+<title id="t">Changes in the Studio start as a draft. Reason: Nobody sees unfinished work. Cost: One draft for the whole site. Keep the last ten versions. Reason: A mistake can be undone. Cost: Older versions are not kept. Calculate the overviews, never store them. Reason: No new records about people. Cost: Numbers can be some minutes old.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="896" height="254" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="78" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">design</text>
+<text x="24" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">decision</text>
+<text x="320" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">reason</text>
+<text x="610" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">cost</text>
+<path d="M24 78H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="104" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Changes in the Studio</text>
+<text x="24" y="126" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">start as a draft</text>
+<text x="320" y="104" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Nobody sees unfinished</text>
+<text x="320" y="126" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">work</text>
+<text x="610" y="104" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">One draft for the whole</text>
+<text x="610" y="126" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">site</text>
+<path d="M24 140H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="166" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Keep the last ten</text>
+<text x="24" y="188" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">versions</text>
+<text x="320" y="166" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">A mistake can be undone</text>
+<text x="610" y="166" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Older versions are not</text>
+<text x="610" y="188" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">kept</text>
+<path d="M24 202H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="228" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Calculate the overviews,</text>
+<text x="24" y="250" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">never store them</text>
+<text x="320" y="228" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">No new records about</text>
+<text x="320" y="250" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">people</text>
+<text x="610" y="228" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Numbers can be some</text>
+<text x="610" y="250" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">minutes old</text>
+</g>
+</svg>
