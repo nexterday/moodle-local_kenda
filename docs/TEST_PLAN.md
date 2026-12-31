@@ -71,7 +71,7 @@ Moodle 5.0 to 5.3 with `theme_kenda` as the theme, this plugin, and cron.
 
 ## Tracing a problem
 
-- A number is old: the lists are kept for some minutes, see "The overviews" in the README. Purge the caches to exclude it.
+- A number is old: the lists are kept for some minutes, see "The overviews" in the [reference](reference.md#the-overviews). Purge the caches to exclude it.
 - A colour does not change: a value in the Studio wins over the preset, and the preset of a category over that of the site.
 - An entry is missing in the inbox: does the calendar of Moodle have it? If not, the activity has no date for this person.
 - For a report: which page, which role, the preset, and whether a draft or a preview was open.
