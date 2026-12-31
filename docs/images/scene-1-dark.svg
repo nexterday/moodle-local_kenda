@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. You save new colours as a draft, and only the Studio shows them. You look at the whole site with the draft, while all others see the old site. You publish, and everybody gets the new look.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="160" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 save a draft</text>
+<rect x="20" y="58" width="116" height="92" rx="9" fill="none" stroke="#5eead4" stroke-width="2.4"/><rect x="27" y="65" width="102" height="12" rx="5" fill="#5eead4"/>
+<text x="78.0" y="105" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">Studio</text>
+<text x="78.0" y="126" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">draft</text>
+<text x="78.0" y="172" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">you</text>
+<rect x="152" y="58" width="116" height="92" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/><rect x="159" y="65" width="102" height="12" rx="0" fill="#6e7681"/>
+<text x="210.0" y="105" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">old look</text>
+<text x="210.0" y="172" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">all others</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The new colours are only</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">in the Studio.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="201" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 look at the site</text>
+<rect x="326" y="58" width="116" height="92" rx="9" fill="none" stroke="#5eead4" stroke-width="2.4"/><rect x="333" y="65" width="102" height="12" rx="5" fill="#5eead4"/>
+<text x="384.0" y="105" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">all pages</text>
+<text x="384.0" y="126" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">preview</text>
+<text x="384.0" y="172" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">you</text>
+<rect x="458" y="58" width="116" height="92" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/><rect x="465" y="65" width="102" height="12" rx="0" fill="#6e7681"/>
+<text x="516.0" y="105" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">old look</text>
+<text x="516.0" y="172" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">all others</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">You see every page with</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">the draft. Others do not.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="109" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 publish</text>
+<rect x="632" y="58" width="116" height="92" rx="9" fill="none" stroke="#5eead4" stroke-width="2.4"/><rect x="639" y="65" width="102" height="12" rx="5" fill="#5eead4"/>
+<text x="690.0" y="105" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">new look</text>
+<text x="690.0" y="172" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">you</text>
+<rect x="764" y="58" width="116" height="92" rx="9" fill="none" stroke="#5eead4" stroke-width="2.4"/><rect x="771" y="65" width="102" height="12" rx="5" fill="#5eead4"/>
+<text x="822.0" y="105" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">new look</text>
+<text x="822.0" y="172" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">all others</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Everybody gets it, usually</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">within a minute.</text>
+</g>
+</svg>

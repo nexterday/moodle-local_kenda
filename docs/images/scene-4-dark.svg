@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. Work to grade waits in three courses: 1 in Writing, 4 in Biology, 2 in History. One list has all 7 pieces, and what has waited longest comes first. When the four from Biology are graded, 3 are left and the letter from History is next.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="170" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 three courses</text>
+<rect x="20" y="58" width="248" height="34" rx="3" fill="none" stroke="#6e7681" stroke-width="2"/>
+<text x="32" y="80" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Writing</text>
+<rect x="242" y="68" width="16" height="14" fill="#5eead4"/>
+<rect x="20" y="100" width="248" height="34" rx="3" fill="none" stroke="#6e7681" stroke-width="2"/>
+<text x="32" y="122" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Biology</text>
+<rect x="242" y="110" width="16" height="14" fill="#5eead4"/>
+<rect x="220" y="110" width="16" height="14" fill="#5eead4"/>
+<rect x="198" y="110" width="16" height="14" fill="#5eead4"/>
+<rect x="176" y="110" width="16" height="14" fill="#5eead4"/>
+<rect x="20" y="142" width="248" height="34" rx="3" fill="none" stroke="#6e7681" stroke-width="2"/>
+<text x="32" y="164" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">History</text>
+<rect x="242" y="152" width="16" height="14" fill="#5eead4"/>
+<rect x="220" y="152" width="16" height="14" fill="#5eead4"/>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Seven pieces of work wait</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">in different places.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="119" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 one list</text>
+<text x="326" y="66" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">7 to grade</text>
+<path d="M326 77H574" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="326" y="98" font-size="17" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">4</text>
+<text x="352" y="98" font-size="14" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">Plant cell</text>
+<text x="574" y="98" font-size="14" font-weight="400" fill="#5eead4" text-anchor="end" xml:space="preserve">3 days</text>
+<path d="M326 111H574" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="326" y="132" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2</text>
+<text x="352" y="132" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Letter</text>
+<text x="574" y="132" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="end" xml:space="preserve">2 days</text>
+<path d="M326 145H574" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="326" y="166" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1</text>
+<text x="352" y="166" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Short story</text>
+<text x="574" y="166" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="end" xml:space="preserve">1 day</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">What has waited longest</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">comes first.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="170" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 then the next</text>
+<text x="632" y="66" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 to grade</text>
+<path d="M632 77H880" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="632" y="98" font-size="17" font-weight="700" fill="#9198a1" text-anchor="start" xml:space="preserve">4</text>
+<text x="658" y="98" font-size="14" font-weight="400" fill="#9198a1" text-anchor="start" text-decoration="line-through" xml:space="preserve">Plant cell</text>
+<text x="880" y="98" font-size="14" font-weight="400" fill="#9198a1" text-anchor="end" xml:space="preserve">graded</text>
+<path d="M632 111H880" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="632" y="132" font-size="17" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">2</text>
+<text x="658" y="132" font-size="14" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">Letter</text>
+<text x="880" y="132" font-size="14" font-weight="400" fill="#5eead4" text-anchor="end" xml:space="preserve">2 days</text>
+<path d="M632 145H880" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="632" y="166" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1</text>
+<text x="658" y="166" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Short story</text>
+<text x="880" y="166" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="end" xml:space="preserve">1 day</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The number goes down, the</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">next one moves up.</text>
+</g>
+</svg>
