@@ -79,6 +79,30 @@ class behat_local_kenda extends behat_base {
     }
 
     /**
+     * Checks that a page is closed. It is asked for in the background, because Behat takes an error page for a fault.
+     *
+     * @Then the :page page of Kenda should refuse me
+     * @param string $page Name of the page.
+     */
+    public function the_page_of_kenda_should_refuse_me(string $page): void {
+        $url = json_encode($this->resolve_page_url($page)->out(false));
+        $html = (string) $this->evaluate_script("(function() {
+            const request = new XMLHttpRequest();
+            request.open('GET', {$url}, false);
+            request.send();
+            return request.responseText;
+        })()");
+        // The sentences for a missing permission and for guests.
+        $sentences = [strtok(get_string('nopermissions', 'error', '|'), '|'), get_string('noguest', 'error')];
+        foreach ($sentences as $sentence) {
+            if (str_contains($html, $sentence) || str_contains($html, s($sentence))) {
+                return;
+            }
+        }
+        throw new ExpectationException("The page '{$page}' did not refuse.", $this->getSession());
+    }
+
+    /**
      * Checks the main colour that a page sets on top of the stylesheet of the site.
      *
      * @Then the Kenda page colour should be :colour

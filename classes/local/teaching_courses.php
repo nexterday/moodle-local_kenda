@@ -17,8 +17,11 @@
 namespace local_kenda\local;
 
 use context_course;
+use context_system;
 use core\clock;
 use core\di;
+use core_course_category;
+use required_capability_exception;
 use stdClass;
 use theme_kenda\local\course_list;
 
@@ -46,6 +49,27 @@ class teaching_courses {
         $ids = array_slice(array_map(fn(stdClass $course) => (int) $course->id, $courses), 0, course_list::LIMIT);
         $records = $ids ? $DB->get_records_list('course', 'id', $ids) : [];
         return array_replace(array_intersect_key(array_flip($ids), $records), $records);
+    }
+
+    /**
+     * Returns the courses that the current person teaches, and refuses people who have no right to see what waits anywhere.
+     *
+     * Somebody with the right for the site or a category, but without a course of their own, gets an empty list.
+     *
+     * @return stdClass[] By id, at most course_list::LIMIT.
+     * @throws required_capability_exception
+     */
+    public static function require_any(): array {
+        $courses = self::get();
+        if (!$courses && !core_course_category::has_capability_on_any('local/kenda:viewtelemetry')) {
+            throw new required_capability_exception(
+                context_system::instance(),
+                'local/kenda:viewtelemetry',
+                'nopermissions',
+                '',
+            );
+        }
+        return $courses;
     }
 
     /**

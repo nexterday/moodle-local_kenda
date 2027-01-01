@@ -44,8 +44,9 @@ $PAGE->set_pagelayout('standard');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
+// People who may see this nowhere are refused.
 // The list only has courses in which the person may see what waits, and activities that they may grade.
-$queue = new grading_queue(teaching_courses::get());
+$queue = new grading_queue(teaching_courses::require_any());
 if ($start || $cmid) {
     $url = $queue->get_start_url($cmid);
     // Somebody else can have graded it in the meantime.

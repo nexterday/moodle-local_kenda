@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.3 (2027-01-01)
+
+- **To grade** and the overview for teaching tell people who teach nowhere that they have no permission. They read "Nothing waits for
+  a grade" before. Nothing of others was shown. People who teach and have no work waiting still read that sentence.
+
 ## 0.14.2
 
 - The inbox shows notifications with an ampersand in the subject as they are, for example the one about a new sign-in on a site called

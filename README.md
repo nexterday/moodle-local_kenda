@@ -7,7 +7,7 @@ Adapts the [Kenda theme](https://github.com/nexterday/moodle-theme_kenda) for Mo
 Administrators choose the look and try it as a draft first. A faculty can have a look of its own. Teachers get one list of all work to grade,
 and everybody gets an inbox with dates and news. The new pages are in the navigation of the theme.
 
-Kenda is a hobby project, inspired by watching a little kid navigate a Moodle LMS. Version 0.14.2 is a development version and
+Kenda is a hobby project, inspired by watching a little kid navigate a Moodle LMS. Version 0.14.3 is a development version and
 **not ready for production**.
 
 > [!IMPORTANT]
@@ -69,7 +69,8 @@ All others are under [limitations](docs/reference.md#limitations).
 
 ## Evidence
 
-Version 0.14.2 passes 196 unit tests and 27 browser scenarios on Moodle 5.0 and 5.3, with PostgreSQL and Chrome.
+Version 0.14.3 passes 204 unit tests on PostgreSQL and MariaDB and 30 browser scenarios in Chrome, all on Moodle 5.3. The version
+before it passed on Moodle 5.0 too.
 
 Not tested: real phones, MySQL, and sites with thousands of courses. Try it on a copy of your site first. The
 [test plan](docs/TEST_PLAN.md) says how to repeat the tests.

@@ -55,6 +55,9 @@ Moodle 5.0 to 5.3 with `theme_kenda` as the theme, this plugin, and cron.
 ## Overviews and inbox
 
 - [ ] TP-40 The second teacher sees work of the own group only, in the list and in the number.
+- [ ] TP-46 Open `/local/kenda/grading.php` by its address as a student, as a guest and as somebody without a course: no permission. A
+  teacher with nothing to grade reads "Nothing waits for a grade", and so does a manager without a course. Automatic:
+  `overview_test`, `overview.feature`.
 - [ ] TP-41 The two missing students are under "People to check on". One with an extension is not listed because of the assignment.
 - [ ] TP-42 Grade one submission. The number falls by one at once.
 - [ ] TP-43 Hide the course. Its entries disappear from the inbox of the students.
