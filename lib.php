@@ -25,6 +25,7 @@
 
 use local_kenda\local\decks;
 use local_kenda\local\logo_store;
+use local_kenda\local\teaching_courses;
 use local_kenda\output\admin_overview;
 use local_kenda\output\teaching_overview;
 
@@ -44,11 +45,13 @@ function local_kenda_output_fragment_overview(array $args): string {
     if ($space === 'admin') {
         require_capability('moodle/site:config', context_system::instance());
     }
+    // People who teach nowhere are refused, before the session is closed.
+    $courses = $space === 'teaching' ? teaching_courses::require_any() : [];
 
     // This can take a moment in many courses. Other pages of the same person do not have to wait for it.
     \core\session\manager::write_close();
     $cards = decks::get_cards($space);
-    $overview = $space === 'admin' ? new admin_overview($cards) : new teaching_overview($cards);
+    $overview = $space === 'admin' ? new admin_overview($cards) : new teaching_overview($cards, $courses);
     $output = $PAGE->get_renderer('core');
     return $output->render_from_template('local_kenda/overview_cards', $overview->export_for_template($output));
 }

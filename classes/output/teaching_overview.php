@@ -46,9 +46,6 @@ class teaching_overview implements renderable, templatable {
     /** @var int Largest number of courses to look at. */
     private const MAX_COURSES = 10;
 
-    /** @var stdClass[] The courses by id. */
-    private readonly array $courses;
-
     /** @var array[] What was found in the courses that are running. */
     private array $pulse = [];
 
@@ -59,12 +56,14 @@ class teaching_overview implements renderable, templatable {
      * Creates the overview.
      *
      * @param string[] $cards What to show.
+     * @param stdClass[] $courses The courses that the person teaches, by id.
      */
     public function __construct(
         /** @var string[] What to show. */
         private readonly array $cards,
+        /** @var stdClass[] The courses by id. */
+        private readonly array $courses,
     ) {
-        $this->courses = teaching_courses::get();
         $this->now = di::get(clock::class)->time();
     }
 

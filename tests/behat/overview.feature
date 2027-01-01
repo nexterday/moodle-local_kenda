@@ -51,10 +51,27 @@ Feature: See what needs me first when I teach or manage with Kenda
     And I should not see "Heart essay"
     And the "region-main" "region" should meet accessibility standards
 
-  Scenario: Somebody without work to grade is told so
-    When I am on the "local_kenda > Grading" page logged in as "student1"
+  Scenario: Somebody who teaches and has no work to grade is told so
+    Given the following "course enrolments" exist:
+      | user     | course | role    |
+      | student2 | CHE    | teacher |
+    When I am on the "local_kenda > Grading" page logged in as "student2"
     Then I should see "Nothing waits for a grade"
     And I should not see "Draw a cell"
+
+  @javascript
+  Scenario Outline: The list of work to grade is closed for people who do not teach
+    Given the following "users" exist:
+      | username | firstname | lastname |
+      | newcomer | Nora      | New      |
+    When I log in as "<user>"
+    Then the "Grading" page of Kenda should refuse me
+
+    Examples:
+      | user     |
+      | student1 |
+      | newcomer |
+      | guest    |
 
   @javascript @accessibility
   Scenario: An administrator sees what is worth a look

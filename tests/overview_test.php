@@ -29,6 +29,7 @@ use local_kenda\output\teaching_overview;
 use moodle_page;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\DataProvider;
 use theme_kenda\hook\build_home;
 
 /**
@@ -132,11 +133,108 @@ final class overview_test extends \advanced_testcase {
         $this->assertStringContainsString('0 of 1 were here', $html);
         $this->assertStringNotContainsString('&amp;amp;', $html);
         $this->assertStringContainsString('Ann O &amp; P', $html);
+    }
 
-        // A student gets the same page without anything about others.
-        $this->setUser($student);
-        $html = local_kenda_output_fragment_overview(['space' => 'teaching']);
-        $this->assertStringNotContainsString('Cells', $html);
+    /**
+     * People who may see nowhere what waits are refused, by the list and by the overview. An empty list would look like a fault.
+     *
+     * @param string $person Who asks.
+     */
+    #[DataProvider('refused_provider')]
+    public function test_refused(string $person): void {
+        global $DB;
+
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $user = match ($person) {
+            'student' => $generator->create_and_enrol($course),
+            'suspended' => $generator->create_and_enrol($course, 'editingteacher', null, 'manual', 0, 0, ENROL_USER_SUSPENDED),
+            'prohibited' => $generator->create_and_enrol($course, 'editingteacher'),
+            'nocourse' => $generator->create_user(),
+        };
+        if ($person === 'prohibited') {
+            $roleid = $DB->get_field('role', 'id', ['shortname' => 'editingteacher']);
+            $context = \context_course::instance($course->id);
+            assign_capability('local/kenda:viewtelemetry', CAP_PROHIBIT, $roleid, $context->id, true);
+        }
+        $this->setUser($user);
+        $calls = [
+            fn() => teaching_courses::require_any(),
+            fn() => local_kenda_output_fragment_overview(['space' => 'teaching']),
+        ];
+        foreach ($calls as $call) {
+            try {
+                $call();
+                $this->fail('There was an answer');
+            } catch (\required_capability_exception $e) {
+                $this->assertSame('nopermissions', $e->errorcode);
+            }
+        }
+    }
+
+    /**
+     * People without the right.
+     *
+     * @return array[]
+     */
+    public static function refused_provider(): array {
+        return [
+            'Student' => ['student'],
+            'Teacher whose enrolment is suspended' => ['suspended'],
+            'Teacher without the permission in the only course' => ['prohibited'],
+            'Person without a course' => ['nocourse'],
+        ];
+    }
+
+    /**
+     * A guest is refused too.
+     */
+    public function test_guest_refused(): void {
+        $this->setGuestUser();
+        $this->expectException(\required_capability_exception::class);
+        teaching_courses::require_any();
+    }
+
+    /**
+     * With the right, an empty list stays an answer.
+     *
+     * @param string $place Where the person has the right.
+     * @param int $courses Number of courses in the list.
+     */
+    #[DataProvider('empty_provider')]
+    public function test_nothing_waits(string $place, int $courses): void {
+        $generator = $this->getDataGenerator();
+        $category = $generator->create_category();
+        $generator->create_course(['category' => $category->id]);
+        $managerid = array_key_first(get_archetype_roles('manager'));
+        if ($place === 'course') {
+            // Teaches one course and studies in another one.
+            $user = $generator->create_and_enrol($generator->create_course(), 'teacher');
+            $generator->enrol_user($user->id, $generator->create_course()->id, 'student');
+        } else {
+            $user = $generator->create_user();
+            role_assign($managerid, $user->id, $place === 'category'
+                ? \context_coursecat::instance($category->id) : \context_system::instance());
+        }
+        $this->setUser($user);
+        $this->assertCount($courses, teaching_courses::require_any());
+        $this->assertStringContainsString(
+            'Nothing waits for a grade',
+            local_kenda_output_fragment_overview(['space' => 'teaching']),
+        );
+    }
+
+    /**
+     * Places of the right.
+     *
+     * @return array[]
+     */
+    public static function empty_provider(): array {
+        return [
+            'One course' => ['course', 1],
+            'A category' => ['category', 0],
+            'The site' => ['site', 0],
+        ];
     }
 
     /**
